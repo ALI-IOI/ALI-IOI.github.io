@@ -1,0 +1,30 @@
+/* Portfolio layout on top of ds/rihito.css. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--r-6); align-items: center; padding-block: var(--r-8) var(--r-7); }
+.hero h1 { margin-block: var(--r-2) var(--r-4); }
+.alias { color: var(--r-accent); font-style: italic; font-weight: 400; }
+.pitch { font-size: var(--r-step-1); line-height: 1.45; color: var(--r-text); margin-bottom: var(--r-5); }
+
+.sigil { width: clamp(9rem, 22vw, 15rem); height: auto; color: var(--r-accent); }
+.sigil * { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.sigil .fill { fill: currentColor; stroke: none; }
+.sigil-ring { transform-origin: 120px 120px; animation: r-turn 90s linear infinite; }
+@keyframes r-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sigil-ring { animation: none; } }
+
+.projects { display: grid; gap: var(--r-6); padding-block: var(--r-6); }
+.case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--r-6); align-items: start; padding: var(--r-5); }
+.case h3 { font-size: var(--r-step-2); font-weight: 500; margin-top: var(--r-2); }
+.shot img { display: block; width: 100%; height: auto; border-radius: var(--r-radius); border: 1px solid var(--r-hairline); background: var(--r-surface-2); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--r-2) var(--r-4); margin: var(--r-4) 0 var(--r-5); }
+.facts dt { font: 500 var(--r-step--1)/1.6 var(--r-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--r-muted); }
+.facts dd { margin: 0; }
+
+.about { padding-block: var(--r-6); }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; padding-block: var(--r-6); }
+  .sigil { order: -1; width: 7rem; }
+  .case { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; gap: var(--r-1); }
+  .facts dd { margin-bottom: var(--r-3); }
+}
