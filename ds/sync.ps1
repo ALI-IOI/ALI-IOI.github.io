@@ -3,7 +3,6 @@
 $src = $PSScriptRoot
 $root = Split-Path (Split-Path $src -Parent) -Parent
 $targets = @(
-  'CAFETERIA-PRE-ORDER-SYSTEM\web\ds',
   'INFINITE-APPROXIMATION\web\ds',
   'RIHITOS-JOURNAL\ds',
   'RIHITOS-JOURNAL-IOI\ds'
