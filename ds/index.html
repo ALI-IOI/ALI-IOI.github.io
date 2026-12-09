@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Rihito design system</title>
+<meta name="description" content="Tokens and components shared by Rihito's (ALI-IOI) project sites.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="rihito.css">
+</head>
+<body class="r r-graph">
+<a class="r-skip" href="#main">Skip to content</a>
+<header class="r-header"><div class="r-wrap">
+  <a class="r-brand" href="../">Rihito <span class="r-label">design system</span></a>
+  <nav class="r-nav" aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a></nav>
+</div></header>
+
+<main id="main" class="r-wrap r-stack r-main">
+  <p class="r-label">v1 · 2026-12-08 · engineering notebook</p>
+  <h1>Rihito design system</h1>
+  <p>One stylesheet shared by every ALI-IOI project site: paper and ink, a graph-paper grid, a serif for reading and a mono for labels and code. Each project keeps one accent colour.</p>
+
+  <h2 id="colour">Colour</h2>
+  <p>Every text pair meets WCAG AA (4.5:1). Borders and other non-text edges meet 3:1.</p>
+  <div class="r-grid">
+    <div class="r-card"><p class="r-label">Ink on paper</p><p class="r-mono">#1B1A17 / #F4EFE6 · 15.2:1</p></div>
+    <div class="r-card"><p class="r-label">Vermilion · portfolio, cafeteria</p><p class="r-mono">#B23A1A · 5.2:1 on paper</p></div>
+    <div class="r-card"><p class="r-label">Teal · Infinite Approximation</p><p class="r-mono">#0E6E62 · 5.4:1 on paper</p></div>
+    <div class="r-card"><p class="r-label">Slate · journal, muted text</p><p class="r-mono">#4A5866 · 6.4:1 on paper</p></div>
+    <div class="r-card"><p class="r-label">Dark: bone on night</p><p class="r-mono">#E8E2D6 / #111316 · 14.4:1</p></div>
+    <div class="r-card"><p class="r-label">Dark accents</p><p class="r-mono">ember #E2683C 5.6:1 · mint #4FC3A8 8.6:1</p></div>
+  </div>
+
+  <h2 id="type">Type</h2>
+  <p class="r-label">Newsreader (serif, OFL) · JetBrains Mono (mono, OFL) · fluid scale</p>
+  <h1>Heading 1</h1>
+  <h2>Heading 2</h2>
+  <h3>Heading 3</h3>
+  <p>Body text sits at a comfortable 68-character measure. Numbers line up: 1,024 · 3.14159 · 2.71828. Code reads as <code>simulate(curve, 1e-12)</code>.</p>
+  <pre><code>// tokens live in rihito.css
+--r-accent: var(--r-vermilion);</code></pre>
+
+  <h2 id="components">Components</h2>
+  <div class="r-cluster">
+    <a class="r-btn" href="#components">Primary</a>
+    <a class="r-btn r-btn--ghost" href="#components">Ghost</a>
+    <button class="r-btn r-btn--quiet" type="button">Quiet</button>
+    <span class="r-tag">C++</span><span class="r-tag">WebAssembly</span>
+  </div>
+  <div class="r-grid">
+    <div class="r-field">
+      <label for="demo-in">Equation of the family</label>
+      <input class="r-input" type="text" id="demo-in" value="y = c*x^2" aria-describedby="demo-hint">
+      <span class="r-hint" id="demo-hint">Use c for the parameter.</span>
+    </div>
+    <div class="r-field">
+      <label for="demo-bad">Range</label>
+      <input class="r-input" type="text" id="demo-bad" value="1 to 0" aria-invalid="true" aria-describedby="demo-err">
+      <span class="r-error" id="demo-err">The start must be smaller than the end.</span>
+    </div>
+  </div>
+  <p class="r-note">A margin note: used for callouts and warnings.</p>
+  <a class="r-card r-card--link" href="#components">
+    <p class="r-label">Project card</p><h3>Linked card</h3><p>Lifts and takes the accent border on hover.</p>
+  </a>
+</main>
+
+<footer class="r-footer"><div class="r-wrap">
+  <span>Rihito (ALI-IOI)</span><a href="../">All projects</a>
+</div></footer>
+</body>
+</html>
