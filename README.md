@@ -14,7 +14,7 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 
 - Plain HTML and CSS, no JavaScript and no build step. A strict Content Security Policy (`script-src 'none'`) is set in the page.
 - `ds/` is the **Rihito design system** shared by every project site: tokens, light and dark themes, components and self-hosted fonts.
-  See [`ds/README.md`](ds/README.md); the style guide is live at https://ali-ioi.github.io/ds/.
+  See [`ds/README.md`](ds/README.md); the style guide is [`ds/index.html`](ds/index.html), served at `/ds/` on the live site.
 - `css/site.css` holds the portfolio's own layout. `assets/` holds the icons, the social card and project screenshots (WebP).
 - Checks run on every push: HTML validation and a link check (`.github/workflows/site-checks.yml`).
 
