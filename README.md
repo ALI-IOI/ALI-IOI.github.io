@@ -25,5 +25,5 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 
 - Code and content: MIT (see `LICENSE`).
 - Fonts in `fonts/`: Cinzel Decorative, Cormorant Garamond, UnifrakturMaguntia and EB Garamond, SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
-- `assets/paper.webp`: ambientCG Paper006, CC0. three.js: MIT, notice kept in `js/scene.js`.
+- `assets/paper.webp`: ambientCG Paper006, CC0. three.js: MIT, `js/three-LICENSE.txt`.
 - Fonts in `ds/fonts/`: Newsreader and JetBrains Mono, SIL Open Font License 1.1 (`ds/fonts/OFL-*.txt`).
