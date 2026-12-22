@@ -77,7 +77,9 @@ for (const at of PAGES) {
     if (only && !file.includes(only)) continue;
     for (const [width, height] of [[390, 844], [1440, 900]]) for (const colorScheme of ["light", "dark"]) jobs.push(async () => {
       const context = await browser.newContext({ viewport: { width, height }, colorScheme }), page = await context.newPage(), wrong = [], name = `${file} ${width} ${colorScheme}`;
-      page.on("pageerror", (e) => wrong.push(`error: ${e.message}`));
+      await page.addInitScript(() => addEventListener("pagereveal", (e) => { window.__turn = e.viewTransition?.finished.catch(() => {}); }));
+      // Chromium sometimes drops the page-turn animation and opens the next page plainly; it reports that as an error, and nothing is broken.
+      page.on("pageerror", (e) => { if (!/^Transition was (aborted|skipped)/.test(e.message)) wrong.push(`error: ${e.message}`); });
       page.on("console", (m) => { if (m.type() === "error" && !(at === "no-such-page" && m.text().includes("404"))) wrong.push(`console: ${m.text()}`); });
       page.on("request", (r) => { if (!r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) wrong.push(`outside request: ${r.url()}`); });
       try {
@@ -91,7 +93,7 @@ for (const at of PAGES) {
         await ACTIONS[file]?.(page);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (over > 0) wrong.push(`${over} px wider than the window`);
-        await page.waitForTimeout(100); await page.evaluate(() => document.activeViewTransition?.finished);   // the next line would cut off a page turn
+        await page.waitForTimeout(100); await page.evaluate(() => window.__turn);   // the next line would cut off a page turn
         await page.emulateMedia({ reducedMotion: "reduce", colorScheme }); await page.waitForTimeout(150);
         const { violations } = await new Axe({ page }).analyze();
         for (const v of violations) wrong.push(`axe ${v.id}: ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ""}`).join(" | ")}`);

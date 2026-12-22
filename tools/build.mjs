@@ -100,7 +100,7 @@ function credits() {
   return `<div class="wide" tabindex="0" role="region" aria-label="Licences"><table><thead><tr><th scope="col">What</th><th scope="col">Whose</th><th scope="col">Licence</th></tr></thead><tbody>${[
     row("This site: code and text", first("LICENSE"), "MIT", "LICENSE"), row("three.js, in the 3D book", first("js/three-LICENSE.txt"), "MIT", "js/three-LICENSE.txt"),
     row("Paper texture (ambientCG Paper006)", "ambientCG", "CC0 1.0", "https://ambientcg.com/view?id=Paper006"),
-    ...fonts.map((f) => row(`${name(f)}, typeface`, first(f), "SIL Open Font License 1.1", f))].join("")}</tbody></table></div>`;
+    ...fonts.map((f) => row(`${name(f)}, typeface`, first(f), "OFL 1.1", f))].join("")}</tbody></table></div>`;
 }
 
 function paths(root) {

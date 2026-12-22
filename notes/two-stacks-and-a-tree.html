@@ -99,7 +99,7 @@
 
 <section>
 <h2 id="one-sign-with-two-meanings">One sign with two meanings</h2>
-<p>In <code>x - 1</code> the minus takes two sides, in <code>-x</code> only one. The parser keeps one extra bit: does the next token have to start a value? If it does, a minus is a sign and goes on the stack as a different operator. Its strength sits between multiplication and power, so <code>-x^2</code> is −(x²), as in mathematics.</p>
+<p>In <code>x - 1</code> the minus takes two sides, in <code>-x</code> only one. The parser keeps one extra bit: does the next token have to start a value? If it does, a minus is a sign and goes on the stack as a different operator. Its strength sits between multiplication and power, so <code>-x^2</code> is <span class="nb">−(x²)</span>, as in mathematics.</p>
 <p>The same bit finds most mistakes. If an operator arrives where a value has to start, two operators stand in a row. If the text ends there, something is missing.</p>
 </section>
 
