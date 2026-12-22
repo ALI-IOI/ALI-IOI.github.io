@@ -127,6 +127,7 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 @media (max-width: 60rem) {
   .wrap { width: min(100% - 2.5rem, 44rem); }
   .stage { position: absolute; inset: 3.4rem 0 auto; width: 100%; height: 58svh; }
+  .stage::before { inset-inline: 0; }
   .title { min-height: 0; padding-block: calc(58svh - .5rem) 3rem; }
   .title > *, .chapter, .colophon > * { max-width: none; width: auto; }
   .chapter { padding-block: 2.5rem; }
