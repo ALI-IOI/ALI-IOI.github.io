@@ -141,7 +141,7 @@ ${GROUPS.map(([name, files]) => `    <div><p>${name}</p><ul>${files.map((f) => `
 function frame(page) {
   const root = "../".repeat(page.file.split("/").length - 1), home = page.file === "index.html", url = address(page.file);
   const title = page.title, social = page.social ?? title, share = home ? "assets/og-image.png" : `assets/share/${page.file.replace(/\.html$/, "").replaceAll("/", "-")}.jpg`;
-  const shareAlt = page.shareAlt ?? `The page title, ${plain(page.name)}, beside an open grimoire inside a brass dial.`;
+  const shareAlt = page.shareAlt ?? `The page title, ${plain(page.name)}, beside a coverless grimoire, its leaves fanned into a full ring.`;
   const body = fill(page, root);
   const html = `<!DOCTYPE html>
 <html lang="en">

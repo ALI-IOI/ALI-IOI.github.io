@@ -2,7 +2,7 @@
 
 Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https://ali-ioi.github.io/
 
-![The portfolio's social card: the name beside an open grimoire inside a brass dial](assets/og-image.png)
+![The portfolio's social card: the name beside a coverless grimoire, its leaves fanned into a full ring](assets/og-image.png)
 
 | Project | Live | Source |
 |---|---|---|
@@ -40,7 +40,7 @@ Code excerpts are copied from the public project repositories at fixed commits b
 - `js/qr-live.js` is the QR code that builds itself out of an open book; the same file in all four sites.
 - `js/site.js` runs the theme switch and "Stop time", and loads the 3D book (`js/scene.js`) once the page has finished loading. Browsers without WebGL 2,
   with reduced motion or with Save-Data keep the still pictures `assets/grimoire-day.webp` / `-night.webp`.
-- `scene/` is the source of the 3D book. `dial.py` builds the brass dial in Blender (`assets/dial.glb`); `src/` is three.js code, bundled with
+- `scene/` is the source of the 3D book. `src/` is three.js code (`book.js` the ring of leaves, its two looks and the glitch; `pages.js` what is printed on them), bundled with
   `cd scene && npm ci && npm run build`. The words printed on the leaves are the page's own text.
 - The Content Security Policy allows only this site's own files; there are no inline scripts and no third-party requests.
 - `ds/` is the earlier shared "engineering notebook" design system, still served at `/ds/`. This page no longer uses it.
@@ -51,5 +51,5 @@ Code excerpts are copied from the public project repositories at fixed commits b
 
 - Code and content: MIT (see `LICENSE`).
 - Fonts in `fonts/`: Cinzel Decorative, Cormorant Garamond, UnifrakturMaguntia and EB Garamond, SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
-- `assets/paper.webp`: ambientCG Paper006, CC0. three.js: MIT, `js/three-LICENSE.txt`.
+- `assets/paper.webp` and `assets/leaf.webp`: ambientCG Paper006, CC0. three.js: MIT, `js/three-LICENSE.txt`.
 - Fonts in `ds/fonts/`: Newsreader and JetBrains Mono, SIL Open Font License 1.1 (`ds/fonts/OFL-*.txt`).
