@@ -37,6 +37,7 @@ Code excerpts are copied from the public project repositories at fixed commits b
 
 - Every page is complete on its own without JavaScript, apart from the workshop tools and search. The look is a time-magic grimoire: vellum by day, black pages by night. All artwork is original.
 - `js/journey.js` adds the drifting slips, the marks beside the page and the fade-ins; "Stop time" holds them too.
+- `js/qr-live.js` is the QR code that builds itself out of an open book; the same file in all four sites.
 - `js/site.js` runs the theme switch and "Stop time", and loads the 3D book (`js/scene.js`) once the page has finished loading. Browsers without WebGL 2,
   with reduced motion or with Save-Data keep the still pictures `assets/grimoire-day.webp` / `-night.webp`.
 - `scene/` is the source of the 3D book. `dial.py` builds the brass dial in Blender (`assets/dial.glb`); `src/` is three.js code, bundled with

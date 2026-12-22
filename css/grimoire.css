@@ -188,3 +188,12 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 .torn { width: min(100%, 38rem); padding: 4rem clamp(1.5rem, 6vw, 4rem) 6rem; background: var(--page) var(--paper); background-blend-mode: multiply;
   clip-path: polygon(0 0, 100% 0, 100% 88%, 96% 91%, 91% 89%, 86% 94%, 80% 91%, 75% 96%, 68% 93%, 61% 98%, 55% 94%, 49% 97%, 42% 93%, 36% 99%, 29% 94%, 23% 97%, 16% 92%, 10% 96%, 5% 92%, 0 95%); }
 .torn h1 { font-size: var(--h2); margin-bottom: 1.2rem; }
+
+/* the site's own code: a plain drawing, with the moving one laid over it (qr-live.js) */
+.qr-share { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
+.qr-live { position: relative; aspect-ratio: 1; background: #F7F9FA; }
+.qr-live svg, .qr-live canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.qr-live svg path { fill: #111; }
+@media (max-width: 34rem) { .qr-share { grid-template-columns: minmax(0, 1fr); } .qr-live { max-width: 17rem; width: 100%; } }
+.colophon #pass-on { margin-top: 3.5rem; }
+@media (min-width: 52.01rem) { .colophon .qr-share { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); } }
