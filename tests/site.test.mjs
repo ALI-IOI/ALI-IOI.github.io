@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { tidy } from "../tools/activity.mjs";
+import { keep, tidy } from "../tools/activity.mjs";
 import { PATHS } from "../js/paths.js";
 import { qrMatrix } from "../tools/qr.mjs";
 import { crossing, trace } from "../js/plot.js";
@@ -53,4 +53,11 @@ test("recent work keeps the first line of a message and drops names and broken e
   const sha = "a".repeat(40), commit = (message, date = "2026-12-22T00:00:00Z") => ({ sha, commit: { message, author: { name: "x", email: "x@example.org" }, committer: { date } } });
   const got = tidy("repo", [commit("First line\n\nbody"), commit("Recent work: update"), { ...commit("bad"), sha: "zz" }, commit("no date", "soon")]);
   assert.deepEqual(got, { name: "repo", commits: [{ sha, date: "2026-12-22T00:00:00Z", message: "First line" }] });
+});
+
+test("recent work keeps known entries when the job's own commits fill the answer", () => {
+  const c = (n) => ({ sha: String(n).padStart(40, "0"), date: "2026-12-22T00:00:00Z", message: `m${n}` });
+  assert.deepEqual(keep({ name: "r", commits: [] }, { name: "r", commits: [c(1), c(2)] }).commits, [c(1), c(2)]);
+  assert.deepEqual(keep({ name: "r", commits: [c(3), c(2)] }, { name: "r", commits: [c(2), c(1)] }).commits, [c(3), c(2), c(1)]);
+  assert.equal(keep({ name: "r", commits: [1, 2, 3, 4, 5, 6].map(c) }, undefined).commits.length, 6);
 });

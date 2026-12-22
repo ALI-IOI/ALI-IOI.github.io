@@ -24,7 +24,7 @@
 <li><strong>The menu is an array.</strong> A dish is reached by its index in one step. There are at most 32 dishes.</li>
 <li><strong>The reservations are a linked list.</strong> Nobody knows how many there will be in a day, and a node never moves once it is made, so other structures can safely point at it.</li>
 <li><strong>Each dish cooks from a circular queue.</strong> First in, first out. The slots are used again after the ring comes round.</li>
-<li><strong>Staff actions go on a stack.</strong> Undo takes back the latest one. It holds the last 50.</li>
+<li><strong>Staff actions go on a stack.</strong> Undo takes back the latest one. There is room for 50. When it is full, a further action still happens but cannot be taken back.</li>
 </ul>
 </section>
 

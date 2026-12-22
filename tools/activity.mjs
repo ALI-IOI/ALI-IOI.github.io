@@ -13,14 +13,18 @@ export function tidy(name, commits) {
     .slice(0, 6).map((c) => ({ sha: c.sha, date: c.commit.committer.date, message: c.commit.message.split("\n")[0].slice(0, 140) })) };
 }
 
+// This job's own commits are left out above, and in a quiet year they could fill the whole answer: entries already known stay.
+export const keep = (now, was) => ({ ...now, commits: [...now.commits, ...(was?.commits ?? []).filter((c) => !now.commits.some((n) => n.sha === c.sha))].slice(0, 6) });
+
 if (process.argv[1] === import.meta.filename) {
+  const file = new URL("../data/activity.json", import.meta.url), old = JSON.parse(fs.readFileSync(file, "utf8"));
   const repos = [];
   for (const name of REPOS) {
-    const r = await fetch(`https://api.github.com/repos/ALI-IOI/${name}/commits?per_page=12`, { headers, signal: AbortSignal.timeout(20000) });
+    const r = await fetch(`https://api.github.com/repos/ALI-IOI/${name}/commits?per_page=100`, { headers, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`${name}: GitHub answered ${r.status}`);   // the old file stays
-    repos.push(tidy(name, await r.json()));
+    const now = tidy(name, await r.json()), was = old.repos?.find((x) => x.name === name);
+    repos.push(keep(now, was));
   }
-  const file = new URL("../data/activity.json", import.meta.url), old = JSON.parse(fs.readFileSync(file, "utf8"));
   if (JSON.stringify(old.repos) === JSON.stringify(repos)) console.log("Nothing new");
   else { fs.writeFileSync(file, `${JSON.stringify({ generated: new Date().toISOString(), repos }, null, 1)}\n`); console.log("data/activity.json written"); }
 }

@@ -34,5 +34,5 @@
 <section>
 <h2>Limits belong in the parser</h2>
 <p>The later steps walk the tree by recursion, and a very deep tree would run out of call stack. So each finished part also records its depth, and more than 64 levels are refused with the position in the text. Input longer than 300 characters is refused before any of this starts.</p>
-<p>Every message names a position. It costs one number per token and turns “syntax error” into something the reader can fix.</p>
+<p>Almost every message names a position. It costs one number per token and turns “syntax error” into something the reader can fix.</p>
 </section>

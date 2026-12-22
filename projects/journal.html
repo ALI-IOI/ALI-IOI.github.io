@@ -88,7 +88,7 @@
 <section>
 <h2 id="the-code-piece-by-piece">The code, piece by piece</h2>
 <h3 id="a-link-has-to-earn-its-place">A link has to earn its place</h3>
-<p>Text can arrive from a backup or a synced Gist, so it is not trusted. Browsers ignore tabs and line breaks inside a link’s scheme, so a script link can hide from a simple comparison. The check removes them first and then allows only web and mail links.</p>
+<p>Text can arrive from a backup or a synced Gist, so it is not trusted. Browsers ignore tabs and line breaks inside a link’s scheme, so a script link can hide from a simple comparison. The check removes them first and then allows only web, mail and relative links.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="js/safe.js, lines 9 to 13"><code>function safeUrl(u){
   if(u==null) return <span class="st">&quot;&quot;</span>;
   const s=String(u).trim(), m=/^([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000- \u007f]/g,<span class="st">&quot;&quot;</span>)); <span class="cm">// browsers ignore tabs and line breaks in a scheme</span>
