@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ali-ioi.github.io/">
 <link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="notes/feed.xml">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -73,7 +74,7 @@
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/grimoire.css">
 <link rel="stylesheet" href="css/journey.css">
-<script src="js/journey.js" defer data-drift="pages" data-reveal=".chapter > *, .colophon > *" data-marks="main h1, main h2, main h3"></script>
+<script src="js/journey.js" defer data-drift="pages" data-reveal=".chapter &gt; *, .colophon &gt; *" data-marks="main h1, main h2, main h3"></script>
 <script type="module" src="js/site.js"></script>
 </head>
 <body>
@@ -84,14 +85,22 @@
   <a class="brand" href="./" aria-current="page">Rihito</a>
   <nav aria-label="Main" class="row">
     <a href="#chapters">Chapters</a>
-    <a class="wide-only" href="#colophon">Colophon</a>
-    <a href="https://github.com/ALI-IOI">GitHub</a>
+    <a href="#workshop">Workshop</a>
+    <a href="notes/">Notes</a>
+    <a href="search.html">Search</a>
   </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="workshop/structures.html">The structure theatre</a></li><li><a href="workshop/trees.html">The expression tree</a></li><li><a href="workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="notes/">All notes</a></li><li><a href="notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="skills.html">Skills by evidence</a></li><li><a href="cv.html">CV</a></li><li><a href="paths.html">Reading paths</a></li><li><a href="activity.html">Recent work</a></li><li><a href="card.html">Card</a></li><li><a href="credits.html">Credits</a></li><li><a href="search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
   <button type="button" id="theme" hidden>Black pages</button>
 </div></header>
 
 <main id="main">
-  <section class="title wrap" aria-labelledby="name">
+<section class="title wrap" aria-labelledby="name">
     <h1 id="name">Mohammad Ali Gazi <span class="alias">called Rihito, a CSE student in Bangladesh</span></h1>
     <p class="pitch">I write C++ that runs in the browser through WebAssembly: a cafeteria ordering server built on my own data structures, and a solver that turns a family of curves into its orthogonal trajectories. I keep a public log of my path into robotics.</p>
     <p class="row">
@@ -115,6 +124,7 @@
       <p class="row">
         <a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a>
         <a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a>
+        <a class="btn btn--line" href="projects/cafeteria.html">Full chapter</a>
       </p>
     </article>
     <article class="chapter" id="infinite-approximation" aria-labelledby="p2">
@@ -127,9 +137,13 @@
         <dt>Hard part</dt><dd>Solving in closed form when the equation is separable, checking that answer, and falling back to RK4 when it is not.</dd>
         <dt>Result</dt><dd>The angle is measured at sampled crossings to check that the curves meet at right angles, and the derivation is shown step by step. All the mathematics is C++; JavaScript reads the inputs and draws.</dd>
       </dl>
+      <div class="plot" data-plot>
+        <p><a href="workshop/trees.html">See how a typed formula becomes a tree</a>, one step at a time.</p>
+      </div>
       <p class="row">
         <a class="btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Solve a family</a>
         <a class="btn btn--line" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Read the source</a>
+        <a class="btn btn--line" href="projects/infinite-approximation.html">Full chapter</a>
       </p>
     </article>
     <article class="chapter" id="journal" aria-labelledby="p3">
@@ -145,6 +159,29 @@
       <p class="row">
         <a class="btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a>
         <a class="btn btn--line" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Read the source</a>
+        <a class="btn btn--line" href="projects/journal.html">Full chapter</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="workshop" class="wrap chapters" aria-labelledby="workshop-h">
+    <h2 id="workshop-h">The back of the book</h2>
+    <article class="chapter" aria-labelledby="p4">
+      <h3 id="p4"><span class="num">IV</span> The workshop</h3>
+      <p class="lead">Take the projects apart. Place an order and see an array, a linked list, a ring and a stack change; type a formula and step through the parser; read what each structure costs on a real machine.</p>
+      <p class="row">
+        <a class="btn" href="workshop/structures.html">Move the structures</a>
+        <a class="btn btn--line" href="workshop/trees.html">Grow a tree</a>
+        <a class="btn btn--line" href="workshop/benchmarks.html">Read the benchmarks</a>
+      </p>
+    </article>
+    <article class="chapter" aria-labelledby="p5">
+      <h3 id="p5"><span class="num">V</span> The margins</h3>
+      <p class="lead">Short technical notes on code from these projects, and a page that puts each skill beside the lines that show it. If you have two minutes, are hiring, or teach, there is a reading order for you.</p>
+      <p class="row">
+        <a class="btn" href="notes/">Read the notes</a>
+        <a class="btn btn--line" href="skills.html">Skills, with evidence</a>
+        <a class="btn btn--line" href="paths.html">Choose a path</a>
       </p>
     </article>
   </section>
@@ -159,7 +196,7 @@
 
 <footer class="foot"><div class="wrap">
   <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
-  <p><a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+  <p><a href="credits.html">Credits</a> · <a href="notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
 </div></footer>
 </body>
 </html>

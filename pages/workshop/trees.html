@@ -1,0 +1,37 @@
+<!--{
+ "title": "From a formula to a tree, one step at a time · Rihito",
+ "name": "The expression tree",
+ "description": "Type a formula and step through the scanner, the two stacks and the tree that the Infinite Approximation parser builds, with its real error messages.",
+ "updated": "2026-12-22",
+ "scripts": ["tree.js"]
+}-->
+<header>
+  <p class="num">The workshop</p>
+  <h1>From a formula to a tree</h1>
+  <p class="lead">Type a formula with x, y and c. Step through it and see how two stacks turn a line of text into a tree. This is the parser inside <a href="{root}projects/infinite-approximation.html">Infinite Approximation</a>.</p>
+</header>
+<noscript><p class="notice">This page needs JavaScript. The note <a href="{root}notes/two-stacks-and-a-tree.html">Two stacks and a tree</a> explains the same thing in words.</p></noscript>
+
+<div class="grower" id="grower" hidden>
+  <form id="formula">
+    <label for="text">Formula</label>
+    <div class="fields"><input id="text" type="text" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false" value="c x^2 - 1"><button class="btn">Build the tree</button></div>
+    <p class="row chips" id="examples" role="group" aria-label="Examples"></p>
+  </form>
+  <p class="said" id="said" role="status"></p>
+  <div id="work">
+    <p class="row steps-row"><button class="btn btn--line" type="button" id="back">Back</button><button class="btn" type="button" id="next">Next step</button><button class="btn btn--line" type="button" id="play">Play</button><label class="slide">Step <input id="step" type="range" min="0" value="0"></label></p>
+    <section aria-labelledby="g-tokens"><h2 id="g-tokens">Tokens</h2><ol class="tokens" id="tokens"></ol></section>
+    <div class="two">
+      <section aria-labelledby="g-ops"><h2 id="g-ops">Waiting operators</h2><ol class="pile" id="ops"></ol></section>
+      <section aria-labelledby="g-vals"><h2 id="g-vals">Finished parts</h2><ol class="pile" id="vals"></ol></section>
+    </div>
+    <section aria-labelledby="g-tree"><h2 id="g-tree">The tree so far</h2><div class="forest" id="forest" tabindex="0" role="region" aria-labelledby="g-tree"></div></section>
+  </div>
+</div>
+
+<section>
+<h2>How close is this to the real program?</h2>
+<p>The page does not run the C++ engine. It runs <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/js/parse.js">a JavaScript parser</a> written to the same grammar: the same tokens, the same order of operations, the same limits and the same error messages. A test compares it with what the C++ printed for 104 inputs, the broken ones included.</p>
+<p>Like the original it tidies while it builds. <code>2*3</code> is stored as 6, <code>x+0</code> as x and <code>e^x</code> as a function of x, so the finished tree can be smaller than the formula.</p>
+</section>

@@ -140,7 +140,46 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } }
 /* one line from the start: in the stand-in font the header wrapped for a moment and pushed the page down */
 @media (min-width: 23rem) { .top .wrap { flex-wrap: nowrap; white-space: nowrap; } }
-@media print { .stage, .top, .skip, .row { display: none; } .title, .chapter { min-height: 0; width: auto; padding-block: 1rem; } .title > *, .colophon > * { max-width: none; } body { background: #fff; color: #000; } }
+@media print { .stage, .top, .skip, .row, .path-bar, .plot { display: none; } .title, .chapter { min-height: 0; width: auto; padding-block: 1rem; } .title > *, .colophon > * { max-width: none; } body { background: #fff; color: #000; } }
+
+/* the list of every page, in the header */
+.contents summary { font: 600 1.12rem/1 var(--body); padding: .85rem 0; cursor: pointer; }
+.contents summary:hover { color: var(--rubric); }
+.contents > nav { position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: min(100vw - 3rem, 62rem); max-height: calc(100svh - 5rem); overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem 2rem;
+  padding: 1.4rem 1.6rem 1.6rem; background: var(--page); border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; white-space: normal; box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / .28); }
+.contents p { color: var(--rubric); font-style: italic; font-weight: 600; margin: 0 0 .2rem; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents li a { display: block; padding: .5rem 0; line-height: 1.15; }
+.contents [aria-current] { color: var(--rubric); text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 52rem) { .top nav.row { display: none; } .contents > nav { right: 1.25rem; width: calc(100vw - 2.5rem); } }
+
+/* turning to another page of the site */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { transform-origin: 0 50%; animation: leaf-out .32s cubic-bezier(.5, 0, .9, .5) both; }
+  ::view-transition-new(root) { animation: leaf-in .38s var(--out) both; }
+}
+@keyframes leaf-out { to { transform: perspective(140vw) rotateY(-38deg); opacity: 0; } }
+@keyframes leaf-in { from { opacity: 0; } }
+
+/* the bar of a reading path (js/site.js) */
+.path-bar { position: sticky; bottom: 0; z-index: 3; background: var(--page); border-top: 1px solid var(--line); font-size: 1.05rem; }
+.path-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.5rem; min-height: 3.25rem; padding-block: .4rem; }
+.path-bar p { margin: 0 auto 0 0; }
+.path-bar a { padding: .55rem 0; }
+
+/* the small plot in chapter II (js/plot.js) */
+.plot { margin: 0 0 1.8rem; }
+.plot svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--page); touch-action: manipulation; cursor: crosshair; }
+.plot .fam { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.plot .cross { fill: none; stroke: var(--rubric); stroke-width: 2.4; }
+.plot .axis { stroke: var(--line); stroke-width: 1; }
+.plot .spot { fill: var(--rubric); }
+.plot select, .plot input { font: inherit; color: var(--ink); accent-color: var(--rubric); }
+.plot select { background: var(--page); border: 1px solid var(--metal); min-height: 44px; padding: 0 .6rem; }
+.plot .dials { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .8rem 0; }
+.plot label { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+.plot input[type="range"] { width: 8rem; min-height: 44px; }
 
 /* 404: a torn leaf */
 .torn-page { min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; background: var(--page-deep); }

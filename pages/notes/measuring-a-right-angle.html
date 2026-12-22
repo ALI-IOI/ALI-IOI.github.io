@@ -1,0 +1,39 @@
+<!--{
+ "title": "Measuring a right angle · Rihito",
+ "name": "Measuring a right angle",
+ "description": "Two lines are perpendicular when their slopes multiply to −1. That is true, and it is a poor test for a program. Why the cosine of the angle is better.",
+ "updated": "2026-12-22",
+ "published": "2026-12-22",
+ "kind": "note"
+}-->
+<header>
+  <h1>Measuring a right angle</h1>
+<!--date 2026-12-22-->
+  <p class="lead">School gives a quick test: two lines are perpendicular when their slopes multiply to −1. A program that uses it can pass bad curves and fail good ones.</p>
+</header>
+
+<section>
+<h2>What goes wrong with slopes</h2>
+<p><a href="{root}projects/infinite-approximation.html">Infinite Approximation</a> draws curves that should cross a family at right angles, and then checks itself. Its first check multiplied the slopes and accepted a product within 0.1 of −1.</p>
+<p>A slope is the tangent of an angle, and near a vertical line the tangent grows without limit. Take a line at 89° and one that crosses it at 89.9° instead of 90°. The angle is wrong by a tenth of a degree. The slopes are 57.29 and −0.0192, and their product is −1.10. The same error on a line at 45° gives −1.003.</p>
+<p>So one tolerance means different things in different directions. The check worked round that by skipping every slope over 5, which left the steep parts of each curve untested. A vertical line has no slope at all.</p>
+</section>
+
+<section>
+<h2>Use directions instead</h2>
+<p>A direction is a pair of numbers, and it has no weak spot. For two directions of length 1, multiply them part by part and add. The result is the cosine of the angle between them. It is 0 at a right angle and grows evenly with the error, whichever way the lines point.</p>
+<!--code inf-angle-->
+<p>The limit is now 0.02 in the cosine, which is about 1.1° everywhere.</p>
+</section>
+
+<section>
+<h2>A check that could not fail</h2>
+<p>The second weakness was harder to see. In some cases the program reported the result as exact. It multiplied the family’s slope by the slope from the new equation, simplified, and got −1.</p>
+<p>But the new equation is made by taking −1 divided by the family’s slope. Multiplying the two back together gives −1 whatever the drawn curves do. The check compared a statement with itself.</p>
+<p>Now “exact” is said only when there is a solved formula for the crossing curves. Its slope comes from differentiating that formula, by a separate route, so it can disagree. Without a formula the page says “measured”, and gives the largest error and the number of points it had to skip.</p>
+</section>
+
+<section>
+<h2>What is left out, and said so</h2>
+<p>Some points have no single direction: the origin, where every curve of <code>y = c x²</code> meets, or the corner of <code>y = |x| + c</code>. They are skipped and counted, and the count is shown. A check should say how much it did not look at.</p>
+</section>

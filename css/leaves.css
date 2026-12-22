@@ -1,0 +1,165 @@
+/* The inner pages: one column of text, code, drawings and the workshop's moving parts. Colours and type: grimoire.css. */
+.leaf { width: min(100% - 3rem, 52rem); padding-block: 2.5rem 5rem; }
+.leaf:has(.theatre, .grower, .charts) { width: min(100% - 3rem, 72rem); }
+.leaf h1 { font-size: calc(var(--name) * .72); margin-bottom: 1.4rem; overflow-wrap: break-word; }
+.leaf h2 { font-size: calc(var(--h2) * .72); margin: 3rem 0 1rem; }
+.leaf h3 { font: 600 1.22em/1.2 var(--body); letter-spacing: 0; margin: 2rem 0 .5rem; }
+:root[data-theme="dark"] .leaf h3 { font-weight: 600; }
+.leaf ul, .leaf ol { max-width: 36em; padding-left: 1.3em; }
+.leaf li { margin-bottom: .45em; }
+.leaf .lead { font-size: 1.12em; }
+.leaf header .num { margin-bottom: .5rem; }
+.leaf header { margin-bottom: 1rem; }
+.leaf .row { margin-block: 1.2rem; max-width: none; }
+.leaf a, .leaf code { overflow-wrap: anywhere; }
+.date, .measured, .under { color: var(--ink-2); font-size: .92em; }
+.notice { border: 1px solid var(--line); padding: 1rem 1.2rem; }
+
+.code { margin: 1rem 0 1.8rem; border: 1px solid var(--line); background: var(--page-deep); }
+.code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; }
+.code code { font: 400 .92rem/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-numeric: normal; overflow-wrap: normal; }
+.code .cm { color: var(--ink-2); font-style: italic; }
+.code .st { color: var(--rubric); }
+.code figcaption { border-top: 1px solid var(--line); padding: .5rem 1.1rem; font-size: .88em; }
+
+.drawing { display: block; width: min(100%, 30rem); height: auto; margin: 1.2rem 0 1.8rem; }
+.dr-box { fill: var(--page); stroke: var(--line); }
+.dr-strong { fill: var(--ink); stroke: var(--ink); }
+.dr-name, .dr-what { text-anchor: middle; fill: var(--ink); font: 600 17px var(--body); }
+.dr-what { font: var(--body-weight) 13.5px var(--body); fill: var(--ink-2); }
+.dr-strong + .dr-name, .dr-strong + .dr-name + .dr-what { fill: var(--page); }
+.dr-line { fill: none; stroke: var(--rubric); stroke-width: 1.5; }
+.dr-note { fill: var(--ink-2); font: italic var(--body-weight) 14px var(--body); }
+
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 2rem; margin: 1.2rem 0 1.6rem; }
+.results > div { display: flex; flex-direction: column-reverse; border-top: 1px solid var(--line); padding-top: .6rem; }
+.results dt { color: var(--ink-2); font-size: .92em; }
+.results dd { margin: 0; font-size: 1.7em; line-height: 1.1; color: var(--rubric); font-variant-numeric: lining-nums; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem 2.5rem; }
+.chart { margin: 0; }
+.chart h3 { margin-top: .5rem; }
+.chart svg { display: block; width: 100%; height: auto; }
+.dr-grid { stroke: var(--line); stroke-width: .6; opacity: .7; }
+.dr-tick { fill: var(--ink-2); font: var(--body-weight) 13px var(--body); font-variant-numeric: lining-nums; }
+.dr-mid { text-anchor: middle; } .dr-end { text-anchor: end; }
+.dr-ideal { fill: none; stroke: var(--num); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.dr-real { fill: none; stroke: var(--rubric); stroke-width: 2.2; }
+.dr-dot { fill: var(--rubric); }
+.chart figcaption { font-size: .92em; color: var(--ink-2); }
+summary { cursor: pointer; }
+.chart summary { padding: .5rem 0; font-size: .92em; }
+table { border-collapse: collapse; font-size: .95em; }
+th, td { text-align: left; padding: .4rem 1.2rem .4rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td { font-variant-numeric: lining-nums; }
+.wide { overflow-x: auto; }
+
+.leaf .notes, .leaf .found { list-style: none; padding: 0; max-width: 40em; }
+.notes h2 { margin: 2.4rem 0 .2rem; }
+.notes .date { margin-bottom: .4rem; }
+.steps li a { font-weight: 600; }
+.steps li span { display: block; color: var(--ink-2); }
+
+/* controls */
+.fields { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; }
+.leaf label { font-weight: 600; }
+.fields label { display: grid; gap: .25rem; }
+.leaf :is(input:not([type="range"]), select) { font: inherit; font-variant-numeric: lining-nums; color: var(--ink); background: var(--page); border: 1px solid var(--metal); min-height: 48px; padding: .3rem .7rem; }
+.fields input[type="number"] { width: 5.5rem; }
+.fields input:is([type="text"], [type="search"]) { flex: 1 1 14rem; min-width: 0; }
+fieldset { border: 1px solid var(--line); margin: 0; padding: .9rem 1.1rem 1.1rem; }
+legend { color: var(--rubric); font-weight: 600; font-style: italic; padding: 0 .4rem; }
+.desk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.2rem; }
+.desk .row { margin: 1rem 0 0; }
+.said { min-height: 2.9em; margin: 1rem 0; max-width: 46em; }
+.said.bad { color: var(--rubric); font-weight: 600; }
+.theatre h2, .grower h2 { margin-top: 1.4rem; }
+
+/* the structure theatre */
+@media (min-width: 60rem) { .theatre { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; } .theatre > :is(.desk, .said) { grid-column: 1 / -1; } }
+.leaf :is(.cells, .chain, .pile, .tokens) { list-style: none; padding: 0; margin: 1rem 0; max-width: none; }
+.leaf :is(.cells, .chain, .pile, .tokens) li { margin: 0; }
+.cells { display: grid; gap: .4rem; }
+.cells li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .1rem .8rem; align-items: center; border: 1px solid var(--line); padding: .5rem .8rem; }
+.cells .at { color: var(--num); font-weight: 600; }
+.cells meter { grid-column: 2 / -1; width: 100%; height: .6rem; }
+.cells .on, .is-new { border-color: var(--rubric) !important; }
+.ring svg { display: block; width: min(100%, 24rem); height: auto; margin: .5rem auto; }
+.ring .slot { fill: var(--page); stroke: var(--line); }
+.ring .slot.live { fill: var(--page-deep); stroke: var(--ink-2); }
+.ring .slot.off { stroke-dasharray: 4 4; }
+.ring text { text-anchor: middle; fill: var(--ink); font: 600 13px var(--body); font-variant-numeric: lining-nums; }
+.ring .old { fill: var(--ink-2); font-style: italic; font-weight: 400; }
+.ring .gone { fill: var(--rubric); text-decoration: line-through; }
+.ring .index { fill: var(--num); font-size: 12px; }
+.ring .hand { stroke-width: 2; fill: none; transition: transform .5s var(--out); transform-origin: 150px 150px; }
+.ring .front { stroke: var(--rubric); } .ring .rear { stroke: var(--num); stroke-dasharray: 5 3; }
+.ring .key-front { fill: var(--rubric); } .ring .key-rear { fill: var(--num); }
+.chain { display: flex; flex-wrap: wrap; gap: .8rem 1.9rem; max-height: 26rem; overflow: auto; padding: .3rem !important; }
+.chain li { position: relative; width: 9.2rem; border: 1px solid var(--line); padding: .5rem .7rem; font-size: .92em; line-height: 1.25; }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; left: calc(100% + .45rem); top: .9rem; color: var(--rubric); }
+.chain b, .chain span { display: block; }
+.chain .end { color: var(--num); font-style: italic; }
+.chain .Cancelled b { text-decoration: line-through; }
+.chain button { font: 600 1rem/1 var(--body); color: var(--rubric); background: none; border: 1px solid var(--line); min-height: 44px; width: 100%; margin-top: .4rem; cursor: pointer; }
+.pile { display: grid; gap: .35rem; }
+.pile li { border: 1px solid var(--line); padding: .45rem .8rem; overflow-wrap: anywhere; }
+.pile li:first-child:not(.empty) { border-color: var(--ink-2); }
+.empty { color: var(--ink-2); font-style: italic; border-style: dashed !important; }
+@media (prefers-reduced-motion: no-preference) { :root:not(.jr-paused) .is-new { animation: arrive .5s var(--out); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-1rem); } }
+
+/* the tree page */
+.grower form > label { display: block; margin-bottom: .3rem; }
+.chips button, .tokens li { font: 500 .95rem/1 ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-numeric: normal; }
+.chips button { color: var(--ink); background: none; border: 1px solid var(--metal); min-height: 44px; padding: 0 .9rem; cursor: pointer; }
+.slide { display: flex; align-items: center; gap: .6rem; flex: 1 1 12rem; }
+.slide input { flex: 1; min-width: 6rem; min-height: 44px; accent-color: var(--rubric); }
+.tokens { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tokens li { border: 1px solid var(--line); padding: .6rem .7rem; }
+.tokens .past { color: var(--ink-2); background: var(--page-deep); }
+.tokens .now { border-color: var(--rubric); color: var(--on-rubric); background: var(--rubric); }
+.tokens .implied { border-style: dashed; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.forest { overflow-x: auto; min-height: 9rem; border: 1px solid var(--line); padding: .5rem; }
+.forest svg { display: block; margin: 0 auto; }
+.forest line { stroke: var(--line); stroke-width: 1.5; }
+.forest rect { fill: var(--page); stroke: var(--ink-2); }
+.forest .leafy rect { fill: var(--page-deep); }
+.forest .fresh rect { stroke: var(--rubric); stroke-width: 2.5; }
+.forest text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); font: 500 15px ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+.found li { border-top: 1px solid var(--line); padding: 1rem 0; }
+.found p { margin: .2rem 0 0; }
+mark { background: none; color: var(--rubric); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+/* the card */
+.card { width: 85mm; height: 55mm; max-width: 100%; display: flex; justify-content: space-between; gap: 4mm; padding: 5mm; border: 1px solid #b79b5e; background: #fff; color: #21160b; font-size: 11pt; line-height: 1.25; }
+.card p { margin: 0 0 1.5mm; }
+.card .card-name { font: 700 13pt/1.1 var(--display); }
+.card .card-alias { font-style: italic; }
+.card .card-at { margin-top: 6mm; font-size: 10pt; }
+.qr { flex: none; align-self: center; width: 28mm; height: 28mm; background: #fff; }
+.qr path { fill: #000; }
+
+/* the CV: one side of A4 */
+.cv h1 { margin-bottom: .4rem; }
+.cv h2 { margin-top: 1.8rem; }
+.cv h3 { margin: 1.1rem 0 0; }
+.cv .under { margin-bottom: .3rem; }
+
+@media (max-width: 60rem) { .leaf, .leaf:has(.theatre, .grower, .charts) { width: min(100% - 2.5rem, 44rem); } .leaf { padding-top: 1.2rem; } }
+@media (max-width: 30rem) { .two { grid-template-columns: 1fr 1fr; gap: .8rem; } .leaf .row .btn { flex: 1 1 auto; justify-content: center; } .chain li { width: 8.2rem; } }
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  .leaf, .leaf:has(.theatre, .grower, .charts) { width: 100%; padding: 0; }
+  .leaf { font-size: 10.5pt; line-height: 1.35; color: #000; }
+  .leaf :is(h1, h2, h3, a) { color: #000; }
+  .leaf h2, .leaf h3 { break-after: avoid; }
+  .code, .drawing, .chart, .results > div, .notes li { break-inside: avoid; }
+  .code pre { white-space: pre-wrap; } .code code { font-size: 8pt; }
+  .theatre, .grower, .foot, .said, form { display: none !important; }
+  .cv h1 { font-size: 22pt; } .cv h2 { font-size: 13pt; margin: 4mm 0 1.5mm; border-bottom: 1px solid #000; } .cv h3 { font-size: 11.5pt; margin-top: 2.5mm; }
+  .cv :is(p, ul) { margin-bottom: 1.2mm; max-width: none; } .cv li { margin-bottom: .6mm; } .cv .under { color: #333; }
+  .card-page > header { display: none; }
+}

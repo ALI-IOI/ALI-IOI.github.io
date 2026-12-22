@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rihito’s Journal, how it works · Rihito</title>
+<meta name="description" content="A learning log for robotics in plain JavaScript: sync between devices without a server, a 3D screen drawn in text characters, and tests against unsafe input.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/projects/journal.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/projects/journal.html">
+<meta property="og:title" content="Rihito’s Journal, how it works · Rihito">
+<meta property="og:description" content="A learning log for robotics in plain JavaScript: sync between devices without a server, a 3D screen drawn in text characters, and tests against unsafe input.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/projects-journal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Rihito’s Journal, beside an open grimoire inside a brass dial.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rihito’s Journal, how it works · Rihito">
+<meta name="twitter:description" content="A learning log for robotics in plain JavaScript: sync between devices without a server, a 3D screen drawn in text characters, and tests against unsafe input.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/projects-journal.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html" aria-current="page">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap">
+<header>
+  <p class="num">Chapter III</p>
+  <h1>Rihito’s Journal</h1>
+  <p class="lead">My plan, Flight Path 2029, runs from a first Arduino to ROS 2, drones and a research Masters. The journal holds its phases, deadlines and parts, and what I have finished. It is an app in plain JavaScript with no framework.</p>
+  <p class="row"><a class="btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a><a class="btn btn--line" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Read the source</a></p>
+</header>
+
+<section>
+<h2 id="the-problem">The problem</h2>
+<p>A plan for several years has to be easy to change, has to open on a phone in a workshop, and must not be lost. There is no server and no account system behind it, only files on GitHub Pages.</p>
+</section>
+
+<section>
+<h2 id="how-it-works">How it works</h2>
+<p>Dates, targets and items live in <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/data/journal.js">one data file</a>. The app reads it and draws every page from it. Changes made in the app’s Console are saved in the browser, on top of the file.</p>
+<p>To move progress between devices, the app can write to a private GitHub Gist that the owner sets up. Each item carries the time it last changed, and the newer one wins, item by item. A script also packs the whole journal into a single file that works offline.</p>
+</section>
+
+<section>
+<h2 id="architecture">Architecture</h2>
+<svg class="drawing" viewBox="0 0 360 472" role="img" aria-label="From top to bottom: a data file and saved changes feed the app, which draws the pages through an escaping layer. The app syncs with a private Gist. A separate 3D scene draws the drone in text characters."><rect class="dr-box" x="8" y="8" width="166" height="56"/><text class="dr-name" x="91" y="33">Data file</text><text class="dr-what" x="91" y="51">phases, items, dates</text><rect class="dr-box" x="186" y="8" width="166" height="56"/><text class="dr-name" x="269" y="33">This browser</text><text class="dr-what" x="269" y="51">saved changes</text><path class="dr-line" d="M180 68V102m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="90">read at start</text><rect class="dr-box dr-strong" x="8" y="108" width="344" height="56"/><text class="dr-name" x="180" y="133">App</text><text class="dr-what" x="180" y="151">one script, no framework</text><path class="dr-line" d="M180 168V202m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="190">every text and link</text><rect class="dr-box dr-strong" x="8" y="208" width="344" height="56"/><text class="dr-name" x="180" y="233">Escaping layer</text><text class="dr-what" x="180" y="251">safe.js</text><path class="dr-line" d="M180 268V302m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="290">HTML</text><rect class="dr-box" x="8" y="308" width="166" height="56"/><text class="dr-name" x="91" y="333">Pages</text><text class="dr-what" x="91" y="351">mission, tracker, parts</text><rect class="dr-box" x="186" y="308" width="166" height="56"/><text class="dr-name" x="269" y="333">3D screen</text><text class="dr-what" x="269" y="351">loaded separately</text><path class="dr-line" d="M180 368V402m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="390">after a change</text><rect class="dr-box" x="8" y="408" width="344" height="56"/><text class="dr-name" x="180" y="433">Private Gist</text><text class="dr-what" x="180" y="451">newer item wins</text></svg>
+<p>The 3D screen is a separate file. With reduced motion, Save-Data or no WebGL 2, a still picture stands in and that file is not downloaded.</p>
+</section>
+
+<section>
+<h2 id="the-code-piece-by-piece">The code, piece by piece</h2>
+<h3 id="a-link-has-to-earn-its-place">A link has to earn its place</h3>
+<p>Text can arrive from a backup or a synced Gist, so it is not trusted. Browsers ignore tabs and line breaks inside a link’s scheme, so a script link can hide from a simple comparison. The check removes them first and then allows only web and mail links.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="js/safe.js, lines 9 to 13"><code>function safeUrl(u){
+  if(u==null) return <span class="st">&quot;&quot;</span>;
+  const s=String(u).trim(), m=/^([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000- \u007f]/g,<span class="st">&quot;&quot;</span>)); <span class="cm">// browsers ignore tabs and line breaks in a scheme</span>
+  return !m||/^(https?|mailto)$/i.test(m[1])?esc(s):<span class="st">&quot;#&quot;</span>;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/js/safe.js#L9-L13">js/safe.js, lines 9 to 13</a></figcaption></figure>
+<h3 id="the-newer-item-wins">The newer item wins</h3>
+<p>This is the whole merge. An incoming item is taken only if it is newer than the local one or there is no local one.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="js/app.js, line 731"><code>if(o.progress&amp;&amp;typeof o.progress===<span class="st">&quot;object&quot;</span>) Object.entries(o.progress).forEach(([id,x])=&gt;{if(!x) return; const l=prog[id]; if(force||!l||(x.u||0)&gt;(l.u||0)){if(JSON.stringify(l)!==JSON.stringify(x)){prog[id]=x; changed=true;}}});</code></pre><figcaption><a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/js/app.js#L731">js/app.js, line 731</a></figcaption></figure>
+<h3 id="a-drone-made-of-characters">A drone made of characters</h3>
+<p>The picture is drawn on the graphics card, then each cell is matched to a character. Brightness alone would make a grey smear, so a cell is split into six zones and compared with the shape of each character.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="scene/src/ascii.js, lines 28 to 45"><code>void main() {
+  vec2 cell = floor(gl_FragCoord.xy); vec4 sum = vec4(0.); float z[6];
+  for (int i = 0; i &lt; 6; i++) {
+    vec2 mid = vec2(i % 2 == 0 ? .25 : .75, (5. - 2. * float(i / 2)) / 6.);
+    vec4 a = at(cell, mid + vec2(-.12, .08)) + at(cell, mid + vec2(.12, .08)) + at(cell, mid + vec2(-.12, -.08)) + at(cell, mid + vec2(.12, -.08));
+    z[i] = lum(a) / 4.; sum += a / 24.;
+  }
+  float top = 0.; for (int i = 0; i &lt; 6; i++) top = max(top, z[i]);
+  if (top &lt; .035) { o = vec4(0.); return; }
+  for (int i = 0; i &lt; 6; i++) z[i] = z[i] * z[i] / top;          <span class="cm">// sharpens edges inside the cell</span>
+  vec3 A = vec3(z[0], z[1], z[2]), B = vec3(z[3], z[4], z[5]); float best = 1e9; int hit = 0;
+  for (int g = 0; g &lt; ${N}; g++) {
+    vec3 a = A - uShape[g * 2], b = B - uShape[g * 2 + 1]; float d = dot(a, a) + dot(b, b);
+    if (d &lt; best) { best = d; hit = g; }
+  }
+  vec3 hue = sum.rgb / max(max(sum.r, max(sum.g, sum.b)), 1e-3);
+  o = vec4(hue * (.42 + .58 * clamp(top * 1.25, 0., 1.)), float(hit) / 255.);
+}`,</code></pre><figcaption><a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/scene/src/ascii.js#L28-L45">scene/src/ascii.js, lines 28 to 45</a></figcaption></figure>
+<h3 id="one-gate-per-phase">One gate per phase</h3>
+<p>The drone flies through a gate for every phase of the plan, so the scene follows the same data as the pages.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="scene/src/flight.js, lines 40 to 46"><code><span class="cm">// ---- one gate per phase, laid out along +Z (the nose); passed gates are green, the current one orange</span>
+const ring = new THREE.TorusGeometry(2.5, .085, 5, 6), foot = new THREE.CylinderGeometry(.05, .05, 2.6, 5);
+const gates = phases.map((p, i) =&gt; {
+  const m = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .1, transparent: true }), g = new THREE.Group(), r = new THREE.Mesh(ring, m); r.rotation.z = Math.PI / 6;
+  const legs = [-1, 1].map((s) =&gt; { const l = new THREE.Mesh(foot, m); l.position.set(s * 1.3, -3.4, 0); return l; });
+  g.add(r, ...legs); g.userData = { m, i }; scene.add(g); return g;
+});</code></pre><figcaption><a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/scene/src/flight.js#L40-L46">scene/src/flight.js, lines 40 to 46</a></figcaption></figure>
+</section>
+
+<section>
+<h2 id="the-hard-bug">The hard bug</h2>
+<p>Sync read the Gist when the app started and wrote to it after each change. If that first read failed, for example on a bad connection, the app carried on with what it had. The next edit then wrote the old local copy over newer progress from another device.</p>
+<p>The fix is one flag. Until the Gist has been read, a change triggers a read, and the write follows from that.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="js/app.js, lines 745 to 749"><code>function markDirty(){ if(syncing) return; gDirty=true; const g=gcfg(); if(!g.token||!g.id) return; clearTimeout(gTimer); gTimer=setTimeout(()=&gt;gRead?pushGist():pullGist(),2500); } <span class="cm">// not read yet: read first, which then sends this change too</span>
+let syncing=false;
+async function pushGist(){const g=gcfg(); if(!g.token||!g.id||gBusy||!gRead) return; gBusy=true;
+  try{await gfetch(GAPI+<span class="st">&quot;/&quot;</span>+g.id,{method:<span class="st">&quot;PATCH&quot;</span>,body:JSON.stringify({files:{<span class="st">&quot;journal.json&quot;</span>:{content:JSON.stringify(bundle())}}})}); gDirty=false; gLast=new Date(); gstat(); if(mode!==<span class="st">&quot;db&quot;</span>) setSync(true,<span class="st">&quot;Gist synced&quot;</span>);}
+  catch(e){gstat(<span class="st">&quot;Push failed: &quot;</span>+e.message,1); if(mode!==<span class="st">&quot;db&quot;</span>) setSync(false,<span class="st">&quot;Sync failed&quot;</span>);} finally{gBusy=false;}}</code></pre><figcaption><a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/js/app.js#L745-L749">js/app.js, lines 745 to 749</a></figcaption></figure>
+<p>The commit is <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/commit/2dba363345a3c215448ee173f29d67c93617077c"><code>2dba363</code></a>. Four tests cover it, the failed first read among them.</p>
+</section>
+
+<section>
+<h2 id="results">Results</h2>
+<p>From the public code at commit <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/tree/e1c1c5af1082e30256ce4c51d768ddbdb18f4729"><code>e1c1c5a</code></a>, tested on 22 December 2026 on the machine described on the <a href="../workshop/benchmarks.html">benchmarks page</a>.</p>
+<dl class="results">
+<div><dt>Tests passed</dt><dd>16 of 16</dd></div>
+<div><dt>App script, compressed</dt><dd>50 kB</dd></div>
+<div><dt>3D screen, compressed</dt><dd>230 kB</dd></div>
+</dl>
+<p>The app script is one long file. It works and it is tested where it handles outside data, but it is harder to read than the two C++ projects.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!--{
+ "title": "Mohammad Ali Gazi (Rihito) · C++, WebAssembly, robotics",
+ "name": "Title page",
+ "description": "Projects by Mohammad Ali Gazi (Rihito, ALI-IOI), a CSE student in Bangladesh: a cafeteria pre-order system in C++ running as WebAssembly, an orthogonal-trajectories solver, and a robotics learning journal.",
+ "updated": "2026-12-22",
+ "social": "Mohammad Ali Gazi (Rihito) · projects",
+ "socialDescription": "C++ compiled to WebAssembly, hand-built data structures, an orthogonal-trajectories solver and a robotics journal.",
+ "shareAlt": "Mohammad Ali Gazi (Rihito): the name beside an open grimoire inside a brass dial."
+}-->
+  <section class="title wrap" aria-labelledby="name">
+    <h1 id="name">Mohammad Ali Gazi <span class="alias">called Rihito, a CSE student in Bangladesh</span></h1>
+    <p class="pitch">I write C++ that runs in the browser through WebAssembly: a cafeteria ordering server built on my own data structures, and a solver that turns a family of curves into its orthogonal trajectories. I keep a public log of my path into robotics.</p>
+    <p class="row">
+      <a class="btn" href="#chapters">Open the book</a>
+      <button class="btn btn--line" type="button" id="stop-time" hidden>Stop time</button>
+    </p>
+  </section>
+
+  <section id="chapters" class="wrap chapters" aria-labelledby="chapters-h">
+    <h2 id="chapters-h">Three chapters</h2>
+    <article class="chapter" id="cafeteria" aria-labelledby="p1">
+      <h3 id="p1"><span class="num">I</span> Cafeteria <span class="nb">Pre-Order</span> System</h3>
+      <div class="plate"><img src="assets/shots/cafeteria.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="The cafeteria site’s home page: a red hero reading ‘Cooked to order, served by token’ beside a ‘Now serving’ token circle."></div>
+      <p class="lead">Everyone at the university reserves freshly cooked food before a cutoff, staff mark food ready, and the system sends the emails. My Data Structures and Algorithms I course project, in C++17 and WebAssembly.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A C++ web server whose reservation logic runs only on hand-built data structures: an array menu, a linked list of reservations, circular cooking queues, an undo stack for staff. A build test fails if an STL container sneaks in.</dd>
+        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so every visitor gets a private demo cafeteria with its own clock and inbox.</dd>
+        <dt>Result</dt><dd>Argon2id password hashing, HttpOnly session cookies and a content security policy; nine automated test suites run with CTest, including more than 250 unit test cases.</dd>
+      </dl>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a>
+        <a class="btn btn--line" href="{root}projects/cafeteria.html">Full chapter</a>
+      </p>
+    </article>
+    <article class="chapter" id="infinite-approximation" aria-labelledby="p2">
+      <h3 id="p2"><span class="num">II</span> Infinite Approximation</h3>
+      <div class="plate"><img src="assets/shots/infinite-approximation.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="Infinite Approximation drawing the parabolas y = c x squared and their orthogonal trajectories, ellipses drawn as green snakes biting their tails."></div>
+      <p class="lead">Type a one-parameter family of curves, such as <code>y = c x^2</code>, and see its orthogonal trajectories. The differential equations are worked by a C++ engine compiled to WebAssembly.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A scanner and a shunting-yard parser build an expression tree; the tool differentiates the family, eliminates <code>c</code>, swaps dy/dx for −1/(dy/dx) and solves the new equation.</dd>
+        <dt>Hard part</dt><dd>Solving in closed form when the equation is separable, checking that answer, and falling back to RK4 when it is not.</dd>
+        <dt>Result</dt><dd>The angle is measured at sampled crossings to check that the curves meet at right angles, and the derivation is shown step by step. All the mathematics is C++; JavaScript reads the inputs and draws.</dd>
+      </dl>
+      <div class="plot" data-plot>
+        <p><a href="{root}workshop/trees.html">See how a typed formula becomes a tree</a>, one step at a time.</p>
+      </div>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Solve a family</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Read the source</a>
+        <a class="btn btn--line" href="{root}projects/infinite-approximation.html">Full chapter</a>
+      </p>
+    </article>
+    <article class="chapter" id="journal" aria-labelledby="p3">
+      <h3 id="p3"><span class="num">III</span> Rihito’s Journal</h3>
+      <div class="plate"><img src="assets/shots/journal.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="The journal’s home page: the title beside a drone, half drawn in text characters and half solid, over a route panel."></div>
+      <p class="lead">My Flight Path 2029 tracker: Arduino, then ESP32, ROS 2, drones and a research Masters. A learning log written in plain JavaScript.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A plain HTML, CSS and JavaScript app with no framework. Dates, targets and items live in one data file and can be edited in the app’s Console.</dd>
+        <dt>Hard part</dt><dd>Keeping progress in step across devices without a server: the journal syncs through a private GitHub Gist.</dd>
+        <dt>Result</dt><dd>On phones and tablets a lighter mode switches on by itself, so the 3D background stays smooth.</dd>
+      </dl>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Read the source</a>
+        <a class="btn btn--line" href="{root}projects/journal.html">Full chapter</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="workshop" class="wrap chapters" aria-labelledby="workshop-h">
+    <h2 id="workshop-h">The back of the book</h2>
+    <article class="chapter" aria-labelledby="p4">
+      <h3 id="p4"><span class="num">IV</span> The workshop</h3>
+      <p class="lead">Take the projects apart. Place an order and see an array, a linked list, a ring and a stack change; type a formula and step through the parser; read what each structure costs on a real machine.</p>
+      <p class="row">
+        <a class="btn" href="{root}workshop/structures.html">Move the structures</a>
+        <a class="btn btn--line" href="{root}workshop/trees.html">Grow a tree</a>
+        <a class="btn btn--line" href="{root}workshop/benchmarks.html">Read the benchmarks</a>
+      </p>
+    </article>
+    <article class="chapter" aria-labelledby="p5">
+      <h3 id="p5"><span class="num">V</span> The margins</h3>
+      <p class="lead">Short technical notes on code from these projects, and a page that puts each skill beside the lines that show it. If you have two minutes, are hiring, or teach, there is a reading order for you.</p>
+      <p class="row">
+        <a class="btn" href="{root}notes/">Read the notes</a>
+        <a class="btn btn--line" href="{root}skills.html">Skills, with evidence</a>
+        <a class="btn btn--line" href="{root}paths.html">Choose a path</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="colophon" class="wrap colophon" aria-labelledby="colophon-h">
+    <h2 id="colophon-h">Colophon</h2>
+    <p>I study computer science and engineering at BAUSTK in Bangladesh. My plan, Flight Path 2029, runs from Arduino and the ESP32 to ROS 2, drones and a research Masters; the journal tracks every step of it.</p>
+    <p>I work with C++, WebAssembly, data structures, JavaScript and robotics. Everything I publish is on <a href="https://github.com/ALI-IOI">github.com/ALI-IOI</a>.</p>
+    <p>The dial was modelled in Blender after the paper discs of 16th-century astronomy books, and while it runs its hand shows your hour, until you open a chapter. The leaves carry the words of this page. Set in Cinzel Decorative and Cormorant Garamond by day, UnifrakturMaguntia and EB Garamond on the black pages.</p>
+  </section>
