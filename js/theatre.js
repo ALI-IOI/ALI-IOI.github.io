@@ -40,9 +40,9 @@ function drawRing() {
   q.slots.forEach((r, s) => {
     const a = s * step, b = a + step, mid = a + step / 2, live = (s - q.front + q.capacity) % q.capacity < q.count;
     pic.append(svg("path", { class: `slot${live ? " live" : r ? " off" : ""}`, d: `M${point(140, a)}A140 140 0 0 1 ${point(140, b)}L${point(76, b)}A76 76 0 0 0 ${point(76, a)}Z` }));
-    const [x, y] = point(110, mid).split(" ").map(Number);
+    const [x, y] = point(115, mid).split(" ").map(Number);
     if (r) pic.append(svg("text", { x, y: y + 5, class: !live ? "old" : r.status === "Cancelled" ? "gone" : "" }, resCode(r.id)));
-    const [ix, iy] = point(86, mid).split(" ").map(Number);
+    const [ix, iy] = point(85, mid).split(" ").map(Number);
     pic.append(svg("text", { x: ix, y: iy + 4, class: "index" }, s));
   });
   // the hands keep turning the same way when an index wraps from the last slot to 0
