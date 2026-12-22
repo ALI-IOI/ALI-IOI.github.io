@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mohammad Ali Gazi (Rihito) · C++, WebAssembly, robotics</title>
 <meta name="description" content="Projects by Mohammad Ali Gazi (Rihito, ALI-IOI), a CSE student in Bangladesh: a cafeteria pre-order system in C++ running as WebAssembly, an orthogonal-trajectories solver, and a robotics learning journal.">
 <meta name="author" content="Mohammad Ali Gazi">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ali-ioi.github.io/">
 <link rel="me" href="https://github.com/ALI-IOI">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -70,127 +70,94 @@
  ]
 }
 </script>
-<link rel="preload" href="ds/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="ds/rihito.css">
-<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/grimoire.css">
+<script type="module" src="js/site.js"></script>
 </head>
-<body class="r r-graph">
-<a class="r-skip" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="stage" id="stage" aria-hidden="true"></div>
 
-<header class="r-header"><div class="r-wrap">
-  <a class="r-brand" href="./" aria-current="page">Rihito <span class="r-label">ALI-IOI</span></a>
-  <nav class="r-nav" aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-current="page">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="#chapters">Chapters</a>
+    <a class="wide-only" href="#colophon">Colophon</a>
     <a href="https://github.com/ALI-IOI">GitHub</a>
   </nav>
+  <button type="button" id="theme" hidden>Black pages</button>
 </div></header>
 
 <main id="main">
-  <section class="hero r-wrap" aria-labelledby="name">
-    <div class="hero-text">
-      <p class="r-label">CSE student · Bangladesh</p>
-      <h1 id="name">Mohammad Ali Gazi <span class="alias">(Rihito)</span></h1>
-      <p class="pitch">I write C++ that runs in the browser through WebAssembly: a cafeteria ordering server built on my own data structures, and a solver that turns a family of curves into its orthogonal trajectories. I keep a public log of my path into robotics.</p>
-      <p class="r-cluster">
-        <a class="r-btn" href="#projects">See the projects</a>
-        <a class="r-btn r-btn--ghost" href="https://github.com/ALI-IOI">GitHub profile</a>
+  <section class="title wrap" aria-labelledby="name">
+    <h1 id="name">Mohammad Ali Gazi <span class="alias">called Rihito, a CSE student in Bangladesh</span></h1>
+    <p class="pitch">I write C++ that runs in the browser through WebAssembly: a cafeteria ordering server built on my own data structures, and a solver that turns a family of curves into its orthogonal trajectories. I keep a public log of my path into robotics.</p>
+    <p class="row">
+      <a class="btn" href="#chapters">Open the book</a>
+      <button class="btn btn--line" type="button" id="stop-time" hidden>Stop time</button>
+    </p>
+  </section>
+
+  <section id="chapters" class="wrap chapters" aria-labelledby="chapters-h">
+    <h2 id="chapters-h">Three chapters</h2>
+    <article class="chapter" id="cafeteria" aria-labelledby="p1">
+      <h3 id="p1"><span class="num">I</span> Cafeteria <span class="nb">Pre-Order</span> System</h3>
+      <div class="plate"><img src="assets/shots/cafeteria.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="The cafeteria site’s home page: a red hero reading ‘Cooked to order, served by token’ beside a ‘Now serving’ token circle."></div>
+      <p class="lead">Everyone at the university reserves freshly cooked food before a cutoff, staff mark food ready, and the system sends the emails. My Data Structures and Algorithms I course project, in C++17 and WebAssembly.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A C++ web server whose reservation logic runs only on hand-built data structures: an array menu, a linked list of reservations, circular cooking queues, an undo stack for staff. A build test fails if an STL container sneaks in.</dd>
+        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so every visitor gets a private demo cafeteria with its own clock and inbox.</dd>
+        <dt>Result</dt><dd>Argon2id password hashing, HttpOnly session cookies and a content security policy; nine automated test suites run with CTest, including more than 250 unit test cases.</dd>
+      </dl>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a>
       </p>
-    </div>
-    <svg class="sigil" viewBox="0 0 240 240" role="img" aria-labelledby="sigil-t">
-      <title id="sigil-t">A grimoire seal: a circle of geometric marks around a square and a triangle</title>
-      <g class="sigil-ring">
-        <circle cx="120" cy="120" r="104" />
-        <circle cx="120" cy="120" r="88" />
-        <path d="M120 22 l6 10 h-12z M120 218 l6 -10 h-12z M22 120 l10 6 v-12z M218 120 l-10 6 v-12z" class="fill" />
-        <path d="M51 51 l8 2 -2 8z M189 51 l-8 2 2 8z M51 189 l8 -2 -2 -8z M189 189 l-8 -2 2 -8z" class="fill" />
-      </g>
-      <rect x="70" y="70" width="100" height="100" transform="rotate(45 120 120)" />
-      <path d="M120 64 L168 148 H72 Z" />
-      <circle cx="120" cy="122" r="22" />
-      <circle cx="120" cy="122" r="3" class="fill" />
-    </svg>
-  </section>
-
-  <section id="projects" class="r-wrap projects" aria-labelledby="projects-h">
-    <h2 id="projects-h">Projects</h2>
-
-    <article class="case r-card" aria-labelledby="p1">
-      <figure class="r-figure shot">
-        <img src="assets/shots/cafeteria.webp" width="1200" height="750" loading="lazy" decoding="async"
-             alt="The cafeteria site's home page: a red hero reading 'Cooked to order, served by token' beside a 'Now serving' token circle.">
-      </figure>
-      <div class="case-body">
-        <p class="r-label">C++17 · WebAssembly · DSA I course project</p>
-        <h3 id="p1">Cafeteria Pre-Order System</h3>
-        <p>Everyone at the university reserves freshly cooked food before a cutoff, staff mark food ready, and the system sends the emails.</p>
-        <dl class="facts">
-          <dt>Approach</dt><dd>A C++ web server whose reservation logic runs only on hand-built data structures: an array menu, a linked list of reservations, circular cooking queues, an undo stack for staff. A build test fails if an STL container sneaks in.</dd>
-          <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so every visitor gets a private demo cafeteria with its own clock and inbox.</dd>
-          <dt>Result</dt><dd>Argon2id password hashing, HttpOnly session cookies and a content security policy; nine automated test suites run with CTest, including more than 250 unit test cases.</dd>
-        </dl>
-        <p class="r-cluster">
-          <a class="r-btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Live demo</a>
-          <a class="r-btn r-btn--quiet" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Source</a>
-        </p>
-      </div>
     </article>
-
-    <article class="case r-card" aria-labelledby="p2">
-      <figure class="r-figure shot">
-        <img src="assets/shots/infinite-approximation.webp" width="1200" height="750" loading="lazy" decoding="async"
-             alt="Infinite Approximation drawing the parabolas y = c x squared and their orthogonal trajectories, a family of ellipses.">
-      </figure>
-      <div class="case-body">
-        <p class="r-label">C++ · WebAssembly · differential equations</p>
-        <h3 id="p2">Infinite Approximation</h3>
-        <p>Type a one-parameter family of curves, such as <code>y = c x^2</code>, and see its orthogonal trajectories.</p>
-        <dl class="facts">
-          <dt>Approach</dt><dd>A scanner and a shunting-yard parser build an expression tree; the tool differentiates the family, eliminates <code>c</code>, swaps dy/dx for −1/(dy/dx) and solves the new equation.</dd>
-          <dt>Hard part</dt><dd>Solving in closed form when the equation is separable, checking that answer, and falling back to RK4 when it is not.</dd>
-          <dt>Result</dt><dd>Every crossing is measured to confirm the curves meet at right angles, and the derivation is shown step by step. All the mathematics is C++; JavaScript only reads the inputs and draws.</dd>
-        </dl>
-        <p class="r-cluster">
-          <a class="r-btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Try it</a>
-          <a class="r-btn r-btn--quiet" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Source</a>
-        </p>
-      </div>
+    <article class="chapter" id="infinite-approximation" aria-labelledby="p2">
+      <h3 id="p2"><span class="num">II</span> Infinite Approximation</h3>
+      <div class="plate"><img src="assets/shots/infinite-approximation.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="Infinite Approximation drawing the parabolas y = c x squared and their orthogonal trajectories, a family of ellipses."></div>
+      <p class="lead">Type a one-parameter family of curves, such as <code>y = c x^2</code>, and see its orthogonal trajectories. The differential equations are worked by a C++ engine compiled to WebAssembly.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A scanner and a shunting-yard parser build an expression tree; the tool differentiates the family, eliminates <code>c</code>, swaps dy/dx for −1/(dy/dx) and solves the new equation.</dd>
+        <dt>Hard part</dt><dd>Solving in closed form when the equation is separable, checking that answer, and falling back to RK4 when it is not.</dd>
+        <dt>Result</dt><dd>The angle is measured at sampled crossings to check that the curves meet at right angles, and the derivation is shown step by step. All the mathematics is C++; JavaScript reads the inputs and draws.</dd>
+      </dl>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Solve a family</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Read the source</a>
+      </p>
     </article>
-
-    <article class="case r-card" aria-labelledby="p3">
-      <figure class="r-figure shot">
-        <img src="assets/shots/journal.webp" width="1200" height="750" loading="lazy" decoding="async"
-             alt="Rihito's Journal home page: the title over a dark scene with a drone and a planet.">
-      </figure>
-      <div class="case-body">
-        <p class="r-label">JavaScript · offline-first · learning log</p>
-        <h3 id="p3">Rihito's Journal</h3>
-        <p>My Flight Path 2029 tracker: Arduino, then ESP32, ROS 2, drones and a research Masters.</p>
-        <dl class="facts">
-          <dt>Approach</dt><dd>A plain HTML, CSS and JavaScript app with no framework. Dates, targets and items live in one data file and can be edited in the app's Console.</dd>
-          <dt>Hard part</dt><dd>Keeping progress in step across devices without a server: the journal syncs through a private GitHub Gist.</dd>
-          <dt>Result</dt><dd>On phones and tablets a lighter mode switches on by itself, so the 3D background stays smooth.</dd>
-        </dl>
-        <p class="r-cluster">
-          <a class="r-btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a>
-          <a class="r-btn r-btn--quiet" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Source</a>
-        </p>
-      </div>
+    <article class="chapter" id="journal" aria-labelledby="p3">
+      <h3 id="p3"><span class="num">III</span> Rihito’s Journal</h3>
+      <div class="plate"><img src="assets/shots/journal.webp" width="1200" height="750" loading="lazy" decoding="async"
+        alt="The journal’s home page."></div>
+      <p class="lead">My Flight Path 2029 tracker: Arduino, then ESP32, ROS 2, drones and a research Masters. A learning log written in plain JavaScript.</p>
+      <dl class="facts">
+        <dt>Approach</dt><dd>A plain HTML, CSS and JavaScript app with no framework. Dates, targets and items live in one data file and can be edited in the app’s Console.</dd>
+        <dt>Hard part</dt><dd>Keeping progress in step across devices without a server: the journal syncs through a private GitHub Gist.</dd>
+        <dt>Result</dt><dd>On phones and tablets a lighter mode switches on by itself, so the 3D background stays smooth.</dd>
+      </dl>
+      <p class="row">
+        <a class="btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a>
+        <a class="btn btn--line" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Read the source</a>
+      </p>
     </article>
   </section>
 
-  <section id="about" class="r-wrap about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <p>I study computer science and engineering at BAUSTK in Bangladesh. My plan, Flight Path 2029, runs from Arduino and the ESP32 to ROS 2, drones and a research Masters; the journal above tracks every step of it.</p>
-    <p class="r-label">Works with</p>
-    <p class="r-cluster"><span class="r-tag">C++</span><span class="r-tag">WebAssembly</span><span class="r-tag">Data structures</span><span class="r-tag">JavaScript</span><span class="r-tag">Robotics</span></p>
-    <p>Everything I publish is on <a href="https://github.com/ALI-IOI">github.com/ALI-IOI</a>.</p>
+  <section id="colophon" class="wrap colophon" aria-labelledby="colophon-h">
+    <h2 id="colophon-h">Colophon</h2>
+    <p>I study computer science and engineering at BAUSTK in Bangladesh. My plan, Flight Path 2029, runs from Arduino and the ESP32 to ROS 2, drones and a research Masters; the journal tracks every step of it.</p>
+    <p>I work with C++, WebAssembly, data structures, JavaScript and robotics. Everything I publish is on <a href="https://github.com/ALI-IOI">github.com/ALI-IOI</a>.</p>
+    <p>The dial was modelled in Blender after the paper discs of 16th-century astronomy books, and while it runs its hand shows your hour, until you open a chapter. The leaves carry the words of this page. Set in Cinzel Decorative and Cormorant Garamond by day, UnifrakturMaguntia and EB Garamond on the black pages.</p>
   </section>
 </main>
 
-<footer class="r-footer"><div class="r-wrap">
-  <span>© 2026 Mohammad Ali Gazi (Rihito)</span>
-  <span class="r-cluster"><a href="ds/">Design system</a><a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></span>
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
 </div></footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https://ali-ioi.github.io/
 
-![The portfolio's social card: name, a one-line summary and a grimoire seal on graph paper](assets/og-image.png)
+![The portfolio's social card: the name beside an open grimoire inside a brass dial](assets/og-image.png)
 
 | Project | Live | Source |
 |---|---|---|
@@ -12,13 +12,18 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 
 ## How it is built
 
-- Plain HTML and CSS, no JavaScript and no build step. A strict Content Security Policy (`script-src 'none'`) is set in the page.
-- `ds/` is the **Rihito design system** shared by every project site: tokens, light and dark themes, components and self-hosted fonts.
-  See [`ds/README.md`](ds/README.md); the style guide is [`ds/index.html`](ds/index.html), served at `/ds/` on the live site.
-- `css/site.css` holds the portfolio's own layout. `assets/` holds the icons, the social card and project screenshots (WebP).
+- One HTML page that is complete on its own. The look is a time-magic grimoire: vellum by day, black pages by night. All artwork is original.
+- `js/site.js` runs the theme switch and "Stop time", and loads the 3D book (`js/scene.js`) once the page has finished loading. Browsers without WebGL 2,
+  with reduced motion or with Save-Data keep the still pictures `assets/grimoire-day.webp` / `-night.webp`.
+- `scene/` is the source of the 3D book. `dial.py` builds the brass dial in Blender (`assets/dial.glb`); `src/` is three.js code, bundled with
+  `cd scene && npm ci && npm run build`. The words printed on the leaves are the page's own text.
+- The Content Security Policy allows only this site's own files; there are no inline scripts and no third-party requests.
+- `ds/` is the earlier shared "engineering notebook" design system, still served at `/ds/`. This page no longer uses it.
 - Checks run on every push: HTML validation and a link check (`.github/workflows/site-checks.yml`).
 
 ## Licences
 
 - Code and content: MIT (see `LICENSE`).
+- Fonts in `fonts/`: Cinzel Decorative, Cormorant Garamond, UnifrakturMaguntia and EB Garamond, SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
+- `assets/paper.webp`: ambientCG Paper006, CC0. three.js: MIT, notice kept in `js/scene.js`.
 - Fonts in `ds/fonts/`: Newsreader and JetBrains Mono, SIL Open Font License 1.1 (`ds/fonts/OFL-*.txt`).
