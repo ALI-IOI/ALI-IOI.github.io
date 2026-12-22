@@ -1,7 +1,7 @@
 // Opens every page in Chromium at a phone and a desktop size, in both themes: no errors, no refused files, no sideways overflow,
 // no accessibility violations (axe), and the main action of each page works. Needs @playwright/test and @axe-core/playwright,
 // from a normal install or from the package.json named in PLAYWRIGHT_FROM.
-// Usage: node tests/browser.mjs [--only=part-of-a-name] [--shots=folder]
+// Usage: node tests/browser.mjs [--only=part-of-a-name] [--shots=folder] [--jobs=4]
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -71,11 +71,11 @@ const ACTIONS = {
 const PAGES = [...fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/ali-ioi\.github\.io\/(.*?)<\/loc>/g)].map((m) => m[1]).concat("search.html", "404.html", "no-such-page");
 const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 let failed = 0, count = 0;
-try {
-  for (const at of PAGES) {
+const jobs = [];
+for (const at of PAGES) {
     const file = at === "" || at.endsWith("/") ? `${at}index.html` : at;
     if (only && !file.includes(only)) continue;
-    for (const [width, height] of [[390, 844], [1440, 900]]) for (const colorScheme of ["light", "dark"]) {
+    for (const [width, height] of [[390, 844], [1440, 900]]) for (const colorScheme of ["light", "dark"]) jobs.push(async () => {
       const context = await browser.newContext({ viewport: { width, height }, colorScheme }), page = await context.newPage(), wrong = [], name = `${file} ${width} ${colorScheme}`;
       page.on("pageerror", (e) => wrong.push(`error: ${e.message}`));
       page.on("console", (m) => { if (m.type() === "error" && !(at === "no-such-page" && m.text().includes("404"))) wrong.push(`console: ${m.text()}`); });
@@ -91,7 +91,7 @@ try {
         await ACTIONS[file]?.(page);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (over > 0) wrong.push(`${over} px wider than the window`);
-        await page.waitForTimeout(700);   // a page turn still running would be cut off by the next line
+        await page.waitForTimeout(100); await page.evaluate(() => document.activeViewTransition?.finished);   // the next line would cut off a page turn
         await page.emulateMedia({ reducedMotion: "reduce", colorScheme }); await page.waitForTimeout(150);
         const { violations } = await new Axe({ page }).analyze();
         for (const v of violations) wrong.push(`axe ${v.id}: ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
@@ -99,8 +99,10 @@ try {
       count++; if (wrong.length) failed++;
       console.log(`${wrong.length ? "FAIL" : "ok  "} ${name}${wrong.map((w) => `\n       ${w}`).join("")}`);
       await context.close();
-    }
-  }
+    });
+}
+try {
+  await Promise.all(Array.from({ length: Number(arg("jobs") ?? 4) }, async () => { while (jobs.length) await jobs.shift()(); }));
 } finally { await browser.close(); server.close(); }
 console.log(`${count - failed} of ${count} page checks passed`);
 process.exit(failed ? 1 : 0);
