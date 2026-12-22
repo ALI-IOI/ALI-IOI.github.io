@@ -13,6 +13,7 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 ## How it is built
 
 - One HTML page that is complete on its own. The look is a time-magic grimoire: vellum by day, black pages by night. All artwork is original.
+- `js/journey.js` adds the drifting slips, the marks beside the page and the fade-ins; "Stop time" holds them too.
 - `js/site.js` runs the theme switch and "Stop time", and loads the 3D book (`js/scene.js`) once the page has finished loading. Browsers without WebGL 2,
   with reduced motion or with Save-Data keep the still pictures `assets/grimoire-day.webp` / `-night.webp`.
 - `scene/` is the source of the 3D book. `dial.py` builds the brass dial in Blender (`assets/dial.glb`); `src/` is three.js code, bundled with

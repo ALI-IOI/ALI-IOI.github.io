@@ -138,6 +138,8 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 @media (max-width: 30rem) { .wide-only { display: none; } .title .row > * { flex: 1 1 auto; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
 @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } }
+/* one line from the start: in the stand-in font the header wrapped for a moment and pushed the page down */
+@media (min-width: 23rem) { .top .wrap { flex-wrap: nowrap; white-space: nowrap; } }
 @media print { .stage, .top, .skip, .row { display: none; } .title, .chapter { min-height: 0; width: auto; padding-block: 1rem; } .title > *, .colophon > * { max-width: none; } body { background: #fff; color: #000; } }
 
 /* 404: a torn leaf */

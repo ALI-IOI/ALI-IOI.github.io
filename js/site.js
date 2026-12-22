@@ -29,7 +29,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 function setStopped(stopped) {
   root.classList.toggle("time-stopped", stopped);
   stopButton.textContent = stopped ? "Let time run" : "Stop time";
-  book.setStopped(stopped);
+  book?.setStopped(stopped);
 }
 
 function wants3d() {
@@ -37,6 +37,13 @@ function wants3d() {
   const probe = document.createElement("canvas").getContext("webgl2");
   probe?.getExtension("WEBGL_lose_context")?.loseContext();
   return Boolean(probe);
+}
+
+// "Stop time" holds the drifting pages too (js/journey.js), so it is there whenever anything moves, with or without the book
+if (!calm.matches && !navigator.connection?.saveData) {
+  stopButton.hidden = false;
+  stopButton.addEventListener("click", () => setStopped(!root.classList.contains("time-stopped")));
+  calm.addEventListener("change", () => { if (calm.matches) setStopped(true); });
 }
 
 async function openBook() {
@@ -47,12 +54,10 @@ async function openBook() {
     night: isNight(),
     chapters: [...document.querySelectorAll(".chapter")],
     onFirstFrame: () => stage.classList.add("is-live"),
-    onLost: () => { stage.classList.remove("is-live"); stopButton.hidden = true; root.classList.remove("time-stopped"); },
+    onLost: () => { stage.classList.remove("is-live"); book = null; },
   });
   book.setNight(isNight());
-  stopButton.hidden = false;
-  stopButton.addEventListener("click", () => setStopped(!root.classList.contains("time-stopped")));
-  calm.addEventListener("change", () => { if (calm.matches) setStopped(true); });
+  if (root.classList.contains("time-stopped")) book.setStopped(true);
 }
 const start = () => openBook().catch((e) => console.warn("The 3D book could not open; the still picture stays.", e));
 if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });

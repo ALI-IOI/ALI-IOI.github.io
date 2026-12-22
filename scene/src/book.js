@@ -163,7 +163,8 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
     open = damp(open, openTo, 3.4, dt);
     // the book never stops turning while time runs: a chapter riffles to its plate, then turns on from there
     if (target !== shown) { shown = target; turned = 0; }
-    turned += dt * rate * .16;
+    // slower over the plate itself, so there is time to look at it while it goes by
+    turned += dt * rate * (target && turned < STEP * .5 ? .024 : .16);
     if (target) rot += wrap(CHAPTER_LEAF[target - 1] * STEP + STEP * .5 + turned - rot) * (1 - Math.exp(-3.2 * dt));
     else rot += dt * rate * .16;
     handA += wrap((target ? TAU * target / 12 : hourAngle()) - handA) * (1 - Math.exp(-3 * dt));
