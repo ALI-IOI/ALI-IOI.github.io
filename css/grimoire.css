@@ -108,7 +108,7 @@ main { position: relative; z-index: 1; }
 .facts dd, .colophon p { max-width: 36em; }
 
 .colophon { padding-block: 5rem 7rem; }
-.colophon > * { max-width: min(45%, 40rem); }
+.colophon > * { max-width: min(40%, 36rem); }
 .colophon h2 { margin-bottom: 1.4rem; }
 .foot { position: relative; z-index: 1; border-top: 1px solid var(--line); background: var(--page); font-size: 1.05rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.4rem; }
