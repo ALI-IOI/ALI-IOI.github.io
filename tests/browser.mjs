@@ -55,7 +55,12 @@ const ACTIONS = {
     await page.fill("#q", '<img src=x onerror="alert(1)">'); await said(page, "Nothing found");
     await page.fill("#q", "right angle"); await page.waitForSelector("#found mark");
   },
-  "activity.html": async (page) => { await page.waitForFunction(() => document.getElementById("said").textContent.length > 20); },
+  "activity.html": async (page) => {
+    await page.waitForFunction(() => document.getElementById("said").textContent.length > 20);
+    const commit = { sha: "b".repeat(40), date: "2026-12-22T08:00:00Z", message: "Example <b>message</b>" };
+    await page.route("**/data/activity.json", (r) => r.fulfill({ json: { generated: "2026-12-22T09:00:00Z", repos: [{ name: "example", commits: [commit, { ...commit, sha: "javascript:" }] }] } }));
+    await page.reload(); await page.waitForSelector("#repos li"); assert.equal(await page.locator("#repos li").count(), 1); assert.equal(await page.locator("#repos b").count(), 0);
+  },
   "paths.html": async (page) => {
     await page.click('a[href*="path=professor"]'); await page.waitForSelector(".path-bar"); await page.click('.path-bar a:has-text("Next")');
     await page.waitForURL(/trees\.html\?path=professor/); await page.waitForSelector(".path-bar"); await page.goBack(); await page.goBack();
