@@ -145,7 +145,7 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") pointer.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); }, { passive: true });
 
   // ---- one clock drives everything
-  let stopped = false, rate = 1, t = 0, rewind = 0, rot = 0, spin = 0, open = 0, handA = 0, glitch = 0, nextGlitch = 5, first = true, last = performance.now(), raf = 0;
+  let stopped = false, rate = 1, t = 0, rewind = 0, rot = 0, spin = 0, turned = 0, shown = 0, open = 0, handA = 0, glitch = 0, nextGlitch = 5, first = true, last = performance.now(), raf = 0;
   const hourAngle = () => { const d = new Date(); return TAU * ((d.getHours() % 12) + d.getMinutes() / 60) / 12; };
   handA = hourAngle();
   const wrap = (x) => { x = (x + Math.PI) % TAU; return (x < 0 ? x + TAU : x) - Math.PI; };
@@ -161,7 +161,10 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
 
     // turning to a chapter still works while time is stopped: the reader moves, the world does not
     open = damp(open, openTo, 3.4, dt);
-    if (target) { rot += wrap(CHAPTER_LEAF[target - 1] * STEP + STEP * .5 - rot) * (1 - Math.exp(-3.2 * dt)); }
+    // the book never stops turning while time runs: a chapter riffles to its plate, then turns on from there
+    if (target !== shown) { shown = target; turned = 0; }
+    turned += dt * rate * .16;
+    if (target) rot += wrap(CHAPTER_LEAF[target - 1] * STEP + STEP * .5 + turned - rot) * (1 - Math.exp(-3.2 * dt));
     else rot += dt * rate * .16;
     handA += wrap((target ? TAU * target / 12 : hourAngle()) - handA) * (1 - Math.exp(-3 * dt));
     if (target === 0 && rewind > 0) handA -= dt * 3;
@@ -170,7 +173,7 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
       const d = wrap(rot - i * STEP);                  // 0 = pointing at the reader
       const spread = d * (1 - open) + open * (1.28 * Math.tanh(d / .05) + d * (1 - 1.28 / Math.PI));
       angle.setX(i, spread - Math.PI / 2);             // reader is +z
-      curl.setX(i, .16 * Math.sin(t * .7 + i * .9) * (1 - open * .8) - open * .42 * Math.sign(d) * Math.exp(-Math.abs(d) * .9) - .12 * (1 - open));
+      curl.setX(i, .16 * Math.sin(t * .7 + i * .9) * (1 - open * .8) - open * .42 * Math.tanh(d / .05) * Math.exp(-Math.abs(d) * .9) - .12 * (1 - open));
     }
     angle.needsUpdate = curl.needsUpdate = true;
 
@@ -186,6 +189,9 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
     lean.x = damp(lean.x, pointer.x, 3, dt); lean.y = damp(lean.y, pointer.y, 3, dt);
     const z = camera.userData.z ?? 16;
     camera.position.set(lean.x * 1.6 - .9 * (1 - open), .7 - lean.y * .9 + open * .55, z - open * (phone ? .6 : 1.4));
+    // the journey: the eye swings round and over the book as the page goes by
+    const way = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    camera.position.x += Math.sin(way * TAU) * (phone ? .5 : 1.5); camera.position.y += Math.sin(way * Math.PI) * 1.1;
     camera.lookAt(phone ? 0 : .1, 0, -.4);
 
     const moving = Math.abs(rate) > .002 || Math.abs(rot + open + handA - before) > 1e-5 || Math.abs(lean.x - pointer.x) + Math.abs(lean.y - pointer.y) > .002;
