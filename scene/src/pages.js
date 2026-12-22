@@ -1,8 +1,8 @@
-// Draws the eight page faces the leaves are printed with: four of running text and four plates.
+// Draws the ten page faces the leaves are printed with: four of running text and six plates, on a sheet of 4 by ROWS.
 // The text is the page's own words, so nothing on the leaves is filler.
 import * as THREE from "three";
 const W = 512, H = 768;
-export const FACES = 8;
+export const FACES = 10, ROWS = 3;
 
 const INK = {
   day: { paper: "#ecdcb4", edge: "#c39a4b", ink: "#2a1a0c", red: "#7a1010", gold: "#94690a", display: '700 {}px "Cinzel Decorative"', body: '500 {}px "Cormorant Garamond"' },
@@ -13,7 +13,7 @@ const font = (f, px) => f.replace("{}", px);
 export async function drawFaces(night, words, texture) {
   const k = night ? INK.night : INK.day;
   await Promise.all([document.fonts.load(font(k.display, 40)), document.fonts.load(font(k.body, 24))]).catch(() => {});
-  const canvas = texture?.image ?? Object.assign(document.createElement("canvas"), { width: W * 4, height: H * 2 });
+  const canvas = texture?.image ?? Object.assign(document.createElement("canvas"), { width: W * 4, height: H * ROWS });
   const g = canvas.getContext("2d");
   for (let i = 0; i < FACES; i++) {
     g.save();
@@ -105,6 +105,27 @@ function plate(g, k, n) {
     for (const [x, y] of [[-72, -72], [72, -72], [72, 72], [-72, 72]]) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + x, cy + y); g.stroke(); g.beginPath(); g.arc(cx + x, cy + y, 44, 0, TAU); g.stroke(); g.beginPath(); g.arc(cx + x, cy + y, 6, 0, TAU); g.fillStyle = k.ink; g.fill(); }
     g.fillStyle = k.paper; g.fillRect(cx - 24, cy - 34, 48, 68); g.strokeRect(cx - 24, cy - 34, 48, 68);
   }
-  g.fillStyle = k.red; g.font = font(k.body, 66); g.fillText(["", "I", "II", "III"][n], cx, H - 92);
+  if (n === 4) {                                       // chapter IV: the tree of c x^2 - 1
+    ring(190, 3); ring(182, 1);
+    const at = { "−": [20, -120], "×": [-50, -30], 1: [90, -30], c: [-115, 60], "^": [15, 60], x: [-35, 140], 2: [65, 140] };
+    g.strokeStyle = k.gold; g.lineWidth = 2.5; g.beginPath();
+    for (const [a, b] of [["−", "×"], ["−", 1], ["×", "c"], ["×", "^"], ["^", "x"], ["^", 2]]) { g.moveTo(cx + at[a][0], cy + at[a][1]); g.lineTo(cx + at[b][0], cy + at[b][1]); }
+    g.stroke(); g.font = font(k.body, 40);
+    for (const [s, [x, y]] of Object.entries(at)) {
+      g.beginPath(); g.arc(cx + x, cy + y, 29, 0, TAU); g.fillStyle = k.paper; g.fill(); g.strokeStyle = "−×^".includes(s) ? k.red : k.ink; g.stroke();
+      g.fillStyle = k.ink; g.fillText(s, cx + x, cy + y + (s === "^" ? 20 : 12));
+    }
+  }
+  if (n === 5) {                                       // chapter V: a page of text with notes in its margin
+    g.strokeStyle = k.ink; g.lineWidth = 2; g.strokeRect(cx - 150, cy - 190, 300, 380);
+    for (let i = 0; i < 13; i++) { const y = cy - 158 + i * 26; g.beginPath(); g.moveTo(cx - 60, y); g.lineTo(cx + (i % 5 === 4 ? 40 : 126), y); g.stroke(); }
+    g.strokeStyle = k.red; g.lineWidth = 3;
+    for (const [i, rows] of [[1, 3], [6, 2], [9, 3]]) {
+      const y = cy - 158 + i * 26;
+      for (let j = 0; j < rows; j++) { g.beginPath(); g.moveTo(cx - 134, y + j * 13); g.lineTo(cx - 88 - j * 9, y + j * 13); g.stroke(); }
+      g.beginPath(); g.moveTo(cx - 80, y); g.lineTo(cx - 66, y); g.moveTo(cx - 73, y - 6); g.lineTo(cx - 65, y); g.lineTo(cx - 73, y + 6); g.stroke();
+    }
+  }
+  g.fillStyle = k.red; g.font = font(k.body, 66); g.fillText(["", "I", "II", "III", "IV", "V"][n], cx, H - 92);
   g.textAlign = "left";
 }

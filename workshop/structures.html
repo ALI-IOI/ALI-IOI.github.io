@@ -77,7 +77,7 @@
           <label>Dish <select id="dish"></select></label>
           <label>Customer <select id="who"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
           <label>Portions <select id="portions"><option>1</option><option>2</option></select></label>
-          <button class="btn">Reserve</button>
+          <button class="btn" type="submit">Reserve</button>
         </div>
       </fieldset>
     </form>
@@ -85,9 +85,9 @@
       <fieldset><legend>Staff, for the same dish</legend>
         <div class="fields">
           <div class="pair"><label>Portions cooked <input id="cooked" type="number" min="1" max="8" value="2" required></label>
-          <button class="btn btn--line" name="do" value="ready">Mark ready</button></div>
+          <button class="btn btn--line" type="submit" data-do="ready">Mark ready</button></div>
           <div class="pair"><label>Daily limit <input id="limit" type="number" min="0" max="8" value="8" required></label>
-          <button class="btn btn--line" name="do" value="limit">Set limit</button></div>
+          <button class="btn btn--line" type="submit" data-do="limit">Set limit</button></div>
         </div>
         <p class="row"><button class="btn btn--line" type="button" id="undo">Undo last staff action</button><button class="btn btn--line" type="button" id="reset">Start again</button></p>
       </fieldset>

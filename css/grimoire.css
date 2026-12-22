@@ -95,6 +95,7 @@ main { position: relative; z-index: 1; }
 .chapters > h2, .colophon h2 { font-size: var(--h2); }
 .chapter { width: min(45%, 40rem); padding-block: 4rem 14vh; scroll-margin-top: 0; }
 .chapter:target { animation: none; }
+@media (min-width: 60.01rem) { #workshop .chapter { min-height: 72svh; } }   /* short chapters: room for the book to turn to each plate */
 .chapter h3 { font-size: calc(var(--h2) * .86); margin-bottom: 1.4rem; }
 .num { display: block; color: var(--num); font: 600 .92em/1 var(--body); letter-spacing: .08em; margin-bottom: .3em; }
 .nb { white-space: nowrap; }
@@ -105,7 +106,7 @@ main { position: relative; z-index: 1; }
 .facts { margin: 0 0 1.8rem; }
 .facts dt { color: var(--rubric); font-weight: 600; font-style: italic; font-size: 1.06em; margin-top: .8rem; }
 .facts dd { margin: 0; }
-.facts dd, .colophon p { max-width: 36em; }
+.facts dd { max-width: 36em; }
 
 .colophon { padding-block: 5rem 7rem; }
 .colophon > * { max-width: min(40%, 36rem); }
@@ -145,7 +146,7 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 /* the list of every page, in the header */
 .contents summary { font: 600 1.12rem/1 var(--body); padding: .85rem 0; cursor: pointer; }
 .contents summary:hover { color: var(--rubric); }
-.contents > nav { position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: min(100vw - 3rem, 62rem); max-height: calc(100svh - 5rem); overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem 2rem;
+.contents > nav { position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: min(100vw - 3rem, 62rem); max-height: calc(100svh - 5rem); overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.2rem 1.5rem;
   padding: 1.4rem 1.6rem 1.6rem; background: var(--page); border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; white-space: normal; box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / .28); }
 .contents p { color: var(--rubric); font-style: italic; font-weight: 600; margin: 0 0 .2rem; }
 .contents ul { list-style: none; margin: 0; padding: 0; }
@@ -167,6 +168,7 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 .path-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.5rem; min-height: 3.25rem; padding-block: .4rem; }
 .path-bar p { margin: 0 auto 0 0; }
 .path-bar a { padding: .55rem 0; }
+@media (max-width: 52rem) { .path-bar .wrap { gap: 0 1rem; } .path-bar .next { order: 1; flex-basis: 100%; } }
 
 /* the small plot in chapter II (js/plot.js) */
 .plot { margin: 0 0 1.8rem; }

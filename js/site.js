@@ -38,7 +38,7 @@ if (wanted) import("./paths.js").then(({ PATHS }) => {
   bar.className = "path-bar"; bar.setAttribute("aria-label", "Reading path"); box.className = "wrap";
   where.textContent = `${name}: page ${i + 1} of ${pages.length}`;
   const following = pages[i + 1];
-  next.href = new URL(following ? `${following[0]}?path=${wanted}` : "paths.html", base); next.textContent = following ? `Next: ${following[1]}` : "The end. Other paths";
+  next.className = "next"; next.href = new URL(following ? `${following[0]}?path=${wanted}` : "paths.html", base); next.textContent = following ? `Next: ${following[1]}` : "The end. Other paths";
   leave.href = location.pathname; leave.textContent = "Leave the path";
   box.append(where, next, ...(following ? [leave] : [])); bar.append(box);
   document.querySelector("main").after(bar);

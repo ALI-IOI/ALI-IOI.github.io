@@ -35,7 +35,7 @@ function drawArray() {
 const point = (r, a) => [150 + r * Math.sin(a), 150 - r * Math.cos(a)].map((v) => v.toFixed(1)).join(" ");
 function drawRing() {
   const i = dish(), q = caf.cooking[i], step = Math.PI * 2 / q.capacity;
-  $("ring-dish").textContent = `${name(i)}, cooking`;
+  $("ring-dish").textContent = name(i);
   const pic = svg("svg", { viewBox: "0 0 300 324", role: "img", "aria-label": `Ring of ${q.capacity} slots. Front at slot ${q.front}, rear at slot ${q.rear}, ${q.count} in use.` });
   q.slots.forEach((r, s) => {
     const a = s * step, b = a + step, mid = a + step / 2, live = (s - q.front + q.capacity) % q.capacity < q.count;
@@ -107,7 +107,7 @@ $("order").addEventListener("submit", (e) => {
 $("staff").addEventListener("submit", (e) => {
   e.preventDefault();
   const i = dish();
-  if (e.submitter?.value === "limit") {
+  if (e.submitter?.dataset.do === "limit") {
     const value = Number($("limit").value);
     say(setDailyLimit(caf, i, value), `The daily limit of ${name(i)} is ${value}. Array: one field changed. Stack: the old value is on top.`);
   } else {

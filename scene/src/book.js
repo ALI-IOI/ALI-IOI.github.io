@@ -2,10 +2,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { drawFaces } from "./pages.js";
+import { drawFaces, ROWS } from "./pages.js";
 
 const LEAVES = 44, WIDTH = 1.72, HEIGHT = 2.55, TAU = Math.PI * 2, STEP = TAU / LEAVES;
-const CHAPTER_LEAF = [7, 21, 35];                      // which leaf carries each chapter's plate
+const CHAPTER_LEAF = [5, 14, 23, 32, 41];                      // which leaf carries each chapter's plate
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -75,7 +75,7 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
         float side = gl_FrontFacing ? vFace.x : vFace.y;
         vec2 pg = vec2(gl_FrontFacing ? vPage.x : 1. - vPage.x, vPage.y);
         vec2 cell = vec2(mod(side + .01, 4.), floor((side + .01) / 4.)); cell.x = floor(cell.x);
-        vec2 at = vec2((cell.x + clamp(pg.x, .004, .996)) / 4., 1. - (cell.y + 1. - clamp(pg.y, .004, .996)) / 2.);
+        vec2 at = vec2((cell.x + clamp(pg.x, .004, .996)) / 4., 1. - (cell.y + 1. - clamp(pg.y, .004, .996)) / ${ROWS}.);
         diffuseColor *= texture2D(map, at);
         float rimE = smoothstep(.985, .996, vPage.x) + smoothstep(.99, .997, abs(vPage.y - .5) * 2.);
         diffuseColor.rgb = mix(diffuseColor.rgb, uEdge, clamp(rimE, 0., 1.));
@@ -131,7 +131,7 @@ export async function createBook({ stage, night, chapters, onFirstFrame, onLost 
   }
   new ResizeObserver(resize).observe(stage);
 
-  // ---- where the reader is: 0 = title page, 1..3 = chapters
+  // ---- where the reader is: 0 = title page, 1..5 = chapters
   let target = 0, openTo = 0;
   function readScroll() {
     if (phone) { openTo = clamp((scrollY - 20) / (stage.clientHeight * .45), 0, 1); target = 1; if (openTo < .05) target = 0; return; }
