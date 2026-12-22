@@ -17,8 +17,7 @@
 
 .code { margin: 1rem 0 1.8rem; border: 1px solid var(--line); background: var(--page-deep); }
 .code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; }
-.leaf code, #text { font-variant-ligatures: none; }
-.code code { font: 400 .92rem/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-numeric: normal; overflow-wrap: normal; }
+.code code { font: 400 .92rem/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-ligatures: none; overflow-wrap: normal; }
 .code .cm { color: var(--ink-2); font-style: italic; }
 .code .st { color: var(--rubric); }
 .code figcaption { border-top: 1px solid var(--line); padding: .5rem 1.1rem; font-size: .88em; }
@@ -78,7 +77,7 @@ legend { color: var(--rubric); font-weight: 600; font-style: italic; padding: 0 
 .theatre h2, .grower h2 { margin-top: 1.4rem; }
 
 .pair { display: flex; align-items: end; gap: .6rem; }
-#text { font: 500 1.05rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; }
+#text { font: 500 1.05rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-ligatures: none; }
 
 /* the structure theatre */
 @media (min-width: 60rem) { .theatre { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; } .theatre > :is(.desk, .said) { grid-column: 1 / -1; } }
@@ -168,6 +167,8 @@ mark { background: none; color: var(--rubric); font-weight: 700; text-decoration
   .code, .drawing, .chart, .results > div, .notes li { break-inside: avoid; }
   .code pre { white-space: pre-wrap; } .code code { font-size: 8pt; }
   .theatre, .grower, .foot, .said, form { display: none !important; }
+  body { --page: #fff; --page-deep: #fff; --ink: #000; --ink-2: #333; --rubric: #6a0d0d; --num: #7d5a08; --line: #999; }
+  .cv :is(h1, h2) { font-family: var(--body); font-weight: 600 !important; letter-spacing: 0; }
   .cv h1 { font-size: 22pt; } .cv h2 { font-size: 13pt; margin: 4mm 0 1.5mm; border-bottom: 1px solid #000; } .cv h3 { font-size: 11.5pt; margin-top: 2.5mm; }
   .cv :is(p, ul) { margin-bottom: 1.2mm; max-width: none; } .cv li { margin-bottom: .6mm; } .cv .under { color: #333; }
   .card-page > header { display: none; }
