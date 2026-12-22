@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>What the structures cost, measured · Rihito</title>
+<meta name="description" content="The cafeteria’s array, list, queue and stack compiled with g++ and timed against the growth that theory predicts. Raw results and the script are in the repository.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/workshop/benchmarks.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/workshop/benchmarks.html">
+<meta property="og:title" content="What the structures cost, measured · Rihito">
+<meta property="og:description" content="The cafeteria’s array, list, queue and stack compiled with g++ and timed against the growth that theory predicts. Raw results and the script are in the repository.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/workshop-benchmarks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Benchmarks, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the structures cost, measured · Rihito">
+<meta name="twitter:description" content="The cafeteria’s array, list, queue and stack compiled with g++ and timed against the growth that theory predicts. Raw results and the script are in the repository.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/workshop-benchmarks.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html" aria-current="page">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap">
+<header>
+  <p class="num">The workshop</p>
+  <h1>What the structures cost</h1>
+  <p class="lead">In a course you learn that one operation is constant and another grows with n. These charts time the real C++ of the cafeteria and set the result beside the theory.</p>
+<p class="measured">Measured on 22 December 2026: 12th Gen Intel Core i7-12700H, 16 GB of memory, Windows 11, g++ 13.1.0, <code>-std=c++17 -O2 -static</code>, code at commit <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/tree/5d377b9de8686c396902829db7e2fe95263e6df3"><code>5d377b9</code></a>.</p>
+</header>
+
+<section>
+<h2 id="how-to-read-the-charts">How to read the charts</h2>
+<p>Both axes are logarithmic, so each kind of growth is a straight line and only its slope matters. The solid line is measured. The dashed line starts at the first measured point and follows the theory from there.</p>
+</section>
+
+<section>
+<h2 id="array-and-list">Array and list</h2>
+<div class="charts">
+<figure class="chart"><h3 id="menu-dish-by-index">Menu: dish by index</h3><svg viewBox="0 0 360 236" role="img" aria-label="Menu: dish by index: 0.608 ns at n = 4, 0.743 ns at n = 32. Expected growth O(1)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">0.1 ns</text><path class="dr-grid" d="M58 110.0H344"/><text class="dr-tick dr-end" x="52" y="114.0">1 ns</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">10 ns</text><text class="dr-tick dr-mid" x="66.0" y="224">4</text><text class="dr-tick dr-mid" x="156.0" y="224">8</text><text class="dr-tick dr-mid" x="246.0" y="224">16</text><text class="dr-tick dr-mid" x="336.0" y="224">32</text><path class="dr-ideal" d="M66.0 130.7L156.0 130.7L246.0 130.7L336.0 130.7"/><path class="dr-real" d="M66.0 130.7L156.0 122.4L246.0 121.2L336.0 122.4"/><circle class="dr-dot" cx="66.0" cy="130.7" r="4"/><circle class="dr-dot" cx="156.0" cy="122.4" r="4"/><circle class="dr-dot" cx="246.0" cy="121.2" r="4"/><circle class="dr-dot" cx="336.0" cy="122.4" r="4"/></svg><figcaption>Time per lookup. Dashed: O(1), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>4</td><td>0.608 ns</td></tr><tr><td>8</td><td>0.742 ns</td></tr><tr><td>16</td><td>0.764 ns</td></tr><tr><td>32</td><td>0.743 ns</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="menu-dish-by-name">Menu: dish by name</h3><svg viewBox="0 0 360 236" role="img" aria-label="Menu: dish by name: 16.3 ns at n = 4, 108 ns at n = 32. Expected growth O(n)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">10 ns</text><path class="dr-grid" d="M58 110.0H344"/><text class="dr-tick dr-end" x="52" y="114.0">100 ns</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">1 µs</text><text class="dr-tick dr-mid" x="66.0" y="224">4</text><text class="dr-tick dr-mid" x="156.0" y="224">8</text><text class="dr-tick dr-mid" x="246.0" y="224">16</text><text class="dr-tick dr-mid" x="336.0" y="224">32</text><path class="dr-ideal" d="M66.0 185.6L156.0 156.7L246.0 127.8L336.0 98.9"/><path class="dr-real" d="M66.0 185.6L156.0 152.1L246.0 133.8L336.0 106.8"/><circle class="dr-dot" cx="66.0" cy="185.6" r="4"/><circle class="dr-dot" cx="156.0" cy="152.1" r="4"/><circle class="dr-dot" cx="246.0" cy="133.8" r="4"/><circle class="dr-dot" cx="336.0" cy="106.8" r="4"/></svg><figcaption>Time per lookup. Dashed: O(n), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>4</td><td>16.3 ns</td></tr><tr><td>8</td><td>36.4 ns</td></tr><tr><td>16</td><td>56.5 ns</td></tr><tr><td>32</td><td>108 ns</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="list-add-at-the-tail">List: add at the tail</h3><svg viewBox="0 0 360 236" role="img" aria-label="List: add at the tail: 60.7 ns at n = 1,000, 71.1 ns at n = 32,000. Expected growth O(1)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">10 ns</text><path class="dr-grid" d="M58 110.0H344"/><text class="dr-tick dr-end" x="52" y="114.0">100 ns</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">1 µs</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 130.8L120.0 130.8L174.0 130.8L228.0 130.8L282.0 130.8L336.0 130.8"/><path class="dr-real" d="M66.0 130.8L120.0 128.6L174.0 134.8L228.0 134.5L282.0 125.8L336.0 124.2"/><circle class="dr-dot" cx="66.0" cy="130.8" r="4"/><circle class="dr-dot" cx="120.0" cy="128.6" r="4"/><circle class="dr-dot" cx="174.0" cy="134.8" r="4"/><circle class="dr-dot" cx="228.0" cy="134.5" r="4"/><circle class="dr-dot" cx="282.0" cy="125.8" r="4"/><circle class="dr-dot" cx="336.0" cy="124.2" r="4"/></svg><figcaption>Time per order added. Dashed: O(1), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>60.7 ns</td></tr><tr><td>2,000</td><td>64.0 ns</td></tr><tr><td>4,000</td><td>55.2 ns</td></tr><tr><td>8,000</td><td>55.5 ns</td></tr><tr><td>16,000</td><td>68.5 ns</td></tr><tr><td>32,000</td><td>71.1 ns</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="list-find-an-order-by-number">List: find an order by number</h3><svg viewBox="0 0 360 236" role="img" aria-label="List: find an order by number: 1.21 µs at n = 1,000, 122 µs at n = 32,000. Expected growth O(n)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">1 µs</text><path class="dr-grid" d="M58 142.0H344"/><text class="dr-tick dr-end" x="52" y="146.0">10 µs</text><path class="dr-grid" d="M58 78.0H344"/><text class="dr-tick dr-end" x="52" y="82.0">100 µs</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">1 ms</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 200.7L120.0 181.4L174.0 162.2L228.0 142.9L282.0 123.6L336.0 104.4"/><path class="dr-real" d="M66.0 200.7L120.0 170.2L174.0 153.0L228.0 131.9L282.0 98.5L336.0 72.5"/><circle class="dr-dot" cx="66.0" cy="200.7" r="4"/><circle class="dr-dot" cx="120.0" cy="170.2" r="4"/><circle class="dr-dot" cx="174.0" cy="153.0" r="4"/><circle class="dr-dot" cx="228.0" cy="131.9" r="4"/><circle class="dr-dot" cx="282.0" cy="98.5" r="4"/><circle class="dr-dot" cx="336.0" cy="72.5" r="4"/></svg><figcaption>Time per search. Dashed: O(n), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>1.21 µs</td></tr><tr><td>2,000</td><td>3.62 µs</td></tr><tr><td>4,000</td><td>6.74 µs</td></tr><tr><td>8,000</td><td>14.4 µs</td></tr><tr><td>16,000</td><td>47.9 µs</td></tr><tr><td>32,000</td><td>122 µs</td></tr></tbody></table></details></figcaption></figure>
+</div>
+<p>Adding stays flat because the list remembers its tail. Finding climbs a little faster than the theory as the list grows. The likely reason is the processor’s cache: a longer list no longer fits, and each step then waits for memory. This test does not measure that directly.</p>
+</section>
+
+<section>
+<h2 id="queue-and-stack">Queue and stack</h2>
+<div class="charts">
+<figure class="chart"><h3 id="ring-one-in-one-out">Ring: one in, one out</h3><svg viewBox="0 0 360 236" role="img" aria-label="Ring: one in, one out: 6.42 ns at n = 1,000, 4.70 ns at n = 32,000. Expected growth O(1)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">1 ns</text><path class="dr-grid" d="M58 110.0H344"/><text class="dr-tick dr-end" x="52" y="114.0">10 ns</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">100 ns</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 128.5L120.0 128.5L174.0 128.5L228.0 128.5L282.0 128.5L336.0 128.5"/><path class="dr-real" d="M66.0 128.5L120.0 135.8L174.0 130.1L228.0 121.6L282.0 118.6L336.0 141.5"/><circle class="dr-dot" cx="66.0" cy="128.5" r="4"/><circle class="dr-dot" cx="120.0" cy="135.8" r="4"/><circle class="dr-dot" cx="174.0" cy="130.1" r="4"/><circle class="dr-dot" cx="228.0" cy="121.6" r="4"/><circle class="dr-dot" cx="282.0" cy="118.6" r="4"/><circle class="dr-dot" cx="336.0" cy="141.5" r="4"/></svg><figcaption>Time per pair. Dashed: O(1), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>6.42 ns</td></tr><tr><td>2,000</td><td>5.39 ns</td></tr><tr><td>4,000</td><td>6.18 ns</td></tr><tr><td>8,000</td><td>7.57 ns</td></tr><tr><td>16,000</td><td>8.14 ns</td></tr><tr><td>32,000</td><td>4.70 ns</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="stack-push-and-pop">Stack: push and pop</h3><svg viewBox="0 0 360 236" role="img" aria-label="Stack: push and pop: 27.2 ns at n = 1, 26.0 ns at n = 49. Expected growth O(1)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">10 ns</text><path class="dr-grid" d="M58 110.0H344"/><text class="dr-tick dr-end" x="52" y="114.0">100 ns</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">1 µs</text><text class="dr-tick dr-mid" x="66.0" y="224">1</text><text class="dr-tick dr-mid" x="225.7" y="224">10</text><text class="dr-tick dr-mid" x="289.3" y="224">25</text><text class="dr-tick dr-mid" x="336.0" y="224">49</text><path class="dr-ideal" d="M66.0 164.3L225.7 164.3L289.3 164.3L336.0 164.3"/><path class="dr-real" d="M66.0 164.3L225.7 160.3L289.3 166.0L336.0 166.2"/><circle class="dr-dot" cx="66.0" cy="164.3" r="4"/><circle class="dr-dot" cx="225.7" cy="160.3" r="4"/><circle class="dr-dot" cx="289.3" cy="166.0" r="4"/><circle class="dr-dot" cx="336.0" cy="166.2" r="4"/></svg><figcaption>Time per pair. Dashed: O(1), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1</td><td>27.2 ns</td></tr><tr><td>10</td><td>29.9 ns</td></tr><tr><td>25</td><td>26.1 ns</td></tr><tr><td>49</td><td>26.0 ns</td></tr></tbody></table></details></figcaption></figure>
+</div>
+<p>Both are flat. The stack is slower than the ring because each action carries text that has to be copied, while the ring stores only a pointer.</p>
+</section>
+
+<section>
+<h2 id="end-of-day-before-and-after">End of day, before and after</h2>
+<div class="charts">
+<figure class="chart"><h3 id="old-search-for-each-order">Old: search for each order</h3><svg viewBox="0 0 360 236" role="img" aria-label="Old: search for each order: 223 µs at n = 1,000, 1.39 s at n = 32,000. Expected growth O(n²)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">100 µs</text><path class="dr-grid" d="M58 167.6H344"/><text class="dr-tick dr-end" x="52" y="171.6">1 ms</text><path class="dr-grid" d="M58 129.2H344"/><text class="dr-tick dr-end" x="52" y="133.2">10 ms</text><path class="dr-grid" d="M58 90.8H344"/><text class="dr-tick dr-end" x="52" y="94.8">100 ms</text><path class="dr-grid" d="M58 52.4H344"/><text class="dr-tick dr-end" x="52" y="56.4">1 s</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">10 s</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 192.6L120.0 169.5L174.0 146.4L228.0 123.3L282.0 100.1L336.0 77.0"/><path class="dr-real" d="M66.0 192.6L120.0 161.2L174.0 136.2L228.0 110.0L282.0 82.2L336.0 46.9"/><circle class="dr-dot" cx="66.0" cy="192.6" r="4"/><circle class="dr-dot" cx="120.0" cy="161.2" r="4"/><circle class="dr-dot" cx="174.0" cy="136.2" r="4"/><circle class="dr-dot" cx="228.0" cy="110.0" r="4"/><circle class="dr-dot" cx="282.0" cy="82.2" r="4"/><circle class="dr-dot" cx="336.0" cy="46.9" r="4"/></svg><figcaption>Time to archive a whole day. Dashed: O(n²), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>223 µs</td></tr><tr><td>2,000</td><td>1.47 ms</td></tr><tr><td>4,000</td><td>6.57 ms</td></tr><tr><td>8,000</td><td>31.6 ms</td></tr><tr><td>16,000</td><td>167 ms</td></tr><tr><td>32,000</td><td>1.39 s</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="new-one-walk-down-the-list">New: one walk down the list</h3><svg viewBox="0 0 360 236" role="img" aria-label="New: one walk down the list: 3.50 µs at n = 1,000, 337 µs at n = 32,000. Expected growth O(n)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">1 µs</text><path class="dr-grid" d="M58 142.0H344"/><text class="dr-tick dr-end" x="52" y="146.0">10 µs</text><path class="dr-grid" d="M58 78.0H344"/><text class="dr-tick dr-end" x="52" y="82.0">100 µs</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">1 ms</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 171.2L120.0 151.9L174.0 132.6L228.0 113.4L282.0 94.1L336.0 74.9"/><path class="dr-real" d="M66.0 171.2L120.0 155.3L174.0 126.8L228.0 88.2L282.0 53.6L336.0 44.2"/><circle class="dr-dot" cx="66.0" cy="171.2" r="4"/><circle class="dr-dot" cx="120.0" cy="155.3" r="4"/><circle class="dr-dot" cx="174.0" cy="126.8" r="4"/><circle class="dr-dot" cx="228.0" cy="88.2" r="4"/><circle class="dr-dot" cx="282.0" cy="53.6" r="4"/><circle class="dr-dot" cx="336.0" cy="44.2" r="4"/></svg><figcaption>Time to archive a whole day. Dashed: O(n), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>3.50 µs</td></tr><tr><td>2,000</td><td>6.20 µs</td></tr><tr><td>4,000</td><td>17.3 µs</td></tr><tr><td>8,000</td><td>69.2 µs</td></tr><tr><td>16,000</td><td>241 µs</td></tr><tr><td>32,000</td><td>337 µs</td></tr></tbody></table></details></figcaption></figure>
+<figure class="chart"><h3 id="sort-newest-first">Sort newest first</h3><svg viewBox="0 0 360 236" role="img" aria-label="Sort newest first: 75.6 µs at n = 1,000, 7.31 ms at n = 32,000. Expected growth O(n log n)."><path class="dr-grid" d="M58 206.0H344"/><text class="dr-tick dr-end" x="52" y="210.0">10 µs</text><path class="dr-grid" d="M58 142.0H344"/><text class="dr-tick dr-end" x="52" y="146.0">100 µs</text><path class="dr-grid" d="M58 78.0H344"/><text class="dr-tick dr-end" x="52" y="82.0">1 ms</text><path class="dr-grid" d="M58 14.0H344"/><text class="dr-tick dr-end" x="52" y="18.0">10 ms</text><text class="dr-tick dr-mid" x="120.0" y="224">2,000</text><text class="dr-tick dr-mid" x="228.0" y="224">8,000</text><text class="dr-tick dr-mid" x="336.0" y="224">32,000</text><path class="dr-ideal" d="M66.0 149.8L120.0 127.9L174.0 106.2L228.0 84.7L282.0 63.3L336.0 42.1"/><path class="dr-real" d="M66.0 149.8L120.0 130.9L174.0 102.4L228.0 69.2L282.0 43.5L336.0 22.7"/><circle class="dr-dot" cx="66.0" cy="149.8" r="4"/><circle class="dr-dot" cx="120.0" cy="130.9" r="4"/><circle class="dr-dot" cx="174.0" cy="102.4" r="4"/><circle class="dr-dot" cx="228.0" cy="69.2" r="4"/><circle class="dr-dot" cx="282.0" cy="43.5" r="4"/><circle class="dr-dot" cx="336.0" cy="22.7" r="4"/></svg><figcaption>Time per sort. Dashed: O(n log n), drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody><tr><td>1,000</td><td>75.6 µs</td></tr><tr><td>2,000</td><td>149 µs</td></tr><tr><td>4,000</td><td>415 µs</td></tr><tr><td>8,000</td><td>1.37 ms</td></tr><tr><td>16,000</td><td>3.46 ms</td></tr><tr><td>32,000</td><td>7.31 ms</td></tr></tbody></table></details></figcaption></figure>
+</div>
+<p>Commit <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/commit/7eb884cffc88319206ef0fcc0bc88ec00de632ff"><code>7eb884c</code></a> replaced the first way with the second. In this test every second order moves. At 32,000 orders that is 1.39 s against 0.337 ms. A real day has far fewer orders, so nobody would have noticed; the curve is still the reason to fix it.</p>
+</section>
+
+<section>
+<h2 id="how-it-was-measured">How it was measured</h2>
+<p>Each number is the fastest of several runs, which removes most of the noise from other programs. Other programs were running on the machine. Times below a few nanoseconds are close to what this method can see, so read those as “too small to matter”.</p>
+<p>Repeat it with a C++ compiler and Node: <code>node bench/run.mjs path/to/CAFETERIA-PRE-ORDER-SYSTEM</code>. The files are <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/structures.cpp">bench/structures.cpp</a>, <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/run.mjs">bench/run.mjs</a> and the raw <a href="../bench/results.json">bench/results.json</a>.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

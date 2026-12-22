@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Measuring a right angle · Rihito</title>
+<meta name="description" content="Two lines are perpendicular when their slopes multiply to −1. That is true, and it is a poor test for a program. Why the cosine of the angle is better.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/notes/measuring-a-right-angle.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/notes/measuring-a-right-angle.html">
+<meta property="og:title" content="Measuring a right angle · Rihito">
+<meta property="og:description" content="Two lines are perpendicular when their slopes multiply to −1. That is true, and it is a poor test for a program. Why the cosine of the angle is better.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/notes-measuring-a-right-angle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Measuring a right angle, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Measuring a right angle · Rihito">
+<meta name="twitter:description" content="Two lines are perpendicular when their slopes multiply to −1. That is true, and it is a poor test for a program. Why the cosine of the angle is better.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/notes-measuring-a-right-angle.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html" aria-current="page">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap note">
+<header>
+  <h1>Measuring a right angle</h1>
+<p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+  <p class="lead">School gives a quick test: two lines are perpendicular when their slopes multiply to −1. A program that uses it can pass bad curves and fail good ones.</p>
+</header>
+
+<section>
+<h2 id="what-goes-wrong-with-slopes">What goes wrong with slopes</h2>
+<p><a href="../projects/infinite-approximation.html">Infinite Approximation</a> draws curves that should cross a family at right angles, and then checks itself. Its first check multiplied the slopes and accepted a product within 0.1 of −1.</p>
+<p>A slope is the tangent of an angle, and near a vertical line the tangent grows without limit. Take a line at 89° and one that crosses it at 89.9° instead of 90°. The angle is wrong by a tenth of a degree. The slopes are 57.29 and −0.0192, and their product is −1.10. The same error on a line at 45° gives −1.003.</p>
+<p>So one tolerance means different things in different directions. The check worked round that by skipping every slope over 5, which left the steep parts of each curve untested. A vertical line has no slope at all.</p>
+</section>
+
+<section>
+<h2 id="use-directions-instead">Use directions instead</h2>
+<p>A direction is a pair of numbers, and it has no weak spot. For two directions of length 1, multiply them part by part and add. The result is the cosine of the angle between them. It is 0 at a right angle and grows evenly with the error, whichever way the lines point.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Verifier.cpp, lines 48 to 67"><code>for (size_t i = 1; i + 1 &lt; n; i += stride) {
+    double x = p.x(i), y = p.y(i);
+    if (!view.contains(x, y)) continue;
+    <span class="cm">// direction of the trajectory, from the neighbouring points of the drawn curve</span>
+    double ax = p.x(i) - p.x(i - 1), ay = p.y(i) - p.y(i - 1), bx = p.x(i + 1) - p.x(i), by = p.y(i + 1) - p.y(i);
+    <span class="cm">// (three-point derivative: the unit steps, each weighted by the other's length, because the steps are not equal)</span>
+    double la = std::hypot(ax, ay), lb = std::hypot(bx, by);
+    if (la &lt; 1e-12 || lb &lt; 1e-12) { ++v.skipped; continue; }
+    double tx = ax / la * lb + bx / lb * la, ty = ay / la * lb + by / lb * la, tn = std::hypot(tx, ty);
+    <span class="cm">// direction of the family through this point, from F (c is found at the point)</span>
+    double c = p.cs.size() == n ? p.cs[i] : 0;
+    double fx, fy;
+    if (!fa.solveC(x, y, c) || !fa.familyDirection(x, y, c, fx, fy) || tn &lt; 1e-12 || ax * bx + ay * by &lt; kMinBend * la * lb || !smoothHere(fa, p, i, c, fx, fy)) {
+        ++v.skipped;
+        continue;
+    }
+    <span class="cm">// the cosine of the angle, not the product of the slopes: a product is unstable near vertical and undefined at it</span>
+    worst = std::max(worst, std::fabs(fx * tx + fy * ty) / tn);
+    ++v.samples;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Verifier.cpp#L48-L67">src/Verifier.cpp, lines 48 to 67</a></figcaption></figure>
+<p>The limit is now 0.02 in the cosine, which is about 1.1° everywhere.</p>
+</section>
+
+<section>
+<h2 id="a-check-that-could-not-fail">A check that could not fail</h2>
+<p>The second weakness was harder to see. In some cases the program reported the result as exact. It multiplied the family’s slope by the slope from the new equation, simplified, and got −1.</p>
+<p>But the new equation is made by taking −1 divided by the family’s slope. Multiplying the two back together gives −1 whatever the drawn curves do. The check compared a statement with itself.</p>
+<p>Now “exact” is said only when there is a solved formula for the crossing curves. Its slope comes from differentiating that formula, by a separate route, so it can disagree. Without a formula the page says “measured”, and gives the largest error and the number of points it had to skip.</p>
+</section>
+
+<section>
+<h2 id="what-is-left-out-and-said-so">What is left out, and said so</h2>
+<p>Some points have no single direction: the origin, where every curve of <code>y = c x²</code> meets, or the corner of <code>y = |x| + c</code>. They are skipped and counted, and the count is shown. A check should say how much it did not look at.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

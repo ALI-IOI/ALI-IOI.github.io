@@ -1,0 +1,75 @@
+<!--{
+ "title": "Infinite Approximation, how it works · Rihito",
+ "name": "Infinite Approximation",
+ "description": "Type a family of curves and see the curves that cross it at right angles. How the C++ engine scans, parses, differentiates, solves and checks its own answer.",
+ "updated": "2026-12-22"
+}-->
+<header>
+  <p class="num">Chapter II</p>
+  <h1>Infinite Approximation</h1>
+  <p class="lead">Type a family of curves, such as <code>y = c x^2</code>, and see the curves that cross every one of them at right angles. The mathematics is C++ compiled to WebAssembly. JavaScript reads the boxes and draws.</p>
+  <p class="row"><a class="btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Solve a family</a><a class="btn btn--line" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Read the source</a><a class="btn btn--line" href="{root}workshop/trees.html">Step through its parser</a></p>
+</header>
+
+<section>
+<h2>The problem</h2>
+<p>On paper the method is short. Differentiate the family, remove the constant <code>c</code>, turn dy/dx into −1/(dy/dx), and solve the new equation. A program has to do each step for whatever a visitor types, and it has to notice when an answer is wrong.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol>
+<li>A scanner cuts the text into numbers, names and signs.</li>
+<li>A parser with two stacks builds an expression tree.</li>
+<li>Every node of the tree knows its own derivative. That gives the family’s equation, and swapping the slope gives the equation of the crossing curves.</li>
+<li>If the equation separates into a part with x and a part with y, both sides are integrated from a small table, and the answer is checked.</li>
+<li>In every case the curves are also traced step by step, and the angle at the crossings is measured.</li>
+</ol>
+</section>
+
+<section>
+<h2>Architecture</h2>
+<!--plan {"label":"From top to bottom: the page sends the text to a worker, which runs the C++ engine: scanner, parser, family analysis, closed-form solver and numerical tracer, then the angle check. The result returns as JSON and is drawn by the page.","rows":[[["Page","input boxes, drawing"]],"message to a worker",[["Scanner","text to tokens","strong"],["Parser","tokens to a tree","strong"]],"expression tree",[["Family analysis","derive, remove c, swap slope","strong"]],"new equation",[["Closed form","when it separates","strong"],["RK4 tracer","always","strong"]],"curves",[["Angle check","at sampled crossings","strong"]],"JSON",[["Page","graph and worked steps"]]]}-->
+<p>The dark boxes are C++. They run in a worker, so a long calculation never freezes the page. After four seconds the page stops the worker and starts a new one.</p>
+<!--code inf-stop-->
+</section>
+
+<section>
+<h2>The code, piece by piece</h2>
+<h3>The scanner is a small state machine</h3>
+<p>It is always in one of five states, and each character either continues the current token or ends it. The odd case is <code>e</code>: in <code>1e-3</code> it belongs to the number, in <code>3e</code> it is Euler’s number. The scanner looks ahead for a digit to tell them apart.</p>
+<!--code inf-scan-->
+<h3>Two stacks decide what comes first</h3>
+<p>Before an operator goes on its stack, every stronger one already there is applied. Equal strength is applied too, except for powers, which group from the right.</p>
+<!--code inf-pop-->
+<h3>Each node differentiates itself</h3>
+<p>A power has three cases, depending on where the variable is. The last one covers <code>x^x</code>.</p>
+<!--code inf-power-->
+<h3>An answer is checked before it is shown</h3>
+<p>The closed form is differentiated again and compared with the equation at 80 points spread over the view. One clear mismatch and it is thrown away; the numerical curves remain.</p>
+<!--code inf-check-->
+<h3>Tracing a curve</h3>
+<p>The classical fourth-order Runge–Kutta step looks at the direction four times before it moves. If the direction swings too far inside one step there is a corner, and the curve stops there.</p>
+<!--code inf-rk4-->
+</section>
+
+<section>
+<h2>The hard bug</h2>
+<p>The tool promises a check, and the check itself was weak. It multiplied the two slopes and accepted anything within 0.1 of −1. Near a vertical line slopes grow without limit, so it left out every slope over 5. And the version labelled exact compared the family with the equation that had just been made from it, which can only agree.</p>
+<p>Commit <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/commit/cfcb9e4c5c62b0e4d64ec0bdcbc1040112b2767c"><code>cfcb9e4</code></a> measures the angle between the two directions, which works for vertical lines too. The limit is now 0.02, about 1.1°. “Exact” is said only about a closed form.</p>
+<!--code inf-angle-->
+<p>The note <a href="{root}notes/measuring-a-right-angle.html">Measuring a right angle</a> goes through the reasoning.</p>
+</section>
+
+<section>
+<h2>Results</h2>
+<p>Built from the public code at commit <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/tree/589e88a6c45c4b00e10266498aa3b25302ec3660"><code>589e88a</code></a> and run on 22 December 2026 on the machine described on the <a href="{root}workshop/benchmarks.html">benchmarks page</a>.</p>
+<dl class="results">
+<div><dt>Native checks passed</dt><dd>84 of 84</dd></div>
+<div><dt>C++ source</dt><dd>3,096 lines</dd></div>
+<div><dt>Engine</dt><dd>391 kB</dd></div>
+<div><dt>Engine, compressed</dt><dd>130 kB</dd></div>
+</dl>
+<p>The project’s README lists the measured angle for seven standard families. The worst is 89.6°, for circles of radius 1 sliding along the x axis. The other six are within a fiftieth of a degree of 90°.</p>
+<p>Limits: closed forms are found only for equations that separate, and polar families are not supported.</p>
+</section>

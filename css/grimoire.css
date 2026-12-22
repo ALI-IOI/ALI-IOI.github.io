@@ -63,8 +63,14 @@ code { font: 500 .74em/1 ui-monospace, "Cascadia Code", Consolas, monospace; }
 .stage::after, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage::after { content: ""; background: var(--still) center / contain no-repeat; transition: opacity .6s; }
 .stage canvas { display: block; opacity: 0; transition: opacity .6s, filter .9s var(--out); }
+/* the smoke thins out before the edge of its canvas */
+.stage canvas { mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 8% 86%, transparent); mask-composite: intersect; }
 .stage.is-live canvas { opacity: 1; }
 .stage.is-live::after { opacity: 0; }
+.stage.is-live { pointer-events: auto; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.stage.is-held { cursor: grabbing; }
+.stage.is-live ~ main { pointer-events: none; }
+.stage.is-live ~ main > * > * { pointer-events: auto; }
 
 .top { position: relative; z-index: 2; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; min-height: 4.5rem; }
@@ -95,6 +101,7 @@ main { position: relative; z-index: 1; }
 .chapters > h2, .colophon h2 { font-size: var(--h2); }
 .chapter { width: min(45%, 40rem); padding-block: 4rem 14vh; scroll-margin-top: 0; }
 .chapter:target { animation: none; }
+@media (min-width: 60.01rem) { #workshop .chapter { min-height: 72svh; } }   /* short chapters: room for the book to turn to each plate */
 .chapter h3 { font-size: calc(var(--h2) * .86); margin-bottom: 1.4rem; }
 .num { display: block; color: var(--num); font: 600 .92em/1 var(--body); letter-spacing: .08em; margin-bottom: .3em; }
 .nb { white-space: nowrap; }
@@ -105,7 +112,7 @@ main { position: relative; z-index: 1; }
 .facts { margin: 0 0 1.8rem; }
 .facts dt { color: var(--rubric); font-weight: 600; font-style: italic; font-size: 1.06em; margin-top: .8rem; }
 .facts dd { margin: 0; }
-.facts dd, .colophon p { max-width: 36em; }
+.facts dd { max-width: 36em; }
 
 .colophon { padding-block: 5rem 7rem; }
 .colophon > * { max-width: min(40%, 36rem); }
@@ -138,10 +145,61 @@ body, .btn, h1, h2, h3, .facts dt { transition: color .9s var(--out), background
 @media (max-width: 30rem) { .wide-only { display: none; } .title .row > * { flex: 1 1 auto; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
 @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } }
-@media print { .stage, .top, .skip, .row { display: none; } .title, .chapter { min-height: 0; width: auto; padding-block: 1rem; } .title > *, .colophon > * { max-width: none; } body { background: #fff; color: #000; } }
+/* one line from the start: in the stand-in font the header wrapped for a moment and pushed the page down */
+@media (min-width: 23rem) { .top .wrap { flex-wrap: nowrap; white-space: nowrap; } }
+@media print { .stage, .top, .skip, .row, .path-bar, .plot { display: none; } .title, .chapter { min-height: 0; width: auto; padding-block: 1rem; } .title > *, .colophon > * { max-width: none; } body { background: #fff; color: #000; } }
+
+/* the list of every page, in the header */
+.contents summary { font: 600 1.12rem/1 var(--body); padding: .85rem 0; cursor: pointer; }
+.contents summary:hover { color: var(--rubric); }
+.contents > nav { position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: min(100vw - 3rem, 62rem); max-height: calc(100svh - 5rem); overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.2rem 1.5rem;
+  padding: 1.4rem 1.6rem 1.6rem; background: var(--page); border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; white-space: normal; box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / .28); }
+.contents p { color: var(--rubric); font-style: italic; font-weight: 600; margin: 0 0 .2rem; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents li a { display: block; padding: .5rem 0; line-height: 1.15; }
+.contents [aria-current] { color: var(--rubric); text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 52rem) { .top nav.row { display: none; } .contents > nav { right: 1.25rem; width: calc(100vw - 2.5rem); } }
+
+/* turning to another page of the site */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { transform-origin: 0 50%; animation: leaf-out .32s cubic-bezier(.5, 0, .9, .5) both; }
+  ::view-transition-new(root) { animation: leaf-in .38s var(--out) both; }
+}
+@keyframes leaf-out { to { transform: perspective(140vw) rotateY(-38deg); opacity: 0; } }
+@keyframes leaf-in { from { opacity: 0; } }
+
+/* the bar of a reading path (js/site.js) */
+.path-bar { position: sticky; bottom: 0; z-index: 3; background: var(--page); border-top: 1px solid var(--line); font-size: 1.05rem; }
+.path-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.5rem; min-height: 3.25rem; padding-block: .4rem; }
+.path-bar p { margin: 0 auto 0 0; }
+.path-bar a { padding: .55rem 0; }
+@media (max-width: 52rem) { .path-bar .wrap { gap: 0 1rem; } .path-bar .next { order: 1; flex-basis: 100%; } }
+
+/* the small plot in chapter II (js/plot.js) */
+.plot { margin: 0 0 1.8rem; }
+.plot svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--page); touch-action: manipulation; cursor: crosshair; }
+.plot .fam { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.plot .cross { fill: none; stroke: var(--rubric); stroke-width: 2.4; }
+.plot .axis { stroke: var(--line); stroke-width: 1; }
+.plot .spot { fill: var(--rubric); }
+.plot select, .plot input { font: inherit; color: var(--ink); accent-color: var(--rubric); }
+.plot select { background: var(--page); border: 1px solid var(--metal); min-height: 44px; padding: 0 .6rem; }
+.plot .dials { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .8rem 0; }
+.plot label { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+.plot input[type="range"] { width: 8rem; min-height: 44px; }
 
 /* 404: a torn leaf */
 .torn-page { min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; background: var(--page-deep); }
 .torn { width: min(100%, 38rem); padding: 4rem clamp(1.5rem, 6vw, 4rem) 6rem; background: var(--page) var(--paper); background-blend-mode: multiply;
   clip-path: polygon(0 0, 100% 0, 100% 88%, 96% 91%, 91% 89%, 86% 94%, 80% 91%, 75% 96%, 68% 93%, 61% 98%, 55% 94%, 49% 97%, 42% 93%, 36% 99%, 29% 94%, 23% 97%, 16% 92%, 10% 96%, 5% 92%, 0 95%); }
 .torn h1 { font-size: var(--h2); margin-bottom: 1.2rem; }
+
+/* the site's own code: a plain drawing, with the moving one laid over it (qr-live.js) */
+.qr-share { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
+.qr-live { position: relative; aspect-ratio: 1; background: #F7F9FA; }
+.qr-live svg, .qr-live canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.qr-live svg path { fill: #111; }
+@media (max-width: 34rem) { .qr-share { grid-template-columns: minmax(0, 1fr); } .qr-live { max-width: 17rem; width: 100%; } }
+.colophon #pass-on { margin-top: 3.5rem; }
+@media (min-width: 52.01rem) { .colophon .qr-share { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); } }

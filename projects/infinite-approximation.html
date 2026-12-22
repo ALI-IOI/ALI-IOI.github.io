@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Infinite Approximation, how it works · Rihito</title>
+<meta name="description" content="Type a family of curves and see the curves that cross it at right angles. How the C++ engine scans, parses, differentiates, solves and checks its own answer.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/projects/infinite-approximation.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/projects/infinite-approximation.html">
+<meta property="og:title" content="Infinite Approximation, how it works · Rihito">
+<meta property="og:description" content="Type a family of curves and see the curves that cross it at right angles. How the C++ engine scans, parses, differentiates, solves and checks its own answer.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/projects-infinite-approximation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Infinite Approximation, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Infinite Approximation, how it works · Rihito">
+<meta name="twitter:description" content="Type a family of curves and see the curves that cross it at right angles. How the C++ engine scans, parses, differentiates, solves and checks its own answer.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/projects-infinite-approximation.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html" aria-current="page">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap">
+<header>
+  <p class="num">Chapter II</p>
+  <h1>Infinite Approximation</h1>
+  <p class="lead">Type a family of curves, such as <code>y = c x^2</code>, and see the curves that cross every one of them at right angles. The mathematics is C++ compiled to WebAssembly. JavaScript reads the boxes and draws.</p>
+  <p class="row"><a class="btn" href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Solve a family</a><a class="btn btn--line" href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION">Read the source</a><a class="btn btn--line" href="../workshop/trees.html">Step through its parser</a></p>
+</header>
+
+<section>
+<h2 id="the-problem">The problem</h2>
+<p>On paper the method is short. Differentiate the family, remove the constant <code>c</code>, turn dy/dx into −1/(dy/dx), and solve the new equation. A program has to do each step for whatever a visitor types, and it has to notice when an answer is wrong.</p>
+</section>
+
+<section>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>A scanner cuts the text into numbers, names and signs.</li>
+<li>A parser with two stacks builds an expression tree.</li>
+<li>Every node of the tree knows its own derivative. That gives the family’s equation, and swapping the slope gives the equation of the crossing curves.</li>
+<li>If the equation separates into a part with x and a part with y, both sides are integrated from a small table, and the answer is checked.</li>
+<li>In every case the curves are also traced step by step, and the angle at the crossings is measured.</li>
+</ol>
+</section>
+
+<section>
+<h2 id="architecture">Architecture</h2>
+<svg class="drawing" viewBox="0 0 360 572" role="img" aria-label="From top to bottom: the page sends the text to a worker, which runs the C++ engine: scanner, parser, family analysis, closed-form solver and numerical tracer, then the angle check. The result returns as JSON and is drawn by the page."><rect class="dr-box" x="8" y="8" width="344" height="56"/><text class="dr-name" x="180" y="33">Page</text><text class="dr-what" x="180" y="51">input boxes, drawing</text><path class="dr-line" d="M180 68V102m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="90">message to a worker</text><rect class="dr-box dr-strong" x="8" y="108" width="166" height="56"/><text class="dr-name" x="91" y="133">Scanner</text><text class="dr-what" x="91" y="151">text to tokens</text><rect class="dr-box dr-strong" x="186" y="108" width="166" height="56"/><text class="dr-name" x="269" y="133">Parser</text><text class="dr-what" x="269" y="151">tokens to a tree</text><path class="dr-line" d="M180 168V202m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="190">expression tree</text><rect class="dr-box dr-strong" x="8" y="208" width="344" height="56"/><text class="dr-name" x="180" y="233">Family analysis</text><text class="dr-what" x="180" y="251">derive, remove c, swap slope</text><path class="dr-line" d="M180 268V302m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="290">new equation</text><rect class="dr-box dr-strong" x="8" y="308" width="166" height="56"/><text class="dr-name" x="91" y="333">Closed form</text><text class="dr-what" x="91" y="351">when it separates</text><rect class="dr-box dr-strong" x="186" y="308" width="166" height="56"/><text class="dr-name" x="269" y="333">RK4 tracer</text><text class="dr-what" x="269" y="351">always</text><path class="dr-line" d="M180 368V402m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="390">curves</text><rect class="dr-box dr-strong" x="8" y="408" width="344" height="56"/><text class="dr-name" x="180" y="433">Angle check</text><text class="dr-what" x="180" y="451">at sampled crossings</text><path class="dr-line" d="M180 468V502m-5-8 5 8 5-8"/><text class="dr-note" x="192" y="490">JSON</text><rect class="dr-box" x="8" y="508" width="344" height="56"/><text class="dr-name" x="180" y="533">Page</text><text class="dr-what" x="180" y="551">graph and worked steps</text></svg>
+<p>The dark boxes are C++. They run in a worker, so a long calculation never freezes the page. After four seconds the page stops the worker and starts a new one.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="web/app.js, lines 57 to 63"><code>function restartWorker() {   <span class="cm">// stops a calculation that runs too long; every waiting call gets the time-out answer</span>
+  worker.terminate();
+  var list = pending;
+  pending = {};
+  Object.keys(list).forEach(function (id) { clearTimeout(list[id].timer); list[id].resolve({ ok: false, timeout: true, error: TOO_LONG }); });
+  startWorker();
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/web/app.js#L57-L63">web/app.js, lines 57 to 63</a></figcaption></figure>
+</section>
+
+<section>
+<h2 id="the-code-piece-by-piece">The code, piece by piece</h2>
+<h3 id="the-scanner-is-a-small-state-machine">The scanner is a small state machine</h3>
+<p>It is always in one of five states, and each character either continues the current token or ends it. The odd case is <code>e</code>: in <code>1e-3</code> it belongs to the number, in <code>3e</code> it is Euler’s number. The scanner looks ahead for a digit to tell them apart.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Tokenizer.cpp, lines 84 to 101"><code><span class="cm">// Transitions that continue the current token</span>
+if (state == INTEGER &amp;&amp; digit) { buf += ch; continue; }
+if (state == INTEGER &amp;&amp; ch == <span class="st">'.'</span>) { buf += ch; state = FRACTION; continue; }
+if (state == FRACTION &amp;&amp; digit) { buf += ch; continue; }
+if (state == FRACTION &amp;&amp; ch == <span class="st">'.'</span>)
+    throw InputError(<span class="st">&quot;The number at position &quot;</span> + std::to_string(bufStart) + <span class="st">&quot; has two decimal points.&quot;</span>);
+if ((state == INTEGER || state == FRACTION) &amp;&amp; buf != <span class="st">&quot;.&quot;</span> &amp;&amp; (ch == <span class="st">'e'</span> || ch == <span class="st">'E'</span>)) {
+    size_t j = i + 1;
+    if (j &lt; s.size() &amp;&amp; (s[j] == <span class="st">'+'</span> || s[j] == <span class="st">'-'</span>)) ++j;
+    if (j &lt; s.size() &amp;&amp; std::isdigit(static_cast&lt;unsigned char&gt;(s[j]))) {
+        buf.append(s, i, j - i);
+        i = j - 1;
+        state = EXPONENT;
+        continue;
+    }
+}
+if (state == EXPONENT &amp;&amp; digit) { buf += ch; continue; }
+if (state == WORD &amp;&amp; letter) { buf += ch; continue; }</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Tokenizer.cpp#L84-L101">src/Tokenizer.cpp, lines 84 to 101</a></figcaption></figure>
+<h3 id="two-stacks-decide-what-comes-first">Two stacks decide what comes first</h3>
+<p>Before an operator goes on its stack, every stronger one already there is applied. Equal strength is applied too, except for powers, which group from the right.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Parser.cpp, lines 128 to 145"><code>case TokType::Op: {
+    char op = t.text[0];
+    if (expectOperand) {  <span class="cm">// a sign, not a binary operator</span>
+        if (op == <span class="st">'+'</span>) break;  <span class="cm">// unary plus does nothing</span>
+        if (op == <span class="st">'-'</span>) { ops.push(OpEntry{<span class="st">'n'</span>, t.pos, 0, <span class="st">&quot;&quot;</span>}); break; }
+        throw InputError(std::string(<span class="st">&quot;The operator '&quot;</span>) + op + <span class="st">&quot;'&quot;</span> + at(t.pos) +
+                         <span class="st">&quot; has nothing on its left (two operators in a row?).&quot;</span>);
+    }
+    <span class="cm">// Pop operators that must be done first.</span>
+    while (!ops.empty() &amp;&amp; ops.top().op != <span class="st">'('</span> &amp;&amp; ops.top().op != <span class="st">'f'</span>) {
+        int pt = precedence(ops.top().op), pc = precedence(op);
+        if (pt &gt; pc || (pt == pc &amp;&amp; !rightAssociative(op))) { applyOp(ops.top(), vals); ops.pop(); }
+        else break;
+    }
+    ops.push(OpEntry{op, t.pos, 0, <span class="st">&quot;&quot;</span>});
+    expectOperand = true;
+    break;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Parser.cpp#L128-L145">src/Parser.cpp, lines 128 to 145</a></figcaption></figure>
+<h3 id="each-node-differentiates-itself">Each node differentiates itself</h3>
+<p>A power has three cases, depending on where the variable is. The last one covers <code>x^x</code>.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Expr.cpp, lines 294 to 305"><code><span class="cm">// Power rules:</span>
+<span class="cm">//   u^n  (n constant)  -&gt;  n u^(n-1) u'</span>
+<span class="cm">//   a^u  (a constant)  -&gt;  a^u ln(a) u'</span>
+<span class="cm">//   u^v  (general)     -&gt;  u^v (v' ln u + v u'/u)</span>
+Ptr Pow::derive(int v) const {
+    bool baseVar = l-&gt;dependsOn(v), expVar = r-&gt;dependsOn(v);
+    if (!baseVar &amp;&amp; !expVar) return num(0);
+    if (!expVar) return mul(mul(r, pow(l, sub(r, num(1)))), l-&gt;derive(v));
+    if (!baseVar) return mul(mul(pow(l, r), func(<span class="st">&quot;ln&quot;</span>, l)), r-&gt;derive(v));
+    Ptr inner = add(mul(r-&gt;derive(v), func(<span class="st">&quot;ln&quot;</span>, l)), div(mul(r, l-&gt;derive(v)), l));
+    return mul(pow(l, r), inner);
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Expr.cpp#L294-L305">src/Expr.cpp, lines 294 to 305</a></figcaption></figure>
+<h3 id="an-answer-is-checked-before-it-is-shown">An answer is checked before it is shown</h3>
+<p>The closed form is differentiated again and compared with the equation at 80 points spread over the view. One clear mismatch and it is thrown away; the numerical curves remain.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Solver.cpp, lines 74 to 87"><code>int ClosedFormSolver::verify(const Ptr&amp; G, const Ptr&amp; ortho, const Box&amp; view) const {
+    Ptr Gx = Differentiator::partial(G, X), Gy = Differentiator::partial(G, Y);
+    int good = 0;
+    for (int i = 1; i &lt;= 80; ++i) {
+        double x = view.xmin + halton(i, 2) * view.width();
+        double y = view.ymin + halton(i, 3) * view.height();
+        Env env(x, y, 0);
+        double o = ortho-&gt;eval(env), s = -Gx-&gt;eval(env) / Gy-&gt;eval(env);
+        if (!std::isfinite(o) || !std::isfinite(s) || std::fabs(o) &gt; 1e6) continue;
+        if (std::fabs(o - s) &gt; 1e-6 * (1 + std::fabs(o))) return 0;
+        ++good;
+    }
+    return good &gt;= 5 ? good : 0;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Solver.cpp#L74-L87">src/Solver.cpp, lines 74 to 87</a></figcaption></figure>
+<h3 id="tracing-a-curve">Tracing a curve</h3>
+<p>The classical fourth-order Runge–Kutta step looks at the direction four times before it moves. If the direction swings too far inside one step there is a corner, and the curve stops there.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Solver.cpp, lines 240 to 251"><code>for (int i = 0; i &lt; maxSteps; ++i) {
+    double k1x, k1y, k2x, k2y, k3x, k3y, k4x, k4y;
+    <span class="cm">// Classical RK4:  k1 = f(p), k2 = f(p + h/2 k1), k3 = f(p + h/2 k2), k4 = f(p + h k3)</span>
+    if (!field(x, y, c, px, py, k1x, k1y)) return;
+    if (!field(x + h / 2 * k1x, y + h / 2 * k1y, c, k1x, k1y, k2x, k2y)) return;
+    if (!field(x + h / 2 * k2x, y + h / 2 * k2y, c, k2x, k2y, k3x, k3y)) return;
+    if (!field(x + h * k3x, y + h * k3y, c, k3x, k3y, k4x, k4y)) return;
+    <span class="cm">// The direction swings by more than ~40° within one step: a corner of the family (y = |x| + c at x = 0). There is</span>
+    <span class="cm">// no trajectory across it, and going on would zigzag along the corner line.</span>
+    if (k1x * k4x + k1y * k4y &lt; 0.77) return;
+    double nx = x + h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);
+    double ny = y + h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y);</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Solver.cpp#L240-L251">src/Solver.cpp, lines 240 to 251</a></figcaption></figure>
+</section>
+
+<section>
+<h2 id="the-hard-bug">The hard bug</h2>
+<p>The tool promises a check, and the check itself was weak. It multiplied the two slopes and accepted anything within 0.1 of −1. Near a vertical line slopes grow without limit, so it left out every slope over 5. And the version labelled exact compared the family with the equation that had just been made from it, which can only agree.</p>
+<p>Commit <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/commit/cfcb9e4c5c62b0e4d64ec0bdcbc1040112b2767c"><code>cfcb9e4</code></a> measures the angle between the two directions, which works for vertical lines too. The limit is now 0.02, about 1.1°. “Exact” is said only about a closed form.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Verifier.cpp, lines 48 to 67"><code>for (size_t i = 1; i + 1 &lt; n; i += stride) {
+    double x = p.x(i), y = p.y(i);
+    if (!view.contains(x, y)) continue;
+    <span class="cm">// direction of the trajectory, from the neighbouring points of the drawn curve</span>
+    double ax = p.x(i) - p.x(i - 1), ay = p.y(i) - p.y(i - 1), bx = p.x(i + 1) - p.x(i), by = p.y(i + 1) - p.y(i);
+    <span class="cm">// (three-point derivative: the unit steps, each weighted by the other's length, because the steps are not equal)</span>
+    double la = std::hypot(ax, ay), lb = std::hypot(bx, by);
+    if (la &lt; 1e-12 || lb &lt; 1e-12) { ++v.skipped; continue; }
+    double tx = ax / la * lb + bx / lb * la, ty = ay / la * lb + by / lb * la, tn = std::hypot(tx, ty);
+    <span class="cm">// direction of the family through this point, from F (c is found at the point)</span>
+    double c = p.cs.size() == n ? p.cs[i] : 0;
+    double fx, fy;
+    if (!fa.solveC(x, y, c) || !fa.familyDirection(x, y, c, fx, fy) || tn &lt; 1e-12 || ax * bx + ay * by &lt; kMinBend * la * lb || !smoothHere(fa, p, i, c, fx, fy)) {
+        ++v.skipped;
+        continue;
+    }
+    <span class="cm">// the cosine of the angle, not the product of the slopes: a product is unstable near vertical and undefined at it</span>
+    worst = std::max(worst, std::fabs(fx * tx + fy * ty) / tn);
+    ++v.samples;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Verifier.cpp#L48-L67">src/Verifier.cpp, lines 48 to 67</a></figcaption></figure>
+<p>The note <a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a> goes through the reasoning.</p>
+</section>
+
+<section>
+<h2 id="results">Results</h2>
+<p>Built from the public code at commit <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/tree/589e88a6c45c4b00e10266498aa3b25302ec3660"><code>589e88a</code></a> and run on 22 December 2026 on the machine described on the <a href="../workshop/benchmarks.html">benchmarks page</a>.</p>
+<dl class="results">
+<div><dt>Native checks passed</dt><dd>84 of 84</dd></div>
+<div><dt>C++ source</dt><dd>3,096 lines</dd></div>
+<div><dt>Engine</dt><dd>391 kB</dd></div>
+<div><dt>Engine, compressed</dt><dd>130 kB</dd></div>
+</dl>
+<p>The project’s README lists the measured angle for seven standard families. The worst is 89.6°, for circles of radius 1 sliding along the x axis. The other six are within a fiftieth of a degree of 90°.</p>
+<p>Limits: closed forms are found only for equations that separate, and polar families are not supported.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

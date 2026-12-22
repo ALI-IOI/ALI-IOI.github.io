@@ -1,0 +1,18 @@
+<!--{
+ "title": "Search · Rihito",
+ "name": "Search",
+ "description": "Search every page of this site. The index is a small file of its own; nothing you type leaves your browser.",
+ "updated": "2026-12-22",
+ "fetches": true,
+ "scripts": ["search.js"]
+}-->
+<header>
+  <h1>Search</h1>
+</header>
+<form id="find" role="search" hidden>
+  <label for="q">Words to look for</label>
+  <div class="fields"><input id="q" type="search" maxlength="80" autocomplete="off"><button class="btn" type="submit">Search</button></div>
+</form>
+<p class="said" id="said" role="status"></p>
+<ol class="found" id="found"></ol>
+<noscript><p class="notice">Search needs JavaScript. The Contents list at the top of the page links to every page.</p></noscript>

@@ -1,0 +1,43 @@
+<!--{
+ "title": "Cancelled orders stay in the queue · Rihito",
+ "name": "Cancelled orders stay in the queue",
+ "description": "Removing an entry from the middle of a circular queue is slow. The cafeteria marks it instead and drops it at the front. What that buys, and what it costs.",
+ "updated": "2026-12-22",
+ "published": "2026-12-22",
+ "kind": "note"
+}-->
+<header>
+  <h1>Cancelled orders stay in the queue</h1>
+<!--date 2026-12-22-->
+  <p class="lead">A circular queue is good at two things: adding at the rear and taking from the front. A cancellation asks for a third, taking something out of the middle.</p>
+</header>
+
+<section>
+<h2>The obvious way</h2>
+<p>To remove an entry from the middle, first find it and then move every later entry one slot back, across the wrap. That is O(n) work in the queue, and the code has to handle the case where the gap and the rear are on different sides of slot 0. It is easy to get wrong by one.</p>
+</section>
+
+<section>
+<h2>Mark it, and skip it later</h2>
+<p>In the <a href="{root}projects/cafeteria.html">cafeteria server</a> the queue does not hold orders. It holds pointers to nodes of a linked list, and each node has a status. Cancelling changes the status and gives the portions back to the menu. The queue is not touched.</p>
+<!--code caf-cancel-->
+<p>The entry leaves when food is marked ready and it has reached the front:</p>
+<!--code caf-ready-->
+<p>This is often called lazy deletion. Every entry is added once and removed once, whether it was cancelled or not, so the total work over a day stays O(n). No single cancellation pays for the clean-up.</p>
+</section>
+
+<section>
+<h2>What it needs</h2>
+<p>A pointer in the queue must stay valid for as long as it is there. So a node is never freed while a queue may point at it, and the end-of-day clean-up has to respect that. This is why the orders are in a linked list: its nodes do not move when it grows, as the elements of a growing array would.</p>
+</section>
+
+<section>
+<h2>What it costs</h2>
+<p>Two things. The number of entries in the queue is no longer the number of people waiting, so “how many are ahead of me” has to count the entries that are still reserved. And a cancelled entry keeps its slot. In a queue with as many slots as the kitchen can cook portions, enough cancellations and new orders could fill the ring while portions are still free.</p>
+<p>The program checks for a full queue before it accepts an order and refuses with its own message, so the case is handled and not lost. It is easy to see in the <a href="{root}workshop/structures.html">structure theatre</a>, where the ring has only 8 slots: cancel and reserve a few times without marking anything ready.</p>
+</section>
+
+<section>
+<h2>When not to do it</h2>
+<p>Lazy deletion suits a queue that empties regularly. If entries were cancelled often and the front moved rarely, dead entries would pile up, and an occasional pass to compact the ring would be the better trade.</p>
+</section>

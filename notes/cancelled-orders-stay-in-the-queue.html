@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cancelled orders stay in the queue · Rihito</title>
+<meta name="description" content="Removing an entry from the middle of a circular queue is slow. The cafeteria marks it instead and drops it at the front. What that buys, and what it costs.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/notes/cancelled-orders-stay-in-the-queue.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/notes/cancelled-orders-stay-in-the-queue.html">
+<meta property="og:title" content="Cancelled orders stay in the queue · Rihito">
+<meta property="og:description" content="Removing an entry from the middle of a circular queue is slow. The cafeteria marks it instead and drops it at the front. What that buys, and what it costs.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/notes-cancelled-orders-stay-in-the-queue.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Cancelled orders stay in the queue, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cancelled orders stay in the queue · Rihito">
+<meta name="twitter:description" content="Removing an entry from the middle of a circular queue is slow. The cafeteria marks it instead and drops it at the front. What that buys, and what it costs.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/notes-cancelled-orders-stay-in-the-queue.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html" aria-current="page">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap note">
+<header>
+  <h1>Cancelled orders stay in the queue</h1>
+<p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+  <p class="lead">A circular queue is good at two things: adding at the rear and taking from the front. A cancellation asks for a third, taking something out of the middle.</p>
+</header>
+
+<section>
+<h2 id="the-obvious-way">The obvious way</h2>
+<p>To remove an entry from the middle, first find it and then move every later entry one slot back, across the wrap. That is O(n) work in the queue, and the code has to handle the case where the gap and the rear are on different sides of slot 0. It is easy to get wrong by one.</p>
+</section>
+
+<section>
+<h2 id="mark-it-and-skip-it-later">Mark it, and skip it later</h2>
+<p>In the <a href="../projects/cafeteria.html">cafeteria server</a> the queue does not hold orders. It holds pointers to nodes of a linked list, and each node has a status. Cancelling changes the status and gives the portions back to the menu. The queue is not touched.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/core/cafeteria.cpp, lines 250 to 252"><code>r-&gt;status = ResStatus::Cancelled;  <span class="cm">// stays in the cooking queue; skipped at the front</span>
+MenuItem* item = menuAt(caf.menu, r-&gt;itemIndex);
+if (item) item-&gt;reservedToday -= r-&gt;quantity;</code></pre><figcaption><a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L250-L252">src/core/cafeteria.cpp, lines 250 to 252</a></figcaption></figure>
+<p>The entry leaves when food is marked ready and it has reached the front:</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/core/cafeteria.cpp, lines 308 to 325"><code>while (!qIsEmpty(q)) {
+    Reservation* r = qPeek(q);
+    if (r-&gt;status != ResStatus::Reserved) {  <span class="cm">// cancelled: skip it</span>
+        qDequeue(q);
+        report.skipped++;
+        continue;
+    }
+    if (portions &gt; 0 &amp;&amp; r-&gt;quantity &gt; portionsLeft) break;
+    qDequeue(q);
+    portionsLeft -= r-&gt;quantity;
+    r-&gt;status = ResStatus::Ready;
+    r-&gt;readyAt = now;
+    r-&gt;lastNoticeAt = now;
+    <span class="cm">// D7: later setting changes apply only to food marked ready after them.</span>
+    r-&gt;expiresAt = now + (time_t)caf.settings.freshnessMinutes * 60;
+    r-&gt;reminderMinutes = caf.settings.reminderIntervalMinutes;
+    qEnqueue(caf.reminders, r);  <span class="cm">// capacity covers every reservation (see cafInit)</span>
+    report.madeReady++;</code></pre><figcaption><a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L308-L325">src/core/cafeteria.cpp, lines 308 to 325</a></figcaption></figure>
+<p>This is often called lazy deletion. Every entry is added once and removed once, whether it was cancelled or not, so the total work over a day stays O(n). No single cancellation pays for the clean-up.</p>
+</section>
+
+<section>
+<h2 id="what-it-needs">What it needs</h2>
+<p>A pointer in the queue must stay valid for as long as it is there. So a node is never freed while a queue may point at it, and the end-of-day clean-up has to respect that. This is why the orders are in a linked list: its nodes do not move when it grows, as the elements of a growing array would.</p>
+</section>
+
+<section>
+<h2 id="what-it-costs">What it costs</h2>
+<p>Two things. The number of entries in the queue is no longer the number of people waiting, so “how many are ahead of me” has to count the entries that are still reserved. And a cancelled entry keeps its slot. In a queue with as many slots as the kitchen can cook portions, enough cancellations and new orders could fill the ring while portions are still free.</p>
+<p>The program checks for a full queue before it accepts an order and refuses with its own message, so the case is handled and not lost. It is easy to see in the <a href="../workshop/structures.html">structure theatre</a>, where the ring has only 8 slots: cancel and reserve a few times without marking anything ready.</p>
+</section>
+
+<section>
+<h2 id="when-not-to-do-it">When not to do it</h2>
+<p>Lazy deletion suits a queue that empties regularly. If entries were cancelled often and the front moved rarely, dead entries would pile up, and an occasional pass to compact the ring would be the better trade.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

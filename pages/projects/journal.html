@@ -1,0 +1,64 @@
+<!--{
+ "title": "Rihito’s Journal, how it works · Rihito",
+ "name": "Rihito’s Journal",
+ "description": "A learning log for robotics in plain JavaScript: sync between devices without a server, a 3D screen drawn in text characters, and tests against unsafe input.",
+ "updated": "2026-12-22"
+}-->
+<header>
+  <p class="num">Chapter III</p>
+  <h1>Rihito’s Journal</h1>
+  <p class="lead">My plan, Flight Path 2029, runs from a first Arduino to ROS 2, drones and a research Masters. The journal holds its phases, deadlines and parts, and what I have finished. It is an app in plain JavaScript with no framework.</p>
+  <p class="row"><a class="btn" href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Open the journal</a><a class="btn btn--line" href="https://github.com/ALI-IOI/RIHITOS-JOURNAL">Read the source</a></p>
+</header>
+
+<section>
+<h2>The problem</h2>
+<p>A plan for several years has to be easy to change, has to open on a phone in a workshop, and must not be lost. There is no server and no account system behind it, only files on GitHub Pages.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p>Dates, targets and items live in <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/data/journal.js">one data file</a>. The app reads it and draws every page from it. Changes made in the app’s Console are saved in the browser, on top of the file.</p>
+<p>To move progress between devices, the app can write to a private GitHub Gist that the owner sets up. Each item carries the time it last changed, and the newer one wins, item by item. A script also packs the whole journal into a single file that works offline.</p>
+</section>
+
+<section>
+<h2>Architecture</h2>
+<!--plan {"label":"From top to bottom: a data file and saved changes feed the app, which draws the pages through an escaping layer. The app syncs with a private Gist. A separate 3D scene draws the drone in text characters.","rows":[[["Data file","phases, items, dates"],["This browser","saved changes"]],"read at start",[["App","one script, no framework","strong"]],"every text and link",[["Escaping layer","safe.js","strong"]],"HTML",[["Pages","mission, tracker, parts"],["3D screen","loaded separately"]],"after a change",[["Private Gist","newer item wins"]]]}-->
+<p>The 3D screen is a separate file. With reduced motion, Save-Data or no WebGL 2, a still picture stands in and that file is not downloaded.</p>
+</section>
+
+<section>
+<h2>The code, piece by piece</h2>
+<h3>A link has to earn its place</h3>
+<p>Text can arrive from a backup or a synced Gist, so it is not trusted. Browsers ignore tabs and line breaks inside a link’s scheme, so a script link can hide from a simple comparison. The check removes them first and then allows only web, mail and relative links.</p>
+<!--code log-url-->
+<h3>The newer item wins</h3>
+<p>This is the whole merge. An incoming item is taken only if it is newer than the local one or there is no local one.</p>
+<!--code log-merge-->
+<h3>A drone made of characters</h3>
+<p>The picture is drawn on the graphics card, then each cell is matched to a character. Brightness alone would make a grey smear, so a cell is split into six zones and compared with the shape of each character.</p>
+<!--code log-zones-->
+<h3>One gate per phase</h3>
+<p>The drone flies through a gate for every phase of the plan, so the scene follows the same data as the pages.</p>
+<!--code log-gates-->
+</section>
+
+<section>
+<h2>The hard bug</h2>
+<p>Sync read the Gist when the app started and wrote to it after each change. If that first read failed, for example on a bad connection, the app carried on with what it had. The next edit then wrote the old local copy over newer progress from another device.</p>
+<p>The fix is one flag. Until the Gist has been read, a change triggers a read, and the write follows from that.</p>
+<!--code log-push-->
+<p>The commit is <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/commit/2dba363345a3c215448ee173f29d67c93617077c"><code>2dba363</code></a>. Four tests cover it, the failed first read among them.</p>
+</section>
+
+<section>
+<h2>Results</h2>
+<p>From the public code at commit <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/tree/e1c1c5af1082e30256ce4c51d768ddbdb18f4729"><code>e1c1c5a</code></a>, tested on 22 December 2026 on the machine described on the <a href="{root}workshop/benchmarks.html">benchmarks page</a>.</p>
+<dl class="results">
+<div><dt>Tests passed</dt><dd>16 of 16</dd></div>
+<div><dt>App script, compressed</dt><dd>50 kB</dd></div>
+<div><dt>3D screen, compressed</dt><dd>230 kB</dd></div>
+</dl>
+<p>The app script is one long file. It works and it is tested where it handles outside data, but it is harder to read than the two C++ projects.</p>
+</section>

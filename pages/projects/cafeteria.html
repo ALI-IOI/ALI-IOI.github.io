@@ -1,0 +1,93 @@
+<!--{
+ "title": "Cafeteria Pre-Order System, how it works · Rihito",
+ "name": "Cafeteria Pre-Order System",
+ "description": "A C++17 web server whose ordering logic runs on four hand-built data structures, compiled to WebAssembly for the demo. Architecture, code, one hard bug and measured results.",
+ "updated": "2026-12-22"
+}-->
+<header>
+  <p class="num">Chapter I</p>
+  <h1>Cafeteria <span class="nb">Pre-Order</span> System</h1>
+  <p class="lead">The kitchen of a university cafeteria cooks a limited number of portions. People reserve before a cutoff, staff cook in the order the reservations came in, and an email says when the food is ready. It is a team project for the course Data Structures and Algorithms I.</p>
+  <p class="row"><a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a><a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a><a class="btn btn--line" href="{root}workshop/structures.html">Move its structures</a></p>
+</header>
+
+<section>
+<h2>The problem</h2>
+<p>Four things have to stay true at the same time. Nobody may reserve a portion that does not exist. Whoever reserved first is served first. A cancelled order must give its portion back at once. Staff must be able to take back a mistake.</p>
+<p>The course set one more condition: the logic has to run on structures written by hand. The standard containers are allowed nowhere in it, and a test enforces that.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p>Each of the four requirements maps to one structure.</p>
+<ul>
+<li><strong>The menu is an array.</strong> A dish is reached by its index in one step. There are at most 32 dishes.</li>
+<li><strong>The reservations are a linked list.</strong> Nobody knows how many there will be in a day, and a node never moves once it is made, so other structures can safely point at it.</li>
+<li><strong>Each dish cooks from a circular queue.</strong> First in, first out. The slots are used again after the ring comes round.</li>
+<li><strong>Staff actions go on a stack.</strong> Undo takes back the latest one. There is room for 50. When it is full, a further action still happens but cannot be taken back.</li>
+</ul>
+</section>
+
+<section>
+<h2>Architecture</h2>
+<!--plan {"label":"From top to bottom: the browser sends a form to the server routes, which lock the state and call the core rules, which use the four hand-built structures. The result is saved to text files. Emails are sent after the lock is released.","rows":[[["Browser","plain HTML, CSS, JavaScript"]],"form data, session cookie",[["Server routes","validate, session, role"]],"lock the state",[["Core rules","reserve, ready, undo","strong"]],"plain function calls",[["Array, list","menu, orders","strong"],["Queue, stack","cooking, undo","strong"]],"save, then unlock",[["Text files","write, then rename"],["Email","after the lock"]]]}-->
+<p>One lock covers the whole of a request: read, change, save. For a single cafeteria that is fast enough, and it leaves no order of locks to get wrong. Sending email is slow, so the core only returns a list of messages, and the server sends them after it has let go of the lock.</p>
+<p>The reasons are written down in the repository as <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/docs/architecture/ADR-001-server-architecture.md">an architecture decision record</a>, which also names the course team.</p>
+</section>
+
+<section>
+<h2>The code, piece by piece</h2>
+<h3>Adding to the list without walking it</h3>
+<p>The list keeps a pointer to its last node, so adding is the same few steps for the tenth order and the ten-thousandth.</p>
+<!--code caf-append-->
+<h3>A ring instead of a row</h3>
+<p>Taking from the front of a plain array means moving everything else forward. In a ring only the index moves, and the remainder operator brings it back to slot 0.</p>
+<!--code caf-queue-->
+<h3>One order touches three structures</h3>
+<p>By the time this runs, every check has passed. The node goes on the list, the count in the array goes up, and the ring gets a pointer to the same node. Nothing is copied.</p>
+<!--code caf-book-->
+<h3>Cancelled orders are skipped later</h3>
+<p>Taking an entry out of the middle of a ring would be slow. A cancelled order keeps its place and only changes its status. When it reaches the front it is dropped.</p>
+<!--code caf-ready-->
+<h3>Undo that can refuse</h3>
+<p>Some actions can no longer be taken back: a daily limit cannot go below what is already reserved. The action then goes back on the stack, and the page says why.</p>
+<!--code caf-undo-->
+<h3>The rule that keeps the containers out</h3>
+<p>This runs as one of the tests. It searches the logic folders for every standard container and fails if it finds one.</p>
+<!--code caf-nostl-->
+</section>
+
+<section>
+<h2>The same server inside the browser</h2>
+<p>GitHub Pages can only serve files, so the demo has no server to talk to. The C++ is compiled to WebAssembly and started in a worker, which answers the page’s requests. Its data folder is kept in the browser’s own database, so each visitor has a private cafeteria that survives a reload.</p>
+<!--code caf-worker-->
+</section>
+
+<section>
+<h2>The hard bug</h2>
+<p>To send an email the server starts <code>curl</code> and passes it the settings, the password among them, through a pipe. The password never touches a file.</p>
+<p>The first version filled the pipe and then started <code>curl</code>. A pipe holds a limited amount. If the text is longer than that, the write waits for a reader, and the reader had not been started yet: the server would wait for ever.</p>
+<p>The fix is an order of steps. Start <code>curl</code> first, close the server’s own copy of the reading end, then write. The second step matters: with that copy open, a <code>curl</code> that stops early would leave the write waiting on a reader that is the server itself.</p>
+<!--code caf-pipe-->
+<p>The commit is <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/commit/8cffe5db61b3379e85c6642a4970408dc69a9385"><code>8cffe5d</code></a>. Its test sends a password 12,000 characters long.</p>
+</section>
+
+<section>
+<h2>A slow loop, found by counting</h2>
+<p>At the end of a day finished orders move to an archive. The old code looked up each order from the start of the list before moving it, so the work grew with the square of the number of orders. The new code walks the list once and remembers the node before.</p>
+<!--code caf-rollover-->
+<p>With 32,000 orders the old way took 1.39 s here and the new way 0.337 ms. The <a href="{root}workshop/benchmarks.html">benchmarks page</a> has the curve.</p>
+</section>
+
+<section>
+<h2>Results</h2>
+<p>Built from the public code at commit <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/tree/5d377b9de8686c396902829db7e2fe95263e6df3"><code>5d377b9</code></a> and run on 22 December 2026 on the machine described on the <a href="{root}workshop/benchmarks.html">benchmarks page</a>.</p>
+<dl class="results">
+<div><dt>Test suites passed</dt><dd>9 of 9</dd></div>
+<div><dt>Unit test cases passed</dt><dd>277 of 277</dd></div>
+<div><dt>Time for all suites</dt><dd>75 s</dd></div>
+<div><dt>Demo engine, compressed</dt><dd>155 kB</dd></div>
+</dl>
+<p>One of the suites drives the real server over HTTP, crashes it and starts it again.</p>
+<p>Not done: email delivery through a real mail account has not been tested, and the project’s own test report says so.</p>
+</section>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Four structures, moved by your orders · Rihito</title>
+<meta name="description" content="Place, cancel and collect orders and watch an array, a linked list, a circular queue and an undo stack change, with the rules of the real C++ cafeteria.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/workshop/structures.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/workshop/structures.html">
+<meta property="og:title" content="Four structures, moved by your orders · Rihito">
+<meta property="og:description" content="Place, cancel and collect orders and watch an array, a linked list, a circular queue and an undo stack change, with the rules of the real C++ cafeteria.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/workshop-structures.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, The structure theatre, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four structures, moved by your orders · Rihito">
+<meta name="twitter:description" content="Place, cancel and collect orders and watch an array, a linked list, a circular queue and an undo stack change, with the rules of the real C++ cafeteria.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/workshop-structures.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+<script type="module" src="../js/theatre.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html" aria-current="page">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap">
+<header>
+  <p class="num">The workshop</p>
+  <h1>Four structures, one cafeteria</h1>
+  <p class="lead">Every button here runs a rule of the <a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a>. Watch what it does to the array, the list, the ring and the stack.</p>
+</header>
+<noscript><p class="notice">This page needs JavaScript. The <a href="../projects/cafeteria.html">cafeteria chapter</a> explains the same structures in words and code.</p></noscript>
+
+<div class="theatre" id="theatre" hidden>
+  <section class="desk" aria-label="Controls">
+    <form id="order">
+      <fieldset><legend>Customer</legend>
+        <div class="fields">
+          <label>Dish <select id="dish"></select></label>
+          <label>Customer <select id="who"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+          <label>Portions <select id="portions"><option>1</option><option>2</option></select></label>
+          <button class="btn" type="submit">Reserve</button>
+        </div>
+      </fieldset>
+    </form>
+    <form id="staff">
+      <fieldset><legend>Staff, for the same dish</legend>
+        <div class="fields">
+          <div class="pair"><label>Portions cooked <input id="cooked" type="number" min="1" max="8" value="2" required></label>
+          <button class="btn btn--line" type="submit" data-do="ready">Mark ready</button></div>
+          <div class="pair"><label>Daily limit <input id="limit" type="number" min="0" max="8" value="8" required></label>
+          <button class="btn btn--line" type="submit" data-do="limit">Set limit</button></div>
+        </div>
+        <p class="row"><button class="btn btn--line" type="button" id="undo">Undo last staff action</button><button class="btn btn--line" type="button" id="reset">Start again</button></p>
+      </fieldset>
+    </form>
+  </section>
+  <p class="said" id="said" role="status"></p>
+
+  <section aria-labelledby="t-array"><h2 id="t-array">Array: the menu</h2>
+    <p>A dish is found by its index in one step.</p>
+    <ol class="cells" id="array" start="0"></ol></section>
+  <section aria-labelledby="t-ring"><h2 id="t-ring">Circular queue: <span id="ring-dish">cooking</span></h2>
+    <p>Orders are cooked in the order they came. The front and rear only move forward, and wrap round. A faded slot still holds its old pointer, but nothing reads it.</p>
+    <div class="ring" id="ring"></div></section>
+  <section aria-labelledby="t-list"><h2 id="t-list">Linked list: every order</h2>
+    <p>New orders join at the tail. The queues point at these nodes, so a node stays where it is and only its status changes.</p>
+    <ol class="chain" id="list" tabindex="0" aria-label="Orders from head to tail"></ol></section>
+  <section aria-labelledby="t-stack"><h2 id="t-stack">Stack: what staff did</h2>
+    <p>Undo takes the top one off. Customers have no undo; they cancel.</p>
+    <ol class="pile" id="stack"></ol></section>
+</div>
+
+<section>
+<h2 id="how-close-is-this-to-the-real-program">How close is this to the real program?</h2>
+<p>The page runs <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/js/structures.js">a JavaScript version</a> that follows the C++ function by function. A test plays one script through both programs and compares every state of every structure.</p>
+<p>Some things are smaller or missing here. The ring has 8 slots instead of 100 and the daily limits are lower, so you can fill them. There is no clock, so nothing expires and no reminders are sent, and there are no waitlists or coupons.</p>
+<p>Things to try: order two portions, then two more for the same person. Cancel an order in the middle and mark food ready. Cancel and order again until the ring is full while portions are still free. Set a limit, let someone reserve, then undo.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

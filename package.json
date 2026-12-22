@@ -1,0 +1,14 @@
+{
+  "name": "ali-ioi.github.io",
+  "private": true,
+  "description": "Portfolio of Mohammad Ali Gazi (Rihito). The pages need no packages; these scripts build and test them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs --check && node --test \"tests/*.test.mjs\"",
+    "test:browser": "node tests/browser.mjs",
+    "validate": "npx --yes html-validate@9 404.html activity.html card.html credits.html cv.html index.html paths.html search.html skills.html \"projects/*.html\" \"workshop/*.html\" \"notes/*.html\" ds/index.html"
+  }
+}

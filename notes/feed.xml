@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Notes by Rihito</title>
+  <link>https://ali-ioi.github.io/notes/</link>
+  <description>Short technical notes on the code behind the projects on ali-ioi.github.io.</description>
+  <language>en</language>
+  <atom:link href="https://ali-ioi.github.io/notes/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Cancelled orders stay in the queue</title>
+    <link>https://ali-ioi.github.io/notes/cancelled-orders-stay-in-the-queue.html</link>
+    <guid isPermaLink="true">https://ali-ioi.github.io/notes/cancelled-orders-stay-in-the-queue.html</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Removing an entry from the middle of a circular queue is slow. The cafeteria marks it instead and drops it at the front. What that buys, and what it costs.</description>
+  </item>
+  <item>
+    <title>Measuring a right angle</title>
+    <link>https://ali-ioi.github.io/notes/measuring-a-right-angle.html</link>
+    <guid isPermaLink="true">https://ali-ioi.github.io/notes/measuring-a-right-angle.html</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Two lines are perpendicular when their slopes multiply to −1. That is true, and it is a poor test for a program. Why the cosine of the angle is better.</description>
+  </item>
+  <item>
+    <title>Two stacks and a tree</title>
+    <link>https://ali-ioi.github.io/notes/two-stacks-and-a-tree.html</link>
+    <guid isPermaLink="true">https://ali-ioi.github.io/notes/two-stacks-and-a-tree.html</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>How the shunting-yard algorithm turns a typed formula into an expression tree, with the unary minus, powers and error messages of a real parser.</description>
+  </item>
+</channel>
+</rss>

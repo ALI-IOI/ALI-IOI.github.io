@@ -1,0 +1,38 @@
+<!--{
+ "title": "Two stacks and a tree · Rihito",
+ "name": "Two stacks and a tree",
+ "description": "How the shunting-yard algorithm turns a typed formula into an expression tree, with the unary minus, powers and error messages of a real parser.",
+ "updated": "2026-12-22",
+ "published": "2026-12-22",
+ "kind": "note"
+}-->
+<header>
+  <h1>Two stacks and a tree</h1>
+<!--date 2026-12-22-->
+  <p class="lead">A computer reads a formula from left to right, but <code>1 + 2 * x</code> must not be worked out from left to right. Edsger Dijkstra’s shunting-yard algorithm settles the order with two stacks.</p>
+</header>
+
+<section>
+<h2>The idea</h2>
+<p>One stack holds finished parts of the tree. The other holds operators that are still waiting for their right side. A number or a variable is finished at once. An operator has to wait, because a stronger one may follow.</p>
+<p>Take <code>c x^2 - 1</code>. The scanner first adds the multiplication the reader left out, so the parser sees <code>c * x ^ 2 - 1</code>. When <code>^</code> arrives, <code>*</code> is waiting and is weaker, so it goes on waiting. When <code>-</code> arrives, both waiting operators are stronger. First <code>^</code> is applied to x and 2, then <code>*</code> to c and that result. Only then does <code>-</code> take its place. The <a href="{root}workshop/trees.html?f=c%20x%5E2%20-%201">tree page</a> plays exactly these steps.</p>
+</section>
+
+<section>
+<h2>Applying an operator</h2>
+<p>To apply an operator, take two trees off the stack of finished parts, join them under a new node, and put that node back. At the end one tree is left.</p>
+<!--code inf-pop-->
+<p>The loop holds the whole rule. Stronger operators on the stack are applied first. Operators of equal strength are applied too, so <code>8 - 4 - 2</code> is (8 − 4) − 2. Powers are the exception, because <code>2^3^2</code> means 2 to the power 9.</p>
+</section>
+
+<section>
+<h2>One sign with two meanings</h2>
+<p>In <code>x - 1</code> the minus takes two sides, in <code>-x</code> only one. The parser keeps one extra bit: does the next token have to start a value? If it does, a minus is a sign and goes on the stack as a different operator. Its strength sits between multiplication and power, so <code>-x^2</code> is <span class="nb">−(x²)</span>, as in mathematics.</p>
+<p>The same bit finds most mistakes. If an operator arrives where a value has to start, two operators stand in a row. If the text ends there, something is missing.</p>
+</section>
+
+<section>
+<h2>Limits belong in the parser</h2>
+<p>The later steps walk the tree by recursion, and a very deep tree would run out of call stack. So each finished part also records its depth, and more than 64 levels are refused with the position in the text. Input longer than 300 characters is refused before any of this starts.</p>
+<p>Almost every message names a position. It costs one number per token and turns “syntax error” into something the reader can fix.</p>
+</section>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Two stacks and a tree · Rihito</title>
+<meta name="description" content="How the shunting-yard algorithm turns a typed formula into an expression tree, with the unary minus, powers and error messages of a real parser.">
+<meta name="author" content="Mohammad Ali Gazi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0908" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ali-ioi.github.io/notes/two-stacks-and-a-tree.html">
+<link rel="me" href="https://github.com/ALI-IOI">
+<link rel="alternate" type="application/rss+xml" title="Notes by Rihito" href="../notes/feed.xml">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rihito (ALI-IOI)">
+<meta property="og:url" content="https://ali-ioi.github.io/notes/two-stacks-and-a-tree.html">
+<meta property="og:title" content="Two stacks and a tree · Rihito">
+<meta property="og:description" content="How the shunting-yard algorithm turns a typed formula into an expression tree, with the unary minus, powers and error messages of a real parser.">
+<meta property="og:image" content="https://ali-ioi.github.io/assets/share/notes-two-stacks-and-a-tree.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page title, Two stacks and a tree, beside a coverless grimoire, its leaves fanned into a full ring.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two stacks and a tree · Rihito">
+<meta name="twitter:description" content="How the shunting-yard algorithm turns a typed formula into an expression tree, with the unary minus, powers and error messages of a real parser.">
+<meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/notes-two-stacks-and-a-tree.jpg">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/grimoire.css">
+<link rel="stylesheet" href="../css/leaves.css">
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer data-drift="pages" data-reveal=".leaf section &gt; h2, .code, .drawing, .chart" data-marks="main h1, main h2"></script>
+<script type="module" src="../js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Rihito</a>
+  <nav aria-label="Main" class="row">
+    <a href="../#chapters">Chapters</a>
+    <a href="../#workshop">Workshop</a>
+    <a href="../notes/">Notes</a>
+    <a href="../search.html">Search</a>
+  </nav>
+  <details class="contents"><summary>Contents</summary><nav aria-label="All pages">
+    <div><p>Chapters</p><ul><li><a href="../projects/cafeteria.html">Cafeteria Pre-Order System</a></li><li><a href="../projects/infinite-approximation.html">Infinite Approximation</a></li><li><a href="../projects/journal.html">Rihito’s Journal</a></li></ul></div>
+    <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
+    <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html" aria-current="page">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
+    <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+  </nav></details>
+  <button type="button" id="theme" hidden>Black pages</button>
+</div></header>
+
+<main id="main" class="leaf wrap note">
+<header>
+  <h1>Two stacks and a tree</h1>
+<p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+  <p class="lead">A computer reads a formula from left to right, but <code>1 + 2 * x</code> must not be worked out from left to right. Edsger Dijkstra’s shunting-yard algorithm settles the order with two stacks.</p>
+</header>
+
+<section>
+<h2 id="the-idea">The idea</h2>
+<p>One stack holds finished parts of the tree. The other holds operators that are still waiting for their right side. A number or a variable is finished at once. An operator has to wait, because a stronger one may follow.</p>
+<p>Take <code>c x^2 - 1</code>. The scanner first adds the multiplication the reader left out, so the parser sees <code>c * x ^ 2 - 1</code>. When <code>^</code> arrives, <code>*</code> is waiting and is weaker, so it goes on waiting. When <code>-</code> arrives, both waiting operators are stronger. First <code>^</code> is applied to x and 2, then <code>*</code> to c and that result. Only then does <code>-</code> take its place. The <a href="../workshop/trees.html?f=c%20x%5E2%20-%201">tree page</a> plays exactly these steps.</p>
+</section>
+
+<section>
+<h2 id="applying-an-operator">Applying an operator</h2>
+<p>To apply an operator, take two trees off the stack of finished parts, join them under a new node, and put that node back. At the end one tree is left.</p>
+<figure class="code"><pre tabindex="0" role="region" aria-label="src/Parser.cpp, lines 128 to 145"><code>case TokType::Op: {
+    char op = t.text[0];
+    if (expectOperand) {  <span class="cm">// a sign, not a binary operator</span>
+        if (op == <span class="st">'+'</span>) break;  <span class="cm">// unary plus does nothing</span>
+        if (op == <span class="st">'-'</span>) { ops.push(OpEntry{<span class="st">'n'</span>, t.pos, 0, <span class="st">&quot;&quot;</span>}); break; }
+        throw InputError(std::string(<span class="st">&quot;The operator '&quot;</span>) + op + <span class="st">&quot;'&quot;</span> + at(t.pos) +
+                         <span class="st">&quot; has nothing on its left (two operators in a row?).&quot;</span>);
+    }
+    <span class="cm">// Pop operators that must be done first.</span>
+    while (!ops.empty() &amp;&amp; ops.top().op != <span class="st">'('</span> &amp;&amp; ops.top().op != <span class="st">'f'</span>) {
+        int pt = precedence(ops.top().op), pc = precedence(op);
+        if (pt &gt; pc || (pt == pc &amp;&amp; !rightAssociative(op))) { applyOp(ops.top(), vals); ops.pop(); }
+        else break;
+    }
+    ops.push(OpEntry{op, t.pos, 0, <span class="st">&quot;&quot;</span>});
+    expectOperand = true;
+    break;
+}</code></pre><figcaption><a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/src/Parser.cpp#L128-L145">src/Parser.cpp, lines 128 to 145</a></figcaption></figure>
+<p>The loop holds the whole rule. Stronger operators on the stack are applied first. Operators of equal strength are applied too, so <code>8 - 4 - 2</code> is (8 − 4) − 2. Powers are the exception, because <code>2^3^2</code> means 2 to the power 9.</p>
+</section>
+
+<section>
+<h2 id="one-sign-with-two-meanings">One sign with two meanings</h2>
+<p>In <code>x - 1</code> the minus takes two sides, in <code>-x</code> only one. The parser keeps one extra bit: does the next token have to start a value? If it does, a minus is a sign and goes on the stack as a different operator. Its strength sits between multiplication and power, so <code>-x^2</code> is <span class="nb">−(x²)</span>, as in mathematics.</p>
+<p>The same bit finds most mistakes. If an operator arrives where a value has to start, two operators stand in a row. If the text ends there, something is missing.</p>
+</section>
+
+<section>
+<h2 id="limits-belong-in-the-parser">Limits belong in the parser</h2>
+<p>The later steps walk the tree by recursion, and a very deep tree would run out of call stack. So each finished part also records its depth, and more than 64 levels are refused with the position in the text. Input longer than 300 characters is refused before any of this starts.</p>
+<p>Almost every message names a position. It costs one number per token and turns “syntax error” into something the reader can fix.</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>© 2026 Mohammad Ali Gazi (Rihito)</p>
+  <p><a href="../credits.html">Credits</a> · <a href="../notes/feed.xml">RSS</a> · <a href="https://github.com/ALI-IOI">GitHub</a> · <a href="https://github.com/ALI-IOI/ALI-IOI.github.io">Source of this site</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,48 +1,50 @@
-// Draws the eight page faces the leaves are printed with: four of running text and four plates.
-// The text is the page's own words, so nothing on the leaves is filler.
+// Draws the ten page faces the leaves are printed with: four of running text and six plates, on a sheet of COLS by ROWS.
+// The text is the page's own words, so nothing on the leaves is filler. Everything is drawn twice with the same strokes:
+// ink on aged paper, and a mask of the ink alone, which is what glows at night.
 import * as THREE from "three";
 const W = 512, H = 768;
-export const FACES = 8;
+export const FACES = 10, COLS = 4, ROWS = 3;
 
-const INK = {
-  day: { paper: "#ecdcb4", edge: "#c39a4b", ink: "#2a1a0c", red: "#7a1010", gold: "#94690a", display: '700 {}px "Cinzel Decorative"', body: '500 {}px "Cormorant Garamond"' },
-  night: { paper: "#100d0c", edge: "#7a1216", ink: "#e9dfce", red: "#e2383d", gold: "#d0a136", display: '400 {}px "UnifrakturMaguntia"', body: '400 {}px "EB Garamond"' },
-};
+const DISPLAY = '700 {}px "Cinzel Decorative"', BODY = '500 {}px "Cormorant Garamond"';
+const INK = { ink: "#2a1a0c", red: "#7a1010", gold: "#94690a", paper: "#ecdcb4", display: DISPLAY, body: BODY };
+const MASK = { ink: "#c4c4c4", red: "#fff", gold: "#fff", paper: "#000", display: DISPLAY, body: BODY };
 const font = (f, px) => f.replace("{}", px);
 
-export async function drawFaces(night, words, texture) {
-  const k = night ? INK.night : INK.day;
-  await Promise.all([document.fonts.load(font(k.display, 40)), document.fonts.load(font(k.body, 24))]).catch(() => {});
-  const canvas = texture?.image ?? Object.assign(document.createElement("canvas"), { width: W * 4, height: H * 2 });
-  const g = canvas.getContext("2d");
-  for (let i = 0; i < FACES; i++) {
-    g.save();
-    g.translate((i % 4) * W, Math.floor(i / 4) * H);
-    g.beginPath(); g.rect(0, 0, W, H); g.clip();
-    paper(g, k, i, night);
-    if (i < 4) text(g, k, words, i); else plate(g, k, i - 4);
-    g.restore();
-  }
-  if (texture) { texture.needsUpdate = true; return texture; }
-  const t = new THREE.CanvasTexture(canvas);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return t;
+export async function drawFaces(words, sheet) {
+  await Promise.all([document.fonts.load(font(DISPLAY, 40)), document.fonts.load(font(BODY, 24))]).catch(() => {});
+  const [map, glow] = [INK, MASK].map((k) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: W * COLS, height: H * ROWS }), g = canvas.getContext("2d");
+    for (let i = 0; i < FACES; i++) {
+      g.save();
+      g.translate((i % COLS) * W, Math.floor(i / COLS) * H);
+      g.beginPath(); g.rect(0, 0, W, H); g.clip();
+      if (k === INK) paper(g, i, sheet); else { g.fillStyle = k.paper; g.fillRect(0, 0, W, H); }
+      if (i < 4) text(g, k, words, i); else plate(g, k, i - 4);
+      g.restore();
+    }
+    const t = new THREE.CanvasTexture(canvas); t.anisotropy = 8; return t;
+  });
+  map.colorSpace = THREE.SRGBColorSpace;
+  return { map, glow };
 }
 
 function random(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
-function paper(g, k, seed, night) {
-  g.fillStyle = k.paper; g.fillRect(0, 0, W, H);
+// a photographed sheet lifted from kraft to parchment, then aged: browned edges, foxing, one tide-mark
+function paper(g, seed, sheet) {
   const r = random(seed + 1);
-  for (let i = 0; i < 26; i++) {                       // stains and fibres
-    const x = r() * W, y = r() * H, q = 30 + r() * 120, s = g.createRadialGradient(x, y, 0, x, y, q);
-    s.addColorStop(0, night ? "rgba(120,30,24,.07)" : "rgba(140,92,26,.10)"); s.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = s; g.fillRect(0, 0, W, H);
+  g.drawImage(sheet, 0, 0, W, H); g.fillStyle = "rgba(247,236,208,.66)"; g.fillRect(0, 0, W, H);
+  for (const [x0, y0, x1, y1] of [[0, 0, 75, 0], [W, 0, W - 55, 0], [0, 0, 0, 68], [0, H, 0, H - 80]]) {
+    const s = g.createLinearGradient(x0, y0, x1, y1); s.addColorStop(0, "rgba(90,54,20,.45)"); s.addColorStop(1, "rgba(96,58,22,0)"); g.fillStyle = s; g.fillRect(0, 0, W, H);
   }
-  for (const [x0, y0, x1, y1] of [[0, 0, 60, 0], [W, 0, W - 60, 0], [0, 0, 0, 60], [0, H, 0, H - 60]]) {
-    const s = g.createLinearGradient(x0, y0, x1, y1);  // darkened edges
-    s.addColorStop(0, k.edge); s.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = .55; g.fillStyle = s; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  for (let i = 0; i < 70; i++) {
+    const x = r() * W, y = r() * H, q = 2 + r() * r() * 20, s = g.createRadialGradient(x, y, 0, x, y, q);
+    s.addColorStop(0, `rgba(110,66,24,${.1 + r() * .2})`); s.addColorStop(1, "rgba(110,66,24,0)"); g.fillStyle = s; g.fillRect(x - q, y - q, q * 2, q * 2);
   }
+  const x = W * (.25 + r() * .5), y = H * (.25 + r() * .5), q = 60 + r() * 65;
+  g.strokeStyle = "rgba(104,66,28,.2)"; g.lineWidth = 4; g.beginPath();
+  for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, k = q * (1 + .12 * Math.sin(a * 3 + seed) + .07 * Math.sin(a * 7)); g.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); }
+  g.stroke();
 }
 
 function text(g, k, words, page) {
@@ -105,6 +107,27 @@ function plate(g, k, n) {
     for (const [x, y] of [[-72, -72], [72, -72], [72, 72], [-72, 72]]) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + x, cy + y); g.stroke(); g.beginPath(); g.arc(cx + x, cy + y, 44, 0, TAU); g.stroke(); g.beginPath(); g.arc(cx + x, cy + y, 6, 0, TAU); g.fillStyle = k.ink; g.fill(); }
     g.fillStyle = k.paper; g.fillRect(cx - 24, cy - 34, 48, 68); g.strokeRect(cx - 24, cy - 34, 48, 68);
   }
-  g.fillStyle = k.red; g.font = font(k.body, 66); g.fillText(["", "I", "II", "III"][n], cx, H - 92);
+  if (n === 4) {                                       // chapter IV: the tree of c x^2 - 1
+    ring(190, 3); ring(182, 1);
+    const at = { "−": [20, -120], "×": [-50, -30], 1: [90, -30], c: [-115, 60], "^": [15, 60], x: [-35, 140], 2: [65, 140] };
+    g.strokeStyle = k.gold; g.lineWidth = 2.5; g.beginPath();
+    for (const [a, b] of [["−", "×"], ["−", 1], ["×", "c"], ["×", "^"], ["^", "x"], ["^", 2]]) { g.moveTo(cx + at[a][0], cy + at[a][1]); g.lineTo(cx + at[b][0], cy + at[b][1]); }
+    g.stroke(); g.font = font(k.body, 40);
+    for (const [s, [x, y]] of Object.entries(at)) {
+      g.beginPath(); g.arc(cx + x, cy + y, 29, 0, TAU); g.fillStyle = k.paper; g.fill(); g.strokeStyle = "−×^".includes(s) ? k.red : k.ink; g.stroke();
+      g.fillStyle = k.ink; g.fillText(s, cx + x, cy + y + (s === "^" ? 20 : 12));
+    }
+  }
+  if (n === 5) {                                       // chapter V: a page of text with notes in its margin
+    g.strokeStyle = k.ink; g.lineWidth = 2; g.strokeRect(cx - 150, cy - 190, 300, 380);
+    for (let i = 0; i < 13; i++) { const y = cy - 158 + i * 26; g.beginPath(); g.moveTo(cx - 60, y); g.lineTo(cx + (i % 5 === 4 ? 40 : 126), y); g.stroke(); }
+    g.strokeStyle = k.red; g.lineWidth = 3;
+    for (const [i, rows] of [[1, 3], [6, 2], [9, 3]]) {
+      const y = cy - 158 + i * 26;
+      for (let j = 0; j < rows; j++) { g.beginPath(); g.moveTo(cx - 134, y + j * 13); g.lineTo(cx - 88 - j * 9, y + j * 13); g.stroke(); }
+      g.beginPath(); g.moveTo(cx - 80, y); g.lineTo(cx - 66, y); g.moveTo(cx - 73, y - 6); g.lineTo(cx - 65, y); g.lineTo(cx - 73, y + 6); g.stroke();
+    }
+  }
+  g.fillStyle = k.red; g.font = font(k.body, 66); g.fillText(["", "I", "II", "III", "IV", "V"][n], cx, H - 92);
   g.textAlign = "left";
 }

@@ -1,0 +1,178 @@
+{
+ "caf-append": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/ds/reservation_list.cpp",
+  "from": 11,
+  "to": 21,
+  "code": "void rlAppendNode(ReservationList& list, Reservation* node) {\n    node->next = nullptr;\n    if (list.tail == nullptr) {\n        list.head = node;\n    } else {\n        list.tail->next = node;\n    }\n    list.tail = node;\n    list.size++;\n    if (node->id >= list.nextId) list.nextId = node->id + 1;\n}"
+ },
+ "caf-queue": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/ds/res_queue.cpp",
+  "from": 32,
+  "to": 46,
+  "code": "bool qEnqueue(ResQueue& q, Reservation* r) {\n    if (qIsFull(q)) return false;\n    q.slots[q.rear] = r;\n    q.rear = (q.rear + 1) % q.capacity;\n    q.count++;\n    return true;\n}\n\nReservation* qDequeue(ResQueue& q) {\n    if (qIsEmpty(q)) return nullptr;\n    Reservation* r = q.slots[q.front];\n    q.front = (q.front + 1) % q.capacity;\n    q.count--;\n    return r;\n}"
+ },
+ "caf-book": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/core/cafeteria.cpp",
+  "from": 117,
+  "to": 130,
+  "code": "static Reservation* bookChecked(Cafeteria& caf, const std::string& user, int itemIndex, int quantity, int token) {\n    MenuItem* item = menuAt(caf.menu, itemIndex);\n    time_t now = caf.clock->now();\n    Reservation* r = rlAppend(caf.reservations, user, itemIndex, quantity, now, dayKeyOf(now));\n    r->token = token;\n    r->priceTaka = item->priceTaka;  // the price stays as it was when reserved\n    item->reservedToday += quantity;\n    qEnqueue(caf.cooking[itemIndex], r);\n    // Reserving it yourself means you are no longer waiting for it (promotion\n    // has already taken the entry off the front, so this only matters for a\n    // direct reservation).\n    leaveWaitlist(caf, user, itemIndex);\n    return r;\n}"
+ },
+ "caf-cancel": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/core/cafeteria.cpp",
+  "from": 250,
+  "to": 252,
+  "code": "r->status = ResStatus::Cancelled;  // stays in the cooking queue; skipped at the front\nMenuItem* item = menuAt(caf.menu, r->itemIndex);\nif (item) item->reservedToday -= r->quantity;"
+ },
+ "caf-ready": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/core/cafeteria.cpp",
+  "from": 308,
+  "to": 325,
+  "code": "while (!qIsEmpty(q)) {\n    Reservation* r = qPeek(q);\n    if (r->status != ResStatus::Reserved) {  // cancelled: skip it\n        qDequeue(q);\n        report.skipped++;\n        continue;\n    }\n    if (portions > 0 && r->quantity > portionsLeft) break;\n    qDequeue(q);\n    portionsLeft -= r->quantity;\n    r->status = ResStatus::Ready;\n    r->readyAt = now;\n    r->lastNoticeAt = now;\n    // D7: later setting changes apply only to food marked ready after them.\n    r->expiresAt = now + (time_t)caf.settings.freshnessMinutes * 60;\n    r->reminderMinutes = caf.settings.reminderIntervalMinutes;\n    qEnqueue(caf.reminders, r);  // capacity covers every reservation (see cafInit)\n    report.madeReady++;"
+ },
+ "caf-undo": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/core/staff.cpp",
+  "from": 152,
+  "to": 162,
+  "code": "Result undoLast(Cafeteria& caf, const std::string& staff, NotificationList& out, StaffAction& undone) {\n    (void)staff;\n    if (!stPop(caf.history, undone)) return Result::NothingToUndo;\n    if (!restore(caf, undone)) {\n        stPush(caf.history, undone);  // cannot fail: we just popped\n        return Result::UndoBlocked;\n    }\n    if (undone.type == ActionType::SetDailyLimit || undone.type == ActionType::SetAvailable)\n        promoteWaitlist(caf, undone.itemIndex, out);\n    return Result::Ok;\n}"
+ },
+ "caf-rollover": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/core/cafeteria.cpp",
+  "from": 381,
+  "to": 392,
+  "code": "// One pass, keeping the previous node, so each move is O(1): O(n) in all.\nReservation* prev = nullptr;\nReservation* r = caf.reservations.head;\nwhile (r != nullptr) {\n    Reservation* next = r->next;\n    if (r->day < newDay && r->status != ResStatus::Ready) {\n        rlAppendNode(caf.archive, rlUnlinkAfter(caf.reservations, prev));\n    } else {\n        prev = r;\n    }\n    r = next;\n}"
+ },
+ "caf-nostl": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "tools/check_no_stl.cmake",
+  "from": 4,
+  "to": 16,
+  "code": "set(DIRS src/ds src/core src/auth src/storage src/console src/email)\nset(PATTERN \"#include[ \\t]*<(vector|list|forward_list|queue|stack|deque|map|set|unordered_map|unordered_set|array)>|std::(vector|list|forward_list|queue|priority_queue|stack|deque|map|multimap|set|multiset|unordered_map|unordered_set|array)[ \\t]*<\")\n\nset(found \"\")\nforeach(dir ${DIRS})\n  file(GLOB_RECURSE files \"${ROOT}/${dir}/*.h\" \"${ROOT}/${dir}/*.cpp\")\n  foreach(f ${files})\n    file(STRINGS \"${f}\" lines REGEX \"${PATTERN}\")\n    foreach(line ${lines})\n      list(APPEND found \"${f}: ${line}\")\n    endforeach()\n  endforeach()\nendforeach()"
+ },
+ "caf-worker": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "web-demo/cafe-worker.js",
+  "from": 31,
+  "to": 46,
+  "code": "mod = m;\nm.FS.mkdir(\"/data\");\nm.FS.mount(m.IDBFS, {}, \"/data\");\nawait sync(true);\nconst d = new Date();\nconst rc = m.ccall(\"cafe_boot\", \"number\", [\"number\", \"number\", \"number\", \"number\"],\n  [d.getFullYear(), d.getMonth() + 1, d.getDate(), now()]);\nif (rc !== 0) throw new Error(\"The demo cafeteria could not start (code \" + rc + \").\");\nawait sync(false);\nsetInterval(() => {  // the server's minute timer\n  queue = queue.then(async () => {\n    m.ccall(\"cafe_tick\", null, [\"number\"], [now()]);\n    await sync(false);\n    broadcast({ type: \"clock\", now: m.ccall(\"cafe_now\", \"string\", [], []) });\n  });\n}, 60000);"
+ },
+ "caf-pipe": {
+  "repo": "CAFETERIA-PRE-ORDER-SYSTEM",
+  "commit": "5d377b9de8686c396902829db7e2fe95263e6df3",
+  "file": "src/email/email.cpp",
+  "from": 212,
+  "to": 221,
+  "code": "// Only curl holds the read end now: if it exits without reading, the write\n// below fails instead of waiting for a reader that will never come.\nCloseHandle(readEnd);\nif (!started) {\n    CloseHandle(writeEnd);\n    return false;\n}\nDWORD written = 0;\nbool wrote = WriteFile(writeEnd, input.data(), (DWORD)input.size(), &written, nullptr) && written == input.size();\nCloseHandle(writeEnd);  // curl reads the config, then end of input"
+ },
+ "inf-scan": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Tokenizer.cpp",
+  "from": 84,
+  "to": 101,
+  "code": "// Transitions that continue the current token\nif (state == INTEGER && digit) { buf += ch; continue; }\nif (state == INTEGER && ch == '.') { buf += ch; state = FRACTION; continue; }\nif (state == FRACTION && digit) { buf += ch; continue; }\nif (state == FRACTION && ch == '.')\n    throw InputError(\"The number at position \" + std::to_string(bufStart) + \" has two decimal points.\");\nif ((state == INTEGER || state == FRACTION) && buf != \".\" && (ch == 'e' || ch == 'E')) {\n    size_t j = i + 1;\n    if (j < s.size() && (s[j] == '+' || s[j] == '-')) ++j;\n    if (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j]))) {\n        buf.append(s, i, j - i);\n        i = j - 1;\n        state = EXPONENT;\n        continue;\n    }\n}\nif (state == EXPONENT && digit) { buf += ch; continue; }\nif (state == WORD && letter) { buf += ch; continue; }"
+ },
+ "inf-pop": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Parser.cpp",
+  "from": 128,
+  "to": 145,
+  "code": "case TokType::Op: {\n    char op = t.text[0];\n    if (expectOperand) {  // a sign, not a binary operator\n        if (op == '+') break;  // unary plus does nothing\n        if (op == '-') { ops.push(OpEntry{'n', t.pos, 0, \"\"}); break; }\n        throw InputError(std::string(\"The operator '\") + op + \"'\" + at(t.pos) +\n                         \" has nothing on its left (two operators in a row?).\");\n    }\n    // Pop operators that must be done first.\n    while (!ops.empty() && ops.top().op != '(' && ops.top().op != 'f') {\n        int pt = precedence(ops.top().op), pc = precedence(op);\n        if (pt > pc || (pt == pc && !rightAssociative(op))) { applyOp(ops.top(), vals); ops.pop(); }\n        else break;\n    }\n    ops.push(OpEntry{op, t.pos, 0, \"\"});\n    expectOperand = true;\n    break;\n}"
+ },
+ "inf-power": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Expr.cpp",
+  "from": 294,
+  "to": 305,
+  "code": "// Power rules:\n//   u^n  (n constant)  ->  n u^(n-1) u'\n//   a^u  (a constant)  ->  a^u ln(a) u'\n//   u^v  (general)     ->  u^v (v' ln u + v u'/u)\nPtr Pow::derive(int v) const {\n    bool baseVar = l->dependsOn(v), expVar = r->dependsOn(v);\n    if (!baseVar && !expVar) return num(0);\n    if (!expVar) return mul(mul(r, pow(l, sub(r, num(1)))), l->derive(v));\n    if (!baseVar) return mul(mul(pow(l, r), func(\"ln\", l)), r->derive(v));\n    Ptr inner = add(mul(r->derive(v), func(\"ln\", l)), div(mul(r, l->derive(v)), l));\n    return mul(pow(l, r), inner);\n}"
+ },
+ "inf-check": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Solver.cpp",
+  "from": 74,
+  "to": 87,
+  "code": "int ClosedFormSolver::verify(const Ptr& G, const Ptr& ortho, const Box& view) const {\n    Ptr Gx = Differentiator::partial(G, X), Gy = Differentiator::partial(G, Y);\n    int good = 0;\n    for (int i = 1; i <= 80; ++i) {\n        double x = view.xmin + halton(i, 2) * view.width();\n        double y = view.ymin + halton(i, 3) * view.height();\n        Env env(x, y, 0);\n        double o = ortho->eval(env), s = -Gx->eval(env) / Gy->eval(env);\n        if (!std::isfinite(o) || !std::isfinite(s) || std::fabs(o) > 1e6) continue;\n        if (std::fabs(o - s) > 1e-6 * (1 + std::fabs(o))) return 0;\n        ++good;\n    }\n    return good >= 5 ? good : 0;\n}"
+ },
+ "inf-rk4": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Solver.cpp",
+  "from": 240,
+  "to": 251,
+  "code": "for (int i = 0; i < maxSteps; ++i) {\n    double k1x, k1y, k2x, k2y, k3x, k3y, k4x, k4y;\n    // Classical RK4:  k1 = f(p), k2 = f(p + h/2 k1), k3 = f(p + h/2 k2), k4 = f(p + h k3)\n    if (!field(x, y, c, px, py, k1x, k1y)) return;\n    if (!field(x + h / 2 * k1x, y + h / 2 * k1y, c, k1x, k1y, k2x, k2y)) return;\n    if (!field(x + h / 2 * k2x, y + h / 2 * k2y, c, k2x, k2y, k3x, k3y)) return;\n    if (!field(x + h * k3x, y + h * k3y, c, k3x, k3y, k4x, k4y)) return;\n    // The direction swings by more than ~40° within one step: a corner of the family (y = |x| + c at x = 0). There is\n    // no trajectory across it, and going on would zigzag along the corner line.\n    if (k1x * k4x + k1y * k4y < 0.77) return;\n    double nx = x + h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);\n    double ny = y + h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y);"
+ },
+ "inf-angle": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "src/Verifier.cpp",
+  "from": 48,
+  "to": 67,
+  "code": "for (size_t i = 1; i + 1 < n; i += stride) {\n    double x = p.x(i), y = p.y(i);\n    if (!view.contains(x, y)) continue;\n    // direction of the trajectory, from the neighbouring points of the drawn curve\n    double ax = p.x(i) - p.x(i - 1), ay = p.y(i) - p.y(i - 1), bx = p.x(i + 1) - p.x(i), by = p.y(i + 1) - p.y(i);\n    // (three-point derivative: the unit steps, each weighted by the other's length, because the steps are not equal)\n    double la = std::hypot(ax, ay), lb = std::hypot(bx, by);\n    if (la < 1e-12 || lb < 1e-12) { ++v.skipped; continue; }\n    double tx = ax / la * lb + bx / lb * la, ty = ay / la * lb + by / lb * la, tn = std::hypot(tx, ty);\n    // direction of the family through this point, from F (c is found at the point)\n    double c = p.cs.size() == n ? p.cs[i] : 0;\n    double fx, fy;\n    if (!fa.solveC(x, y, c) || !fa.familyDirection(x, y, c, fx, fy) || tn < 1e-12 || ax * bx + ay * by < kMinBend * la * lb || !smoothHere(fa, p, i, c, fx, fy)) {\n        ++v.skipped;\n        continue;\n    }\n    // the cosine of the angle, not the product of the slopes: a product is unstable near vertical and undefined at it\n    worst = std::max(worst, std::fabs(fx * tx + fy * ty) / tn);\n    ++v.samples;\n}"
+ },
+ "inf-stop": {
+  "repo": "INFINITE-APPROXIMATION",
+  "commit": "589e88a6c45c4b00e10266498aa3b25302ec3660",
+  "file": "web/app.js",
+  "from": 57,
+  "to": 63,
+  "code": "function restartWorker() {   // stops a calculation that runs too long; every waiting call gets the time-out answer\n  worker.terminate();\n  var list = pending;\n  pending = {};\n  Object.keys(list).forEach(function (id) { clearTimeout(list[id].timer); list[id].resolve({ ok: false, timeout: true, error: TOO_LONG }); });\n  startWorker();\n}"
+ },
+ "log-url": {
+  "repo": "RIHITOS-JOURNAL",
+  "commit": "e1c1c5af1082e30256ce4c51d768ddbdb18f4729",
+  "file": "js/safe.js",
+  "from": 9,
+  "to": 13,
+  "code": "function safeUrl(u){\n  if(u==null) return \"\";\n  const s=String(u).trim(), m=/^([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\\u0000- \\u007f]/g,\"\")); // browsers ignore tabs and line breaks in a scheme\n  return !m||/^(https?|mailto)$/i.test(m[1])?esc(s):\"#\";\n}"
+ },
+ "log-merge": {
+  "repo": "RIHITOS-JOURNAL",
+  "commit": "e1c1c5af1082e30256ce4c51d768ddbdb18f4729",
+  "file": "js/app.js",
+  "from": 731,
+  "to": 731,
+  "code": "if(o.progress&&typeof o.progress===\"object\") Object.entries(o.progress).forEach(([id,x])=>{if(!x) return; const l=prog[id]; if(force||!l||(x.u||0)>(l.u||0)){if(JSON.stringify(l)!==JSON.stringify(x)){prog[id]=x; changed=true;}}});"
+ },
+ "log-push": {
+  "repo": "RIHITOS-JOURNAL",
+  "commit": "e1c1c5af1082e30256ce4c51d768ddbdb18f4729",
+  "file": "js/app.js",
+  "from": 745,
+  "to": 749,
+  "code": "function markDirty(){ if(syncing) return; gDirty=true; const g=gcfg(); if(!g.token||!g.id) return; clearTimeout(gTimer); gTimer=setTimeout(()=>gRead?pushGist():pullGist(),2500); } // not read yet: read first, which then sends this change too\nlet syncing=false;\nasync function pushGist(){const g=gcfg(); if(!g.token||!g.id||gBusy||!gRead) return; gBusy=true;\n  try{await gfetch(GAPI+\"/\"+g.id,{method:\"PATCH\",body:JSON.stringify({files:{\"journal.json\":{content:JSON.stringify(bundle())}}})}); gDirty=false; gLast=new Date(); gstat(); if(mode!==\"db\") setSync(true,\"Gist synced\");}\n  catch(e){gstat(\"Push failed: \"+e.message,1); if(mode!==\"db\") setSync(false,\"Sync failed\");} finally{gBusy=false;}}"
+ },
+ "log-zones": {
+  "repo": "RIHITOS-JOURNAL",
+  "commit": "e1c1c5af1082e30256ce4c51d768ddbdb18f4729",
+  "file": "scene/src/ascii.js",
+  "from": 28,
+  "to": 45,
+  "code": "void main() {\n  vec2 cell = floor(gl_FragCoord.xy); vec4 sum = vec4(0.); float z[6];\n  for (int i = 0; i < 6; i++) {\n    vec2 mid = vec2(i % 2 == 0 ? .25 : .75, (5. - 2. * float(i / 2)) / 6.);\n    vec4 a = at(cell, mid + vec2(-.12, .08)) + at(cell, mid + vec2(.12, .08)) + at(cell, mid + vec2(-.12, -.08)) + at(cell, mid + vec2(.12, -.08));\n    z[i] = lum(a) / 4.; sum += a / 24.;\n  }\n  float top = 0.; for (int i = 0; i < 6; i++) top = max(top, z[i]);\n  if (top < .035) { o = vec4(0.); return; }\n  for (int i = 0; i < 6; i++) z[i] = z[i] * z[i] / top;          // sharpens edges inside the cell\n  vec3 A = vec3(z[0], z[1], z[2]), B = vec3(z[3], z[4], z[5]); float best = 1e9; int hit = 0;\n  for (int g = 0; g < ${N}; g++) {\n    vec3 a = A - uShape[g * 2], b = B - uShape[g * 2 + 1]; float d = dot(a, a) + dot(b, b);\n    if (d < best) { best = d; hit = g; }\n  }\n  vec3 hue = sum.rgb / max(max(sum.r, max(sum.g, sum.b)), 1e-3);\n  o = vec4(hue * (.42 + .58 * clamp(top * 1.25, 0., 1.)), float(hit) / 255.);\n}`,"
+ },
+ "log-gates": {
+  "repo": "RIHITOS-JOURNAL",
+  "commit": "e1c1c5af1082e30256ce4c51d768ddbdb18f4729",
+  "file": "scene/src/flight.js",
+  "from": 40,
+  "to": 46,
+  "code": "// ---- one gate per phase, laid out along +Z (the nose); passed gates are green, the current one orange\nconst ring = new THREE.TorusGeometry(2.5, .085, 5, 6), foot = new THREE.CylinderGeometry(.05, .05, 2.6, 5);\nconst gates = phases.map((p, i) => {\n  const m = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .1, transparent: true }), g = new THREE.Group(), r = new THREE.Mesh(ring, m); r.rotation.z = Math.PI / 6;\n  const legs = [-1, 1].map((s) => { const l = new THREE.Mesh(foot, m); l.position.set(s * 1.3, -3.4, 0); return l; });\n  g.add(r, ...legs); g.userData = { m, i }; scene.add(g); return g;\n});"
+ }
+}
