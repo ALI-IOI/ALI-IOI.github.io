@@ -2,7 +2,7 @@
 // Run once a day by .github/workflows/activity.yml, or by hand: node tools/activity.mjs
 import fs from "node:fs";
 
-const REPOS = ["CAFETERIA-PRE-ORDER-SYSTEM", "INFINITE-APPROXIMATION", "RIHITOS-JOURNAL", "ALI-IOI.github.io"];   // only these, all public
+const REPOS = ["INFINITE-APPROXIMATION", "RIHITOS-JOURNAL", "ALI-IOI.github.io"];   // only these, all public
 const headers = { accept: "application/vnd.github+json", "user-agent": "site-activity" };
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 

@@ -6,7 +6,6 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 
 | Project | Live | Source |
 |---|---|---|
-| Cafeteria Pre-Order System (C++17 / WebAssembly) | [demo](https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/) | [repo](https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM) |
 | Infinite Approximation (orthogonal trajectories, C++ / WebAssembly) | [site](https://ali-ioi.github.io/INFINITE-APPROXIMATION/) | [repo](https://github.com/ALI-IOI/INFINITE-APPROXIMATION) |
 | Rihito's Journal (robotics tracker, JavaScript) | [site](https://ali-ioi.github.io/RIHITOS-JOURNAL/) | [repo](https://github.com/ALI-IOI/RIHITOS-JOURNAL) |
 
@@ -22,7 +21,7 @@ Portfolio of Mohammad Ali Gazi (Rihito, ALI-IOI), served by GitHub Pages: https:
 2. `npm run build` writes the pages, `data/search.json`, `sitemap.xml` and `notes/feed.xml`. No packages are needed. Commit the result.
 3. A new page also goes in the list at the top of `tools/build.mjs`, and `node tools/share.mjs` draws its share picture.
 
-Code excerpts are copied from the public project repositories at fixed commits by `tools/excerpts.mjs`.
+Code excerpts are copied from the project repositories at fixed commits by `tools/excerpts.mjs`.
 
 ## Test
 

@@ -58,7 +58,7 @@
    "name": "Projects by Mohammad Ali Gazi",
    "itemListElement": [
     { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareSourceCode", "name": "Cafeteria Pre-Order System",
-      "url": "https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/", "codeRepository": "https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM",
+      "url": "https://ali-ioi.github.io/projects/cafeteria.html",
       "programmingLanguage": ["C++", "WebAssembly"], "author": { "@id": "https://ali-ioi.github.io/#person" } } },
     { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Infinite Approximation",
       "url": "https://ali-ioi.github.io/INFINITE-APPROXIMATION/", "codeRepository": "https://github.com/ALI-IOI/INFINITE-APPROXIMATION",
@@ -95,7 +95,7 @@
     <div><p>Workshop</p><ul><li><a href="workshop/structures.html">The structure theatre</a></li><li><a href="workshop/trees.html">The expression tree</a></li><li><a href="workshop/benchmarks.html">Benchmarks</a></li></ul></div>
     <div><p>Notes</p><ul><li><a href="notes/">All notes</a></li><li><a href="notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
     <div><p>About</p><ul><li><a href="skills.html">Skills by evidence</a></li><li><a href="cv.html">CV</a></li><li><a href="paths.html">Reading paths</a></li><li><a href="activity.html">Recent work</a></li><li><a href="card.html">Card</a></li><li><a href="credits.html">Credits</a></li><li><a href="search.html">Search</a></li></ul></div>
-    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
   </nav></details>
   <button type="button" id="theme" hidden>Black pages</button>
 </div></header>
@@ -119,12 +119,10 @@
       <p class="lead">Everyone at the university reserves freshly cooked food before a cutoff, staff mark food ready, and the system sends the emails. A team project for the course Data Structures and Algorithms I, in C++17 and WebAssembly.</p>
       <dl class="facts">
         <dt>Approach</dt><dd>A C++ web server whose reservation logic runs only on hand-built data structures: an array menu, a linked list of reservations, circular cooking queues, an undo stack for staff. A build test fails if an STL container sneaks in.</dd>
-        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so every visitor gets a private demo cafeteria with its own clock and inbox.</dd>
+        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so it can run with no server, as a private cafeteria with its own clock and inbox.</dd>
         <dt>Result</dt><dd>Argon2id password hashing, HttpOnly session cookies and a content security policy; nine automated test suites run with CTest, including more than 250 unit test cases.</dd>
       </dl>
       <p class="row">
-        <a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a>
-        <a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a>
         <a class="btn btn--line" href="projects/cafeteria.html">Full chapter</a>
       </p>
     </article>

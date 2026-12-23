@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Skills, with the code that shows them · Rihito</title>
-<meta name="description" content="Each skill beside the lines of public code that show it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
+<meta name="description" content="Each skill beside the code that shows it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
 <meta name="author" content="Mohammad Ali Gazi">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="color-scheme" content="light dark">
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="Rihito (ALI-IOI)">
 <meta property="og:url" content="https://ali-ioi.github.io/skills.html">
 <meta property="og:title" content="Skills, with the code that shows them · Rihito">
-<meta property="og:description" content="Each skill beside the lines of public code that show it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
+<meta property="og:description" content="Each skill beside the code that shows it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
 <meta property="og:image" content="https://ali-ioi.github.io/assets/share/skills.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skills, with the code that shows them · Rihito">
-<meta name="twitter:description" content="Each skill beside the lines of public code that show it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
+<meta name="twitter:description" content="Each skill beside the code that shows it: C++, data structures, parsing, numerical methods, WebAssembly, security and testing.">
 <meta name="twitter:image" content="https://ali-ioi.github.io/assets/share/skills.jpg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/grimoire.css">
@@ -55,7 +55,7 @@
     <div><p>Workshop</p><ul><li><a href="workshop/structures.html">The structure theatre</a></li><li><a href="workshop/trees.html">The expression tree</a></li><li><a href="workshop/benchmarks.html">Benchmarks</a></li></ul></div>
     <div><p>Notes</p><ul><li><a href="notes/">All notes</a></li><li><a href="notes/cancelled-orders-stay-in-the-queue.html">Cancelled orders stay in the queue</a></li><li><a href="notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
     <div><p>About</p><ul><li><a href="skills.html" aria-current="page">Skills by evidence</a></li><li><a href="cv.html">CV</a></li><li><a href="paths.html">Reading paths</a></li><li><a href="activity.html">Recent work</a></li><li><a href="card.html">Card</a></li><li><a href="credits.html">Credits</a></li><li><a href="search.html">Search</a></li></ul></div>
-    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
   </nav></details>
   <button type="button" id="theme" hidden>Black pages</button>
 </div></header>
@@ -64,16 +64,16 @@
 <header>
   <p class="num">The margins</p>
   <h1>Skills by evidence</h1>
-  <p class="lead">A list of skills proves nothing. Each one here links to public code that uses it, at a fixed version, so you can judge for yourself.</p>
+  <p class="lead">A list of skills proves nothing. Each one here shows where it is used, mostly in public code at a fixed version, so you can judge for yourself. The cafeteria’s code is not published at the moment.</p>
 </header>
 
 <section>
 <h2 id="data-structures-by-hand">Data structures by hand</h2>
 <p>Array, linked list, circular queue and stack, written without the standard containers and used for a whole ordering system.</p>
 <ul>
-<li>Linked list with a tail pointer: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/ds/reservation_list.cpp#L11-L21">src/ds/reservation_list.cpp, lines 11 to 21</a></li>
-<li>Circular queue: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/ds/res_queue.cpp#L32-L46">src/ds/res_queue.cpp, lines 32 to 46</a></li>
-<li>The test that keeps standard containers out: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/tools/check_no_stl.cmake#L4-L16">tools/check_no_stl.cmake, lines 4 to 16</a></li>
+<li>Linked list with a tail pointer: src/ds/reservation_list.cpp, lines 11 to 21</li>
+<li>Circular queue: src/ds/res_queue.cpp, lines 32 to 46</li>
+<li>The test that keeps standard containers out: tools/check_no_stl.cmake, lines 4 to 16</li>
 <li>See them move in the <a href="workshop/structures.html">structure theatre</a>, and see them <a href="workshop/benchmarks.html">timed</a>.</li>
 </ul>
 </section>
@@ -81,9 +81,9 @@
 <section>
 <h2 id="c-17-and-system-calls">C++17 and system calls</h2>
 <ul>
-<li>Several structures changed together under one set of rules: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L117-L130">src/core/cafeteria.cpp, lines 117 to 130</a></li>
-<li>A child process and a pipe on Windows, without a deadlock: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/email/email.cpp#L212-L221">src/email/email.cpp, lines 212 to 221</a></li>
-<li>A quadratic loop made linear: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L381-L392">src/core/cafeteria.cpp, lines 381 to 392</a></li>
+<li>Several structures changed together under one set of rules: src/core/cafeteria.cpp, lines 117 to 130</li>
+<li>A child process and a pipe on Windows, without a deadlock: src/email/email.cpp, lines 212 to 221</li>
+<li>A quadratic loop made linear: src/core/cafeteria.cpp, lines 381 to 392</li>
 </ul>
 </section>
 
@@ -109,7 +109,7 @@
 <section>
 <h2 id="webassembly">WebAssembly</h2>
 <ul>
-<li>A C++ server running inside a browser worker, with its files kept between visits: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/web-demo/cafe-worker.js#L31-L46">web-demo/cafe-worker.js, lines 31 to 46</a></li>
+<li>A C++ server running inside a browser worker, with its files kept between visits: web-demo/cafe-worker.js, lines 31 to 46</li>
 <li>A long calculation stopped from outside: <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/web/app.js#L57-L63">web/app.js, lines 57 to 63</a></li>
 </ul>
 </section>
@@ -127,14 +127,14 @@
 <h2 id="security">Security</h2>
 <ul>
 <li>Links from outside data are checked before use: <a href="https://github.com/ALI-IOI/RIHITOS-JOURNAL/blob/e1c1c5af1082e30256ce4c51d768ddbdb18f4729/js/safe.js#L9-L13">js/safe.js, lines 9 to 13</a></li>
-<li>Password hashing, session cookies, login throttling and the reasons for them: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/README.md#security">the cafeteria’s security section</a></li>
+<li>Password hashing, session cookies, login throttling and the reasons for them: <a href="projects/cafeteria.html">the cafeteria’s chapter</a></li>
 </ul>
 </section>
 
 <section>
 <h2 id="testing">Testing</h2>
 <ul>
-<li>277 unit test cases, a crash and restart test over HTTP, and runs under two sanitizers: <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/tree/5d377b9de8686c396902829db7e2fe95263e6df3/tests">the cafeteria’s tests</a></li>
+<li>277 unit test cases, a crash and restart test over HTTP, and runs under two sanitizers: <a href="projects/cafeteria.html">the cafeteria’s results</a></li>
 <li>84 native checks, hostile input included: <a href="https://github.com/ALI-IOI/INFINITE-APPROXIMATION/blob/589e88a6c45c4b00e10266498aa3b25302ec3660/tests/test_main.cpp">Infinite Approximation’s tests</a></li>
 </ul>
 </section>

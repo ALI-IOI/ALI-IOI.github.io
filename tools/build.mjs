@@ -19,7 +19,7 @@ const GROUPS = [
   ["Notes", ["notes/index.html", "notes/cancelled-orders-stay-in-the-queue.html", "notes/two-stacks-and-a-tree.html", "notes/measuring-a-right-angle.html"]],
   ["About", ["skills.html", "cv.html", "paths.html", "activity.html", "card.html", "credits.html", "search.html"]],
 ];
-const SITES = [["Cafeteria Pre-Order System", `${SITE}CAFETERIA-PRE-ORDER-SYSTEM/`], ["Infinite Approximation", `${SITE}INFINITE-APPROXIMATION/`], ["Rihito’s Journal", `${SITE}RIHITOS-JOURNAL/`]];
+const SITES = [["Infinite Approximation", `${SITE}INFINITE-APPROXIMATION/`], ["Rihito’s Journal", `${SITE}RIHITOS-JOURNAL/`]];
 
 // A page file starts with <!--{ json }--> and continues with what goes inside <main>.
 function load(file) {
@@ -43,13 +43,14 @@ const colour = (code, lang) => code.split("\n").map((line) => {
 function where(id) {
   const x = excerpts[id];
   if (!x) throw new Error(`No excerpt called ${id}`);
+  // a repository that is not public has its code shown, with nothing to link to
   return { x, lines: x.from === x.to ? `line ${x.from}` : `lines ${x.from} to ${x.to}`,
-    href: `${CODE}${x.repo}/blob/${x.commit}/${x.file}#L${x.from}${x.from === x.to ? "" : `-L${x.to}`}` };
+    href: x.repo === "CAFETERIA-PRE-ORDER-SYSTEM" ? "" : `${CODE}${x.repo}/blob/${x.commit}/${x.file}#L${x.from}${x.from === x.to ? "" : `-L${x.to}`}` };
 }
-const at = (id) => { const { x, lines, href } = where(id); return `<a href="${href}">${esc(x.file)}, ${lines}</a>`; };
+const at = (id) => { const { x, lines, href } = where(id); return href ? `<a href="${href}">${esc(x.file)}, ${lines}</a>` : `${esc(x.file)}, ${lines}`; };
 function code(id) {
   const { x, lines, href } = where(id);
-  return `<figure class="code"><pre tabindex="0" role="region" aria-label="${esc(`${x.file}, ${lines}`)}"><code>${colour(x.code, x.file.split(".").pop())}</code></pre><figcaption><a href="${href}">${esc(x.file)}, ${lines}</a></figcaption></figure>`;
+  return `<figure class="code"><pre tabindex="0" role="region" aria-label="${esc(`${x.file}, ${lines}`)}"><code>${colour(x.code, x.file.split(".").pop())}</code></pre><figcaption>${at(id)}</figcaption></figure>`;
 }
 
 // ---- drawings: boxes one under another, 360 units wide so they stay readable on a phone
@@ -87,7 +88,7 @@ function chart({ op, title, growth, per }) {
   const last = rows.at(-1);
   return `<figure class="chart"><h3>${title}</h3><svg viewBox="0 0 360 236" role="img" aria-label="${esc(`${plain(title)}: ${time(first.ns)} at n = ${first.n.toLocaleString("en")}, ${time(last.ns)} at n = ${last.n.toLocaleString("en")}. Expected growth ${growth}.`)}">${axis}<path class="dr-ideal" d="${line(ideal)}"/><path class="dr-real" d="${line(rows)}"/>${rows.map((r) => `<circle class="dr-dot" cx="${x(r.n).toFixed(1)}" cy="${y(r.ns).toFixed(1)}" r="4"/>`).join("")}</svg><figcaption>${per}. Dashed: ${growth}, drawn from the first point.<details><summary>The numbers</summary><table><thead><tr><th scope="col">n</th><th scope="col">Time</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.n.toLocaleString("en")}</td><td>${time(r.ns)}</td></tr>`).join("")}</tbody></table></details></figcaption></figure>`;
 }
-const machine = () => `<p class="measured">Measured on ${day(bench.date)}: ${esc(bench.machine.cpu.replace(/\((R|TM)\)/g, ""))}, ${bench.machine.memoryGB} GB of memory, Windows 11, ${esc(bench.compiler.replace(/ \(.*\)/, ""))}, <code>${esc(bench.flags)}</code>, code at commit <a href="${CODE}CAFETERIA-PRE-ORDER-SYSTEM/tree/${bench.commit}"><code>${bench.commit.slice(0, 7)}</code></a>.</p>`;
+const machine = () => `<p class="measured">Measured on ${day(bench.date)}: ${esc(bench.machine.cpu.replace(/\((R|TM)\)/g, ""))}, ${bench.machine.memoryGB} GB of memory, Windows 11, ${esc(bench.compiler.replace(/ \(.*\)/, ""))}, <code>${esc(bench.flags)}</code>, code at commit <code>${bench.commit.slice(0, 7)}</code>.</p>`;
 
 // ---- credits: read out of the licence files themselves
 function credits() {

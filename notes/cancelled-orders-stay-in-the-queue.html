@@ -55,7 +55,7 @@
     <div><p>Workshop</p><ul><li><a href="../workshop/structures.html">The structure theatre</a></li><li><a href="../workshop/trees.html">The expression tree</a></li><li><a href="../workshop/benchmarks.html">Benchmarks</a></li></ul></div>
     <div><p>Notes</p><ul><li><a href="../notes/">All notes</a></li><li><a href="../notes/cancelled-orders-stay-in-the-queue.html" aria-current="page">Cancelled orders stay in the queue</a></li><li><a href="../notes/two-stacks-and-a-tree.html">Two stacks and a tree</a></li><li><a href="../notes/measuring-a-right-angle.html">Measuring a right angle</a></li></ul></div>
     <div><p>About</p><ul><li><a href="../skills.html">Skills by evidence</a></li><li><a href="../cv.html">CV</a></li><li><a href="../paths.html">Reading paths</a></li><li><a href="../activity.html">Recent work</a></li><li><a href="../card.html">Card</a></li><li><a href="../credits.html">Credits</a></li><li><a href="../search.html">Search</a></li></ul></div>
-    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Cafeteria Pre-Order System</a></li><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
+    <div><p>The other sites</p><ul><li><a href="https://ali-ioi.github.io/INFINITE-APPROXIMATION/">Infinite Approximation</a></li><li><a href="https://ali-ioi.github.io/RIHITOS-JOURNAL/">Rihito’s Journal</a></li></ul></div>
   </nav></details>
   <button type="button" id="theme" hidden>Black pages</button>
 </div></header>
@@ -77,7 +77,7 @@
 <p>In the <a href="../projects/cafeteria.html">cafeteria server</a> the queue does not hold orders. It holds pointers to nodes of a linked list, and each node has a status. Cancelling changes the status and gives the portions back to the menu. The queue is not touched.</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="src/core/cafeteria.cpp, lines 250 to 252"><code>r-&gt;status = ResStatus::Cancelled;  <span class="cm">// stays in the cooking queue; skipped at the front</span>
 MenuItem* item = menuAt(caf.menu, r-&gt;itemIndex);
-if (item) item-&gt;reservedToday -= r-&gt;quantity;</code></pre><figcaption><a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L250-L252">src/core/cafeteria.cpp, lines 250 to 252</a></figcaption></figure>
+if (item) item-&gt;reservedToday -= r-&gt;quantity;</code></pre><figcaption>src/core/cafeteria.cpp, lines 250 to 252</figcaption></figure>
 <p>The entry leaves when food is marked ready and it has reached the front:</p>
 <figure class="code"><pre tabindex="0" role="region" aria-label="src/core/cafeteria.cpp, lines 308 to 325"><code>while (!qIsEmpty(q)) {
     Reservation* r = qPeek(q);
@@ -96,7 +96,7 @@ if (item) item-&gt;reservedToday -= r-&gt;quantity;</code></pre><figcaption><a h
     r-&gt;expiresAt = now + (time_t)caf.settings.freshnessMinutes * 60;
     r-&gt;reminderMinutes = caf.settings.reminderIntervalMinutes;
     qEnqueue(caf.reminders, r);  <span class="cm">// capacity covers every reservation (see cafInit)</span>
-    report.madeReady++;</code></pre><figcaption><a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/blob/5d377b9de8686c396902829db7e2fe95263e6df3/src/core/cafeteria.cpp#L308-L325">src/core/cafeteria.cpp, lines 308 to 325</a></figcaption></figure>
+    report.madeReady++;</code></pre><figcaption>src/core/cafeteria.cpp, lines 308 to 325</figcaption></figure>
 <p>This is often called lazy deletion. Every entry is added once and removed once, whether it was cancelled or not, so the total work over a day stays O(n). No single cancellation pays for the clean-up.</p>
 </section>
 

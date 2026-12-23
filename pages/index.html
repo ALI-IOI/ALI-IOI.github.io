@@ -26,12 +26,10 @@
       <p class="lead">Everyone at the university reserves freshly cooked food before a cutoff, staff mark food ready, and the system sends the emails. A team project for the course Data Structures and Algorithms I, in C++17 and WebAssembly.</p>
       <dl class="facts">
         <dt>Approach</dt><dd>A C++ web server whose reservation logic runs only on hand-built data structures: an array menu, a linked list of reservations, circular cooking queues, an undo stack for staff. A build test fails if an STL container sneaks in.</dd>
-        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so every visitor gets a private demo cafeteria with its own clock and inbox.</dd>
+        <dt>Hard part</dt><dd>Running the same C++ server in the browser: it is compiled to WebAssembly, so it can run with no server, as a private cafeteria with its own clock and inbox.</dd>
         <dt>Result</dt><dd>Argon2id password hashing, HttpOnly session cookies and a content security policy; nine automated test suites run with CTest, including more than 250 unit test cases.</dd>
       </dl>
       <p class="row">
-        <a class="btn" href="https://ali-ioi.github.io/CAFETERIA-PRE-ORDER-SYSTEM/">Order a meal in the demo</a>
-        <a class="btn btn--line" href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM">Read the source</a>
         <a class="btn btn--line" href="{root}projects/cafeteria.html">Full chapter</a>
       </p>
     </article>
