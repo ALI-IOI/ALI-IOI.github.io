@@ -1,4 +1,4 @@
-# Once a day: write the latest commits of the four public repositories into data/activity.json.
+# Once a day: write the latest commits of the three public repositories into data/activity.json.
 name: recent-work
 on:
   schedule:
