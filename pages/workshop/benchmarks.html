@@ -43,11 +43,11 @@
 <!--chart {"op":"rolloverOnePass","title":"New: one walk down the list","growth":"O(n)","per":"Time to archive a whole day"}-->
 <!--chart {"op":"rlSortNewestFirst","title":"Sort newest first","growth":"O(n log n)","per":"Time per sort"}-->
 </div>
-<p>Commit <a href="https://github.com/ALI-IOI/CAFETERIA-PRE-ORDER-SYSTEM/commit/7eb884cffc88319206ef0fcc0bc88ec00de632ff"><code>7eb884c</code></a> replaced the first way with the second. In this test every second order moves. At 32,000 orders that is 1.39 s against 0.337 ms. A real day has far fewer orders, so nobody would have noticed; the curve is still the reason to fix it.</p>
+<p>Commit <code>7eb884c</code> replaced the first way with the second. In this test every second order moves. At 32,000 orders that is 1.39 s against 0.337 ms. A real day has far fewer orders, so nobody would have noticed; the curve is still the reason to fix it.</p>
 </section>
 
 <section>
 <h2>How it was measured</h2>
 <p>Each number is the fastest of several runs, which removes most of the noise from other programs. Other programs were running on the machine. Times below a few nanoseconds are close to what this method can see, so read those as “too small to matter”.</p>
-<p>Repeat it with a C++ compiler and Node: <code>node bench/run.mjs path/to/CAFETERIA-PRE-ORDER-SYSTEM</code>. The files are <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/structures.cpp">bench/structures.cpp</a>, <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/run.mjs">bench/run.mjs</a> and the raw <a href="{root}bench/results.json">bench/results.json</a>.</p>
+<p>It runs with a C++ compiler and Node against the cafeteria’s code, which is not published at the moment. The files are <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/structures.cpp">bench/structures.cpp</a>, <a href="https://github.com/ALI-IOI/ALI-IOI.github.io/blob/main/bench/run.mjs">bench/run.mjs</a> and the raw <a href="{root}bench/results.json">bench/results.json</a>.</p>
 </section>
