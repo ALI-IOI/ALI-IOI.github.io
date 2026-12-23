@@ -1,1 +1,110 @@
-{ "generated": null, "repos": [] }
+{
+ "generated": "2026-12-23T09:59:58.257Z",
+ "repos": [
+  {
+   "name": "INFINITE-APPROXIMATION",
+   "commits": [
+    {
+     "sha": "addbcf3d208a5e2c7c905e1515803e278a822708",
+     "date": "2026-12-22T15:36:13Z",
+     "message": "Merge pull request #4 from ALI-IOI/expand/2026-12"
+    },
+    {
+     "sha": "8ae96ce03d70da882cb5a9879b394ed3dd55beba",
+     "date": "2026-12-22T15:02:29Z",
+     "message": "Pass it on: an animated QR code; larger touch targets on tablets"
+    },
+    {
+     "sha": "237b228928b57fb33c2f676de81008bf69e88fd8",
+     "date": "2026-12-22T14:13:57Z",
+     "message": "Offline copy: one whole release under a name made from its files, 3D view included; a test fails when it is stale"
+    },
+    {
+     "sha": "90ee28f81fe1331204eee42210c4c1027da92708",
+     "date": "2026-12-22T14:13:57Z",
+     "message": "Notebook: a change keeps what another tab saved, and the page follows other tabs"
+    },
+    {
+     "sha": "25bd6db534247d2fe469c66074589e349c1d7382",
+     "date": "2026-12-22T14:13:56Z",
+     "message": "Engine: envelopes with cusps and double zeros are found and singular points left out; |x| can be typed; an answer with extra curves is not c"
+    },
+    {
+     "sha": "4915426d8cc2296e07ec2329cb3bf3418312f3d7",
+     "date": "2026-12-22T13:44:27Z",
+     "message": "Update vite to 8.4.5 (security fix in its development server) and rebuild the 3D bundle"
+    }
+   ]
+  },
+  {
+   "name": "RIHITOS-JOURNAL",
+   "commits": [
+    {
+     "sha": "5d4513c26a365a4295723f2518c4294f6e23e8ca",
+     "date": "2026-12-22T15:56:43Z",
+     "message": "Merge pull request #5 from ALI-IOI/fix/qr-panel-phone"
+    },
+    {
+     "sha": "e78c41c195e284832ebd2078b91a81fe76538e0d",
+     "date": "2026-12-22T15:55:34Z",
+     "message": "Public page: the QR panel stacks on a phone instead of squeezing its text"
+    },
+    {
+     "sha": "8b15a998127c12f30ff8347a147249c0505e6a2d",
+     "date": "2026-12-22T15:36:13Z",
+     "message": "Merge pull request #4 from ALI-IOI/expand/2026-12"
+    },
+    {
+     "sha": "643a780707ee78845ccce590d25b44d49855e4b0",
+     "date": "2026-12-22T15:28:43Z",
+     "message": "The QR panel works offline, and goes away when it can't be drawn"
+    },
+    {
+     "sha": "140a947142bc080e6c3bc0df350926a53013d25d",
+     "date": "2026-12-22T15:02:29Z",
+     "message": "Pass it on: an animated QR code; larger touch targets on tablets"
+    },
+    {
+     "sha": "c668f09dbc1512aef84ba6c04ec607a9d7eaf0e8",
+     "date": "2026-12-22T13:48:49Z",
+     "message": "Fix what the review found: weather hours, session-only token, lost sync edits, battery readings, serial names, DOIs, offline versions, licen"
+    }
+   ]
+  },
+  {
+   "name": "ALI-IOI.github.io",
+   "commits": [
+    {
+     "sha": "59b805c5b21d61d5914a06721897876b0352abd5",
+     "date": "2026-12-23T04:25:54Z",
+     "message": "Merge pull request #5 from ALI-IOI/chore/unlink-cafeteria"
+    },
+    {
+     "sha": "4f7aa51ce3f20f2d70869833a5786cb94a1c2fa2",
+     "date": "2026-12-23T04:25:07Z",
+     "message": "Comment: three repositories are read now"
+    },
+    {
+     "sha": "a05a199bdbaea87608affe226d5692407f1f50cb",
+     "date": "2026-12-23T04:24:17Z",
+     "message": "Unlink the cafeteria repository and demo, which are being removed"
+    },
+    {
+     "sha": "5d9c785075a42079b33bc98d7c8eb01f6a1aa794",
+     "date": "2026-12-22T15:36:12Z",
+     "message": "Merge pull request #4 from ALI-IOI/expand/2026-12"
+    },
+    {
+     "sha": "f59f4e5e92f336539542f96a4226617677649eae",
+     "date": "2026-12-22T15:28:43Z",
+     "message": "Pinch to zoom works over the book too"
+    },
+    {
+     "sha": "80fb4eaa0c3fb5efc51e8c6541934ea242b01525",
+     "date": "2026-12-22T15:12:04Z",
+     "message": "The grimoire is a coverless ring of leaves: gilt and a drawn dial by day, charred, red and torn by night"
+    }
+   ]
+  }
+ ]
+}
